@@ -1,5 +1,5 @@
-// The first time, or after a version that reads something else: what the game needs to open is read from the installed VALORANT, and the
-// screen says what is going on. The rest is read while playing (App::startReaders).
+// The first time everything but the skins is read from the installed VALORANT before the game opens, and the screen says what is going on.
+// After a version that reads something else, only what the game needs to open: the rest is read while playing (App::startReaders).
 #pragma once
 #include "game/weapons/skins.h"
 #include <filesystem>
@@ -18,6 +18,7 @@ public:
         int parts = 1, done = 0;  // files
         State state = Waiting;
         std::unique_ptr<GameReader> reader;
+        bool optional = false;  // waited for, but the game opens without it
     };
 
     explicit Setup(const std::filesystem::path& data);  // finds what is missing

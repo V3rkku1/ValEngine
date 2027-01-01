@@ -7,7 +7,7 @@ app  ->  game  ->  engine
 Each layer only uses the ones to its right. The rules that need neither video nor sound are in a separate library, `val_rules`, so
 the tests run without a window.
 
-`src/launcher` is `ValEngine.exe`, which puts an update in its place, opens the game, and goes back to the previous version if the new one does not open. `src/update` is
+`src/launcher` is `AimHaven.exe`, which puts an update in its place, opens the game, and goes back to the previous version if the new one does not open. `src/update` is
 how a new version is found, downloaded and installed.
 
 `App::frame()` in `src/app/app.cpp` is the place to start reading: it goes through input, simulation, weapons and drawing in order.
@@ -89,7 +89,7 @@ how a new version is found, downloaded and installed.
   game, and `src/app/chat.cpp` what is told everywhere: readings, errors, rounds, deaths, and stops of the image. A new background
   reading is a `follow` in `chatReaders`, and a new error text a line in `chatErrors`.
 - **What must be read before the game opens:** a job in `Setup` (`src/app/setup.cpp`). What can wait goes in `App::startReaders`, with its
-  name in `App::reading`.
+  name in `App::reading`, and also in `Setup` as an optional job: the first start waits for everything but the skins.
 - **Menus:** `src/app/menu`. `MenuKit` draws every control of every screen, with the measures of the settings of the game: a page is a
   list of calls such as `kit.onOff("Name", value)`, and `beginPanel` gives the same rows to a narrow column. Never use the windows,
   buttons or sliders of Dear ImGui: it only says where the mouse is, takes what is typed and sends the triangles to the video card. `pause_menu.cpp` has the bar of pages (`kEntries`) and the page of the match, `main_menu.cpp` the modes to
