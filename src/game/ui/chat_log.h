@@ -1,4 +1,4 @@
-// What ValEngine has to say to whoever plays: what is being read, how a round went, what failed. The chat of the game shows it
+// What AimHaven has to say to whoever plays: what is being read, how a round went, what failed. The chat of the game shows it
 // (GameHud::drawChat) and a text file keeps it. Only rules: no video, sound or window.
 #pragma once
 #include <deque>

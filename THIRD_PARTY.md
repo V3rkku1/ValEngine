@@ -1,6 +1,6 @@
 # Third-party software
 
-ValEngine is under the [GNU GPL 3.0](LICENSE). It uses the software below, each under its own license. The texts are in
+AimHaven is under the [GNU GPL 3.0](LICENSE). It uses the software below, each under its own license. The texts are in
 `third_party/licenses` (`licenses` in a release).
 
 | Software | License | Used for |

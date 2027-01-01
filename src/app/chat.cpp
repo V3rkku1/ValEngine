@@ -26,7 +26,7 @@ namespace {
 
 void App::startChat() {
     chat.keepIn(test.on ? test.folder / L"chat.txt" : dataFolder / L"chat.log");
-    chat.say(Channel::System, "ValEngine " + options.version + " on " + textOf(level.name), time);
+    chat.say(Channel::System, "AimHaven " + options.version + " on " + textOf(level.name), time);
 }
 
 void App::chatDrill() {

@@ -179,7 +179,7 @@ void Updater::State::prepare() {
         if (!place) throw std::runtime_error(bad);
         if (!place->empty()) files[*place] = f.path();
     }
-    if (!files.contains("app/ValEngine.exe") || !files.contains("app/version.txt") || !files.contains("root/ValEngine.exe")
+    if (!files.contains("app/AimHaven.exe") || !files.contains("app/version.txt") || !files.contains("root/AimHaven.exe")
         || firstLine(files["app/version.txt"]) != o.versionText) throw std::runtime_error(bad);
     for (const auto& [place, from] : files) {
         stop();

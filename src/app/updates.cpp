@@ -84,7 +84,7 @@ void App::updateButton(bool isSide) {
 
 void App::openUpdate(const std::wstring& map) {
     if (ui.quit || (ui.unattended && !test.update)) return;
-    const auto launcher = options.exe.parent_path().parent_path() / L"ValEngine.exe";
+    const auto launcher = options.exe.parent_path().parent_path() / L"AimHaven.exe";
     AllowSetForegroundWindow(ASFW_ANY);  // the new window comes to the front, as this one was
     if (INT_PTR(ShellExecuteW(nullptr, L"open", launcher.c_str(), (L"\"" + map + L"\" wait").c_str(), nullptr, SW_SHOWNORMAL)) > 32) ui.quit = true;
 }

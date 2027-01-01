@@ -1,7 +1,7 @@
-// The ValEngine.exe the player opens. It opens the game, which has the same name, from its own folder, "play", so that building and testing never
+// The AimHaven.exe the player opens. It opens the game, which has the same name, from its own folder, "play", so that building and testing never
 // touch the one being played. play/next is a new version, left ready by the update button of the game or by tools/dev.ps1 publish: it goes in here, when
 // the game is not open, and the one before comes back if it does not open.
-//   "ValEngine.exe" [map] [wait]     wait: the update button of the game, which is closing
+//   "AimHaven.exe" [map] [wait]     wait: the update button of the game, which is closing
 #include "update/install.h"
 #include <windows.h>
 #include <shellapi.h>
@@ -20,7 +20,7 @@ static bool inUse(const fs::path& exe) {
 static void installNext(const fs::path& root, bool wait) {
     std::error_code e;
     if (!fs::exists(root / L"play" / L"next", e)) return;
-    for (int i = 0; inUse(root / L"play" / L"ValEngine.exe"); ++i) {
+    for (int i = 0; inUse(root / L"play" / L"AimHaven.exe"); ++i) {
         if (!wait || i == 80) return;
         Sleep(250);
     }
@@ -68,11 +68,11 @@ int WINAPI wWinMain(HINSTANCE, HINSTANCE, PWSTR, int) {
     if (!player.empty() && fs::exists(fs::path(player) / L"play", e)) root = player;
 
     installNext(root, wait);
-    fs::path game = root / L"play" / L"ValEngine.exe";
-    if (!fs::exists(game, e)) game = root / L"build" / L"Release" / L"ValEngine.exe";
+    fs::path game = root / L"play" / L"AimHaven.exe";
+    if (!fs::exists(game, e)) game = root / L"build" / L"Release" / L"AimHaven.exe";
     if (!fs::exists(game, e)) {
         MessageBoxW(nullptr, L"The rest of the game is not next to this file.\n\n"
-            L"Extract the whole .zip to a folder and open \"ValEngine\" from there.", L"ValEngine", MB_ICONINFORMATION);
+            L"Extract the whole .zip to a folder and open \"AimHaven\" from there.", L"AimHaven", MB_ICONINFORMATION);
         return 1;
     }
     HANDLE process = open(game, root, map);
@@ -83,7 +83,7 @@ int WINAPI wWinMain(HINSTANCE, HINSTANCE, PWSTR, int) {
     }
     if (!process) {
         const std::wstring text = L"Windows did not open the game (error " + std::to_wstring(GetLastError()) + L"):\n\n" + game.wstring();
-        MessageBoxW(nullptr, text.c_str(), L"ValEngine", MB_ICONERROR);
+        MessageBoxW(nullptr, text.c_str(), L"AimHaven", MB_ICONERROR);
         return 1;
     }
     CloseHandle(process);

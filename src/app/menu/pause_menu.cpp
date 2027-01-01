@@ -115,7 +115,7 @@ void App::matchSide() {
     if (kit.side("QUIT GAME")) kit.ask("quit");
     updateButton(true);
     kit.sideGap(18);
-    if (kit.confirm("quit", "QUIT GAME", "Close ValEngine? Your settings and your weapons are saved.", "QUIT")) ui.quit = true;
+    if (kit.confirm("quit", "QUIT GAME", "Close AimHaven? Your settings and your weapons are saved.", "QUIT")) ui.quit = true;
 }
 
 void App::matchPage() {

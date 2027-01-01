@@ -27,8 +27,8 @@ foreach ($f in $files) {
     # Without a letter it is a table of numbers.
     $name = Split-Path $f -Leaf
     $library = $name -match '\.(dll|exe)$'
-    if ((!$library -or $name -eq 'ValEngine.exe') -and $raw -match '(?<![0-9a-fA-F])(?=[0-9]*[a-fA-F])[0-9a-fA-F]{64}(?![0-9a-fA-F])') { $found += "$f : 64 hexadecimal digits, as a key" }
-    if ((!$library -or $name -in 'ValEngine.exe', 'extractor.dll') -and $raw -match '(?=([0-9]\x00)*[a-fA-F]\x00)([0-9a-fA-F]\x00){64}') { $found += "$f : 64 hexadecimal digits, as a key" }
+    if ((!$library -or $name -eq 'AimHaven.exe') -and $raw -match '(?<![0-9a-fA-F])(?=[0-9]*[a-fA-F])[0-9a-fA-F]{64}(?![0-9a-fA-F])') { $found += "$f : 64 hexadecimal digits, as a key" }
+    if ((!$library -or $name -in 'AimHaven.exe', 'extractor.dll') -and $raw -match '(?=([0-9]\x00)*[a-fA-F]\x00)([0-9a-fA-F]\x00){64}') { $found += "$f : 64 hexadecimal digits, as a key" }
     foreach ($text in $raw, $raw.Replace("`0", '')) {
         if (!$library -and $text -match '(?<![0-9a-fA-F])0x[0-9a-fA-F]{64}') { $found += "$f : 64 hexadecimal digits, as a key" }
         if (!$library -and $text -match '(0x[0-9a-fA-F]{2}\s*,\s*){31}0x[0-9a-fA-F]{2}(?!\s*,\s*0x)') { $found += "$f : 32 bytes, as a key" }

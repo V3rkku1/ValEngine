@@ -122,7 +122,7 @@ void App::versusRows() {
         }
         if (address != own && kit.actions("From anywhere", address, {"COPY"}) == 0) ImGui::SetClipboardText(address.c_str());
         if (kit.actions("In your house", own, {"COPY"}) == 0) ImGui::SetClipboardText(own.c_str());
-        kit.note("If nobody gets in, let ValEngine through the Windows firewall.");
+        kit.note("If nobody gets in, let AimHaven through the Windows firewall.");
     }
     kit.section("PLAYERS");
     for (int k = 0; k < kSeats; k++)

@@ -1,7 +1,8 @@
 cmake_minimum_required(VERSION 3.24)
-project(ValEngine CXX RC)
+project(AimHaven CXX RC)
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")  # inside the program: nothing to install with a release
 if(MSVC)
   # /MP: the files of a library at the same time, and not one by one
   add_compile_options($<$<COMPILE_LANGUAGE:CXX>:/MP> $<$<COMPILE_LANGUAGE:CXX>:/W4> $<$<COMPILE_LANGUAGE:CXX>:/utf-8> $<$<COMPILE_LANGUAGE:CXX>:/permissive->)
@@ -123,7 +124,7 @@ add_library(val_net STATIC src/net/port_opener.cpp src/net/session.cpp src/net/u
 target_compile_definitions(val_net PUBLIC UNICODE _UNICODE NOMINMAX WIN32_LEAN_AND_MEAN)
 target_link_libraries(val_net PUBLIC val_rules ws2_32 winhttp bcrypt)
 
-add_executable(ValEngine WIN32
+add_executable(AimHaven WIN32
   src/app/abilities.cpp
   src/app/app.cpp
   src/app/loading.cpp
@@ -175,13 +176,18 @@ add_executable(ValEngine WIN32
   src/app/versus.cpp
   src/app/window.cpp
   src/app/app.rc)
-target_link_libraries(ValEngine PRIVATE val_game val_net val_update val_install imgui winmm)
+target_link_libraries(AimHaven PRIVATE val_game val_net val_update val_install imgui winmm)
 
 # What the player opens, next to the folder of the game.
 add_executable(launcher WIN32 src/launcher/main.cpp src/app/app.rc)
-set_target_properties(launcher PROPERTIES OUTPUT_NAME ValEngine RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/launcher")
+set_target_properties(launcher PROPERTIES OUTPUT_NAME AimHaven RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/launcher")
 target_link_libraries(launcher PRIVATE val_install)
 target_compile_definitions(launcher PRIVATE UNICODE _UNICODE NOMINMAX WIN32_LEAN_AND_MEAN)
+
+# The headers that almost every file reads, read once for each of these.
+foreach(name val_rules val_engine val_game AimHaven)
+  target_precompile_headers(${name} PRIVATE "$<$<COMPILE_LANGUAGE:CXX>:${CMAKE_SOURCE_DIR}/src/engine/core/common.h>")
+endforeach()
 
 enable_testing()
 set(STATS_FILE "${CMAKE_SOURCE_DIR}/tests/weapon_stats.txt")

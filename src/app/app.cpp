@@ -384,7 +384,7 @@ void App::close() {
     sound.muteAll();
     if (!ui.unattended) ClipCursor(nullptr);
     const bool saved = test.on || saveSettings(settings, settingsFile);
-    if (!saved) MessageBoxW(window, L"Could not save the settings.", L"ValEngine", MB_ICONWARNING);
+    if (!saved) MessageBoxW(window, L"Could not save the settings.", L"AimHaven", MB_ICONWARNING);
     ui.ready = false;
     rhythm.reset();  // its canvas uses the interface
     ImGui_ImplDX11_Shutdown();

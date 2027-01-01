@@ -13,7 +13,7 @@ $ErrorActionPreference = 'Stop'
 $root = Split-Path $PSScriptRoot
 # VAL_BUILD: another build folder, for two tasks at the same time
 $build = Join-Path $root $(if ($env:VAL_BUILD) { $env:VAL_BUILD } else { 'build' })
-$exe = "$build\Release\ValEngine.exe"
+$exe = "$build\Release\AimHaven.exe"
 # the folder the person plays in, when it is not this one: the first line of local\play-folder.txt
 $player = $root
 if (Test-Path "$root\local\play-folder.txt") { $player = (Get-Content "$root\local\play-folder.txt" -TotalCount 1).Trim() }
@@ -52,18 +52,19 @@ function Assert-Done([string]$what) { if ($LASTEXITCODE) { throw "$what failed" 
 # Everything a player needs, without anything installed besides VALORANT, and nothing of this computer in it.
 function New-Package {
     Initialize-Parser
-    $cmake = Find-Tool cmake; $out = "$root\build\package"; $folder = "$out\ValEngine"
+    $cmake = Find-Tool cmake; $out = "$root\build\package"; $folder = "$out\AimHaven"
     if (Test-Path $folder) { Remove-Item $folder -Recurse -Force }
-    & $cmake -S $root -B "$out\cmake" -A x64 '-DCMAKE_MSVC_RUNTIME_LIBRARY=MultiThreaded' | Out-Host; Assert-Done 'cmake'
-    & $cmake --build "$out\cmake" --config Release --target ValEngine launcher --parallel -- /v:m /nologo /nr:false | Out-Host; Assert-Done 'The build'
+    # the same folder of "build": what was compiled and tested there is what goes, and is not compiled again
+    & $cmake -S $root -B $build -A x64 | Out-Host; Assert-Done 'cmake'
+    & $cmake --build $build --config Release --target AimHaven launcher --parallel -- /v:m /nologo /nr:false | Out-Host; Assert-Done 'The build'
     dotnet publish "$root\tools\extractor" -c Release -r win-x64 --self-contained -o "$folder\play\extractor" `
-        -p:DebugType=none -p:DebugSymbols=false "-p:PathMap=$root=/ValEngine" --artifacts-path "$out\dotnet" -v:m -nologo | Out-Host
+        -p:DebugType=none -p:DebugSymbols=false "-p:PathMap=$root=/AimHaven" --artifacts-path "$out\dotnet" -v:m -nologo | Out-Host
     Assert-Done 'The extractor'
     if (!(Test-Path "$folder\play\extractor\CUE4Parse-Natives.dll")) { throw 'CUE4Parse-Natives.dll was not built' }
     [void](New-Item -ItemType Directory -Force "$folder\local")
-    Copy-Item "$out\cmake\Release\ValEngine.exe" "$folder\play"
+    Copy-Item "$build\Release\AimHaven.exe" "$folder\play"
     Copy-Item "$root\VERSION" "$folder\play\version.txt"
-    Copy-Item "$out\cmake\launcher\Release\ValEngine.exe", "$root\.env.example", "$root\README.md", "$root\LICENSE", "$root\THIRD_PARTY.md" $folder
+    Copy-Item "$build\launcher\Release\AimHaven.exe", "$root\.env.example", "$root\README.md", "$root\LICENSE", "$root\THIRD_PARTY.md" $folder
     Copy-Item "$root\third_party\licenses" "$folder\licenses" -Recurse
     Set-Content "$folder\local\put the usmap here.txt" 'The type mappings go in this folder, as valorant.usmap. README.md says more, in "Play".' -Encoding ascii
     # .NET is most of the package, and who already has this one does not download it again
@@ -76,19 +77,19 @@ function New-Package {
     [IO.File]::WriteAllText("$folder\play\extractor\runtime.txt", "$id`n")
     & "$PSScriptRoot\check_clean.ps1" $folder
     $full = (Get-Content "$root\VERSION" -TotalCount 1).Trim(); $version = $full -replace '\.\d+$'
-    $zip = "ValEngine-$version-windows-x64.zip"
+    $zip = "AimHaven-$version-windows-x64.zip"
     Get-ChildItem $out -File | Remove-Item
-    & "$env:SystemRoot\System32\tar.exe" -a -c -f "$out\$zip" -C $out ValEngine; Assert-Done 'The .zip'
+    & "$env:SystemRoot\System32\tar.exe" -a -c -f "$out\$zip" -C $out AimHaven; Assert-Done 'The .zip'
     # the same without .NET: the button of the game downloads it. Not called .zip, for nobody to take it for the game
-    $update = "ValEngine-$version.update"
+    $update = "AimHaven-$version.update"
     $skipped = @($runtime | ForEach-Object { "$folder\play\extractor\$($_.Replace('/', '\'))" })
     $inside = @(Get-ChildItem $folder -Recurse -File -Force | Where-Object { $skipped -notcontains $_.FullName } |
-        ForEach-Object { $_.FullName.Substring($out.Length + 1).Replace('\', '/') } | Where-Object { $_ -notlike 'ValEngine/local/*' })
-    [IO.File]::WriteAllText("$out\cmake\update.list", ($inside -join "`n") + "`n")
-    & "$env:SystemRoot\System32\tar.exe" -c --format zip -f "$out\$update" -C $out -T "$out\cmake\update.list"; Assert-Done 'The update'
+        ForEach-Object { $_.FullName.Substring($out.Length + 1).Replace('\', '/') } | Where-Object { $_ -notlike 'AimHaven/local/*' })
+    [IO.File]::WriteAllText("$out\dotnet\update.list", ($inside -join "`n") + "`n")
+    & "$env:SystemRoot\System32\tar.exe" -c --format zip -f "$out\$update" -C $out -T "$out\dotnet\update.list"; Assert-Done 'The update'
     $hash = @{}; foreach ($f in $zip, $update) { $hash[$f] = (Get-FileHash "$out\$f" -Algorithm SHA256).Hash.ToLower() }
     # what the game reads to know that there is a new version (src\update\package.h)
-    [IO.File]::WriteAllText("$out\update.txt", "ValEngine-update 1`nversion $full`nruntime $id`n" +
+    [IO.File]::WriteAllText("$out\update.txt", "AimHaven-update 1`nversion $full`nruntime $id`n" +
         "programs $update $((Get-Item "$out\$update").Length) $($hash[$update])`nwhole $zip $((Get-Item "$out\$zip").Length) $($hash[$zip])`n")
     [IO.File]::WriteAllText("$out\SHA256SUMS.txt", "$($hash[$zip])  $zip`n$($hash[$update])  $update`n")
     foreach ($f in $zip, $update) { "$out\$f ($([Math]::Round((Get-Item "$out\$f").Length / 1MB, 1)) MB)"; "SHA-256: $($hash[$f])" }
@@ -170,7 +171,7 @@ function Update-Copy {
 
 # What opens the game, and the key and the mappings it reads VALORANT with.
 function Update-Launchers {
-    $files = @(Get-Item "$build\launcher\Release\ValEngine.exe", "$root\.env" -Force) + @(Get-ChildItem "$root\local\*.usmap")
+    $files = @(Get-Item "$build\launcher\Release\AimHaven.exe", "$root\.env" -Force) + @(Get-ChildItem "$root\local\*.usmap")
     foreach ($f in $files) {
         $to = if ($f.Extension -eq '.exe') { "$player\$($f.Name)" } else { $player + $f.FullName.Substring($root.Length) }
         if ((Test-Path $to) -and (Get-FileHash $to).Hash -eq (Get-FileHash $f.FullName).Hash) { continue }
@@ -198,7 +199,7 @@ function Publish-Build {
     # one delivery still waiting: this one goes on top of it
     if ((Test-Path $next) -and !(Test-Path $staging)) { Rename-Item $next 'staging' }
     [void](New-Item -ItemType Directory -Force "$staging\app\extractor", "$staging\data")
-    Copy-Item $exe "$staging\app\ValEngine.exe" -Force
+    Copy-Item $exe "$staging\app\AimHaven.exe" -Force
     $version = Step-Version
     Copy-Item "$root\VERSION" "$staging\app\version.txt" -Force
     $extractor = "$root\tools\extractor\bin\Release\net10.0"
@@ -251,11 +252,11 @@ switch ($Command) {
     'build' {
         $cmake = Find-Tool cmake
         if (!(Test-Path "$build\CMakeCache.txt")) { & $cmake -S $root -B $build -A x64 }
-        & $cmake --build $build --config Release --parallel ([Math]::Max(1, [Environment]::ProcessorCount - 2)) -- /v:m /nologo /nr:false
+        & $cmake --build $build --config Release --parallel $(if ($env:CI) { [Environment]::ProcessorCount } else { [Math]::Max(1, [Environment]::ProcessorCount - 2) }) -- /v:m /nologo /nr:false
         $failed = $LASTEXITCODE
         if (!$failed) {
             Copy-Item "$root\VERSION" "$build\Release\version.txt" -Force
-            Copy-Item "$build\launcher\Release\ValEngine.exe" $root -Force
+            Copy-Item "$build\launcher\Release\AimHaven.exe" $root -Force
         }
         exit $failed
     }

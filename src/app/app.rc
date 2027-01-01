@@ -12,8 +12,8 @@ BEGIN
     BEGIN
         BLOCK "040904B0"
         BEGIN
-            VALUE "FileDescription", "ValEngine"
-            VALUE "ProductName", "ValEngine"
+            VALUE "FileDescription", "AimHaven"
+            VALUE "ProductName", "AimHaven"
             VALUE "LegalCopyright", "GNU GPL 3.0, github.com/koalabrezo/ValEngine"
         END
     END

@@ -28,7 +28,7 @@ namespace {
     }
 
     Answer ask(const Gateway& g, const std::string& action, const std::string& body) {
-        const Handle session(WinHttpOpen(L"ValEngine", WINHTTP_ACCESS_TYPE_NO_PROXY, nullptr, nullptr, 0));
+        const Handle session(WinHttpOpen(L"AimHaven", WINHTTP_ACCESS_TYPE_NO_PROXY, nullptr, nullptr, 0));
         if (!session) return {};
         WinHttpSetTimeouts(session.get(), 2000, 2000, 3000, 3000);
         const Handle link(WinHttpConnect(session.get(), wide(g.host).c_str(), g.port, 0));
@@ -99,7 +99,7 @@ namespace {
 
     Answer add(const Gateway& g, uint16_t port, const Address& own, int lease) {
         return call(g, "AddPortMapping", which(port) + argument("NewInternalPort", std::to_string(port)) + argument("NewInternalClient", own.text())
-            + argument("NewEnabled", "1") + argument("NewPortMappingDescription", "ValEngine") + argument("NewLeaseDuration", std::to_string(lease)));
+            + argument("NewEnabled", "1") + argument("NewPortMappingDescription", "AimHaven") + argument("NewLeaseDuration", std::to_string(lease)));
     }
 }
 

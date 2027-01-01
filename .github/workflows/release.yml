@@ -39,7 +39,7 @@ jobs:
         run: powershell -File tools/dev.ps1 package
       - uses: actions/upload-artifact@v7
         with:
-          name: ValEngine
+          name: AimHaven
           path: |
             build/package/*.zip
             build/package/*.update
@@ -59,4 +59,4 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           { echo 'Download the `.zip`, extract it and follow "Play" in the README.'; echo; echo 'Who already has the game updates with its button, and does not need to download anything here.'; echo; echo 'SHA-256:'; echo '```'; cat build/package/SHA256SUMS.txt; echo '```'; } > notes.md
-          gh release create "$GITHUB_REF_NAME" build/package/*.zip build/package/*.update build/package/update.txt build/package/SHA256SUMS.txt --draft --title "ValEngine ${GITHUB_REF_NAME#v}" --notes-file notes.md --generate-notes
+          gh release create "$GITHUB_REF_NAME" build/package/*.zip build/package/*.update build/package/update.txt build/package/SHA256SUMS.txt --draft --title "AimHaven ${GITHUB_REF_NAME#v}" --notes-file notes.md --generate-notes

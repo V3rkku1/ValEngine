@@ -28,7 +28,7 @@ void App::loadingPicture(float done, float alpha) {
     kit.skewed(0, wide, 0, 460, 0, {full, full, none, none});
     kit.skewed(0, wide, 820, 1080, 0, {none, none, full, full});
 
-    std::string title = "VALENGINE", what;
+    std::string title = "AIMHAVEN", what;
     if (!level.isMenu) {
         title = level.hasMap || !level.file.empty() ? mapTitle(level.name) : upper(textOf(level.name));
         if (level.isSkinsRange) title = "SKINS RANGE";

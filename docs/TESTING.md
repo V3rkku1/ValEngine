@@ -14,13 +14,13 @@ powershell -ExecutionPolicy Bypass -File tools/dev.ps1 publish
 
 | | Played | Worked on |
 | --- | --- | --- |
-| Application | `play/`, opened by the `ValEngine.exe` outside it | `build/Release/` |
+| Application | `play/`, opened by the `AimHaven.exe` outside it | `build/Release/` |
 | Data | `data/` | `build/data/` |
 | Beatmaps | `beatmaps/` | `build/beatmaps/` |
 | Drills | `drills/` | `build/drills/` |
 
 The played copy may live in a folder of its own, with only what the game needs: `local/play-folder.txt` has its path in the first line.
-Then the left column is in that folder, `dev.ps1` publishes there, with that `ValEngine.exe`, the key and the mappings, and the one of
+Then the left column is in that folder, `dev.ps1` publishes there, with that `AimHaven.exe`, the key and the mappings, and the one of
 the project opens that one. Without the file, everything is in the project. What the person makes (settings, drills, beatmaps, skins in
 use) only exists there: never delete it. Copies between the two take almost no space, and deleting on one side leaves the other as it is.
 
@@ -36,7 +36,7 @@ use) only exists there: never delete it. Copies between the two take almost no s
 ## Test mode
 
 `dev.ps1 run <map> <folder> [fps] [menu 0|1]` plays by itself for a few seconds, unseen, and writes images and measurements to the
-folder. It is `ValEngine.exe --test <folder> <fps> <menu> [map]` underneath. These variables change what it does:
+folder. It is `AimHaven.exe --test <folder> <fps> <menu> [map]` underneath. These variables change what it does:
 
 | Variable | Effect |
 | --- | --- |

@@ -238,7 +238,7 @@ void App::playPage() {
     sub = std::clamp(sub, 0, 2);
     if (kit.button("QUIT GAME", {kSide, 988}, {220, 52})) kit.ask("quit");
     updateButton(false);
-    const std::string version = "ValEngine " + options.version;
+    const std::string version = "AimHaven " + options.version;
     art.text(HudArt::Regular, 9, {kit.width() - kSide - art.measure(HudArt::Regular, 9, version).x, 1010}, version, MenuKit::cream(.5f));
     kit.subtabs({"MAPS", "MODES", "MATCH"}, sub);
     if (sub == 0) mapsPage();
@@ -252,5 +252,5 @@ void App::playPage() {
         }
     }
 
-    if (kit.confirm("quit", "QUIT GAME", "Close ValEngine? Your settings and your weapons are saved.", "QUIT")) ui.quit = true;
+    if (kit.confirm("quit", "QUIT GAME", "Close AimHaven? Your settings and your weapons are saved.", "QUIT")) ui.quit = true;
 }

@@ -49,7 +49,7 @@ std::optional<Offer> readOffer(const std::string& text) {
         const Package p{w[0], w[2], std::stoull(w[1])};
         return p.size == 0 || p.size > kMost ? std::nullopt : std::optional(p);
     };
-    if (lines["ValEngine-update"] != std::vector<std::string>{"1"} || lines["version"].size() != 1 || lines["runtime"].size() != 1 || !safe(lines["runtime"][0], "")) return {};
+    if (lines["AimHaven-update"] != std::vector<std::string>{"1"} || lines["version"].size() != 1 || lines["runtime"].size() != 1 || !safe(lines["runtime"][0], "")) return {};
     const auto version = readVersion(lines["version"][0]);
     const auto programs = package("programs"), whole = package("whole");
     if (!version || !programs || !whole) return {};
@@ -100,7 +100,7 @@ std::optional<std::string> placeOf(const std::string& entry) {
             if (stem == device || (device.size() == 3 && stem.size() == 4 && (device == "com" || device == "lpt") && stem.starts_with(device) && std::isdigit(static_cast<unsigned char>(stem[3])))) return {};
         low.push_back(l);
     }
-    if (low[0] != "valengine") return {};
+    if (low[0] != "aimhaven") return {};
     if (isFolder || low.size() < 2) return "";
     const auto rest = [&](size_t from) {
         std::string r;
@@ -112,7 +112,7 @@ std::optional<std::string> placeOf(const std::string& entry) {
         if (low[2] == "settings.ini" || low[2] == "next" || low[2] == "update" || low[2] == "previous" || low[2] == "staging") return {};
         return "app" + rest(2);
     }
-    static constexpr const char* kBeside[]{"valengine.exe", "readme.md", "license", "third_party.md", ".env.example"};
+    static constexpr const char* kBeside[]{"aimhaven.exe", "readme.md", "license", "third_party.md", ".env.example"};
     const bool goes = low[1] == "licenses" ? low.size() > 2 : low.size() == 2 && std::find(std::begin(kBeside), std::end(kBeside), low[1]) != std::end(kBeside);
     return goes ? "root" + rest(1) : "";
 }

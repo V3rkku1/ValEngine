@@ -195,7 +195,7 @@ bool readDrillCode(const std::string& text, DrillPlan& plan, std::string& error)
     int version = 0;
     for (at += tag.size(); at < text.size() && std::isdigit(static_cast<unsigned char>(text[at])) && version < 1000; at++) version = version * 10 + text[at] - '0';
     if (version > kVersion) {
-        error = "This drill code is from a newer version of ValEngine. Update yours to use it.";
+        error = "This drill code is from a newer version of AimHaven. Update yours to use it.";
         return false;
     }
     std::string all;

@@ -142,18 +142,18 @@ static void rules() {
     check(!readVersion("") && !readVersion("1.14.00") && !readVersion("1.14.00.x") && !readVersion("1.14.00.1.2") && !readVersion("1..0.1"), "and what is not one is refused");
     check(shortVersion(*readVersion("1.4.0.77")) == "1.04.00", "the tag of a release");
 
-    check(placeOf("ValEngine/play/extractor/extractor.dll") == "app/extractor/extractor.dll" && placeOf("ValEngine/ValEngine.exe") == "root/ValEngine.exe"
-        && placeOf("ValEngine/licenses/a.txt") == "root/licenses/a.txt" && placeOf("ValEngine/play/") == "", "each file goes to its place");
-    check(placeOf("ValEngine/local/put the usmap here.txt") == "" && placeOf("ValEngine/drills/a.drill") == "" && placeOf("ValEngine/data/Ascent.map") == "" && placeOf("ValEngine/.env") == "",
+    check(placeOf("AimHaven/play/extractor/extractor.dll") == "app/extractor/extractor.dll" && placeOf("AimHaven/AimHaven.exe") == "root/AimHaven.exe"
+        && placeOf("AimHaven/licenses/a.txt") == "root/licenses/a.txt" && placeOf("AimHaven/play/") == "", "each file goes to its place");
+    check(placeOf("AimHaven/local/put the usmap here.txt") == "" && placeOf("AimHaven/drills/a.drill") == "" && placeOf("AimHaven/data/Ascent.map") == "" && placeOf("AimHaven/.env") == "",
         "nothing goes over what is of the person");
     bool refused = true;
-    for (const char* bad : {"ValEngine/../evil.exe", "../evil.exe", "/evil.exe", "C:/evil.exe", "ValEngine/play/..\\..\\evil.exe", "ValEngine/play/./a", "ValEngine//a", "ValEngine/play/a:b",
-        "ValEngine/play/settings.ini", "ValEngine/play/SETTINGS.INI", "ValEngine/play/next/app/a", "ValEngine/play/nul.txt", "ValEngine/play/com1", "ValEngine/play/a. ", "Other/a", ""})
+    for (const char* bad : {"AimHaven/../evil.exe", "../evil.exe", "/evil.exe", "C:/evil.exe", "AimHaven/play/..\\..\\evil.exe", "AimHaven/play/./a", "AimHaven//a", "AimHaven/play/a:b",
+        "AimHaven/play/settings.ini", "AimHaven/play/SETTINGS.INI", "AimHaven/play/next/app/a", "AimHaven/play/nul.txt", "AimHaven/play/com1", "AimHaven/play/a. ", "Other/a", ""})
         if (placeOf(bad)) refused = false, std::printf("  accepted: %s\n", bad);
     check(refused, "paths that leave the folder, or touch the settings, refuse the package");
 
     const std::string sum(64, 'a');
-    const std::string good = "ValEngine-update 1\nversion 1.14.00.6051500\nruntime ab12\nprograms a.update 10 " + sum + "\nwhole a.zip 20 " + sum + "\n";
+    const std::string good = "AimHaven-update 1\nversion 1.14.00.6051500\nruntime ab12\nprograms a.update 10 " + sum + "\nwhole a.zip 20 " + sum + "\n";
     check(readOffer(good) && readOffer(good)->whole.size == 20, "the offer is read");
     check(!readOffer("<html>not found</html>") && !readOffer(good.substr(0, good.size() - 9)) && !readOffer(std::string(good).replace(good.find("a.update"), 8, "../../ab")), "and refused when it is not whole");
 
@@ -187,8 +187,8 @@ struct Install {
         write(root / "play/version.txt", "1.13.09.1\n");
         write(root / "play/extractor/runtime.txt", "ab12\n");
         write(root / "play/extractor/extractor.dll", "old");
-        fs::copy_file(launcher, root / "ValEngine.exe");
-        fs::copy_file(game, root / "play/ValEngine.exe");
+        fs::copy_file(launcher, root / "AimHaven.exe");
+        fs::copy_file(game, root / "play/AimHaven.exe");
     }
     fs::path play() const { return root / "play"; }
     bool keepsOwn() const {
@@ -198,7 +198,7 @@ struct Install {
     }
     bool hasNothing() const { return !fs::exists(play() / "next") && !fs::exists(play() / "update"); }  // neither downloaded nor left halfway
     int launch() const {
-        std::wstring command = L"\"" + (root / L"ValEngine.exe").wstring() + L"\" Menu wait";
+        std::wstring command = L"\"" + (root / L"AimHaven.exe").wstring() + L"\" Menu wait";
         STARTUPINFOW si{};
         si.cb = sizeof si;
         PROCESS_INFORMATION pi{};
@@ -221,8 +221,8 @@ int wmain(int argc, wchar_t** argv) {
     Server server;
     const std::string version = "1.14.00.6051500";
     const auto packed = [&](std::map<std::string, std::string> more = {}) {
-        std::map<std::string, std::string> files{{"ValEngine/ValEngine.exe", read(launcher) + "new"}, {"ValEngine/play/ValEngine.exe", read(game) + "new"}, {"ValEngine/play/version.txt", version + "\n"},
-            {"ValEngine/play/extractor/extractor.dll", "new"}, {"ValEngine/README.md", "read"}, {"ValEngine/local/note.txt", "no"}};
+        std::map<std::string, std::string> files{{"AimHaven/AimHaven.exe", read(launcher) + "new"}, {"AimHaven/play/AimHaven.exe", read(game) + "new"}, {"AimHaven/play/version.txt", version + "\n"},
+            {"AimHaven/play/extractor/extractor.dll", "new"}, {"AimHaven/README.md", "read"}, {"AimHaven/local/note.txt", "no"}};
         files.merge(more);
         return zip(files);
     };
@@ -230,12 +230,12 @@ int wmain(int argc, wchar_t** argv) {
         const fs::path file = folder / "sum";
         const auto sum = [&](const std::string& s) { write(file, s); return update::sha256Of(file); };
         const std::lock_guard hold(server.lock);
-        server.files["/latest/download/update.txt"] = "ValEngine-update 1\nversion " + version + "\nruntime " + runtime + "\nprograms p.update " + std::to_string(programs.size()) + ' ' + (lie.empty() ? sum(programs) : lie)
+        server.files["/latest/download/update.txt"] = "AimHaven-update 1\nversion " + version + "\nruntime " + runtime + "\nprograms p.update " + std::to_string(programs.size()) + ' ' + (lie.empty() ? sum(programs) : lie)
             + "\nwhole w.zip " + std::to_string(whole.size()) + ' ' + sum(whole) + "\n";
         server.files["/download/v1.14.00/p.update"] = programs;
         server.files["/download/v1.14.00/w.zip"] = whole;
     };
-    offer(packed(), packed({{"ValEngine/play/extractor/runtime.txt", "cd34\n"}}));
+    offer(packed(), packed({{"AimHaven/play/extractor/runtime.txt", "cd34\n"}}));
     Install home(folder / "home", launcher, game);
     const auto fresh = [&] { return std::make_unique<Updater>(home.play(), "1.13.09.1", update::Source{server.url(), true}); };
     const auto at = [](const Updater& u, Updater::Stage s) { return waitFor([&] { return u.view().stage == s; }); };
@@ -247,7 +247,7 @@ int wmain(int argc, wchar_t** argv) {
     Sleep(300);
     check(server.packages == 0 && home.hasNothing(), "without the click, nothing is downloaded");
     check(home.launch() == 0 && read(home.play() / "version.txt") == "1.13.09.1\n" && server.packages == 0, "nor installed when the game opens again");
-    check(server.request.find("User-Agent: ValEngine\r\n") != std::string::npos && server.request.find("Cookie") == std::string::npos && server.request.find("Authorization") == std::string::npos, "the request says nothing about who asks");
+    check(server.request.find("User-Agent: AimHaven\r\n") != std::string::npos && server.request.find("Cookie") == std::string::npos && server.request.find("Authorization") == std::string::npos, "the request says nothing about who asks");
     {
         Updater same(home.play(), version, {server.url(), true}), later(home.play(), "1.15.00.1", {server.url(), true}), off(home.play(), "1.13.09.1", {"http://127.0.0.1:1", true});
         Updater open(home.play(), "1.13.09.1", {server.url(), false});
@@ -271,14 +271,14 @@ int wmain(int argc, wchar_t** argv) {
     };
     offer(packed(), packed(), std::string(64, 'b'));
     fails("a file with another hash is not used");
-    offer(packed({{"ValEngine/../../evil.txt", "evil"}}), packed());
+    offer(packed({{"AimHaven/../../evil.txt", "evil"}}), packed());
     fails("nor a package with a path that leaves the folder");
     check(!fs::exists(folder / "evil.txt") && !fs::exists(home.root / "evil.txt") && !fs::exists(home.play() / "evil.txt"), "which wrote nothing");
-    offer(packed({{"ValEngine/play/settings.ini", "theirs"}}), packed());
+    offer(packed({{"AimHaven/play/settings.ini", "theirs"}}), packed());
     fails("nor one that would replace the settings");
     offer("this is not a package", packed());
     fails("nor one that does not open");
-    offer(packed({{"ValEngine/play/big.bin", std::string(400000, 'x')}}), packed());
+    offer(packed({{"AimHaven/play/big.bin", std::string(400000, 'x')}}), packed());
     server.cut = 1;
     fails("a download cut in the middle is thrown away");
     server.cut = 0;
@@ -304,13 +304,13 @@ int wmain(int argc, wchar_t** argv) {
     check(at(*u, Updater::Ready) && fs::exists(home.play() / "next/app/extractor/extractor.dll") && !fs::exists(home.play() / "update"), "with the click it is downloaded, checked and left ready");
     check(read(home.play() / "extractor/runtime.txt") == "ab12\n" && !fs::exists(home.play() / "next/app/extractor/runtime.txt"), "without .NET, which is the same");
     check(home.launch() == 0 && read(home.play() / "version.txt") == version + "\n" && read(home.play() / "extractor/extractor.dll") == "new", "the launcher puts it in its place");
-    check(read(home.root / "ValEngine.exe").ends_with("new") && read(home.root / "README.md") == "read" && !fs::exists(home.root / "local/note.txt"), "the launcher too");
+    check(read(home.root / "AimHaven.exe").ends_with("new") && read(home.root / "README.md") == "read" && !fs::exists(home.root / "local/note.txt"), "the launcher too");
     check(!update::isOnTrial(home.root) && read(home.play() / "previous/app/version.txt") == "1.13.09.1\n" && !fs::exists(home.play() / "next"), "and the one before is kept");
     check(waitFor([&] { return read(home.play() / "opened.txt") == "1"; }) && home.keepsOwn(), "what is of the person stays as it was");
 
     // another .NET, and a version that does not open
     Install other(folder / "other", launcher, game);
-    offer(packed(), packed({{"ValEngine/play/extractor/runtime.txt", "cd34\n"}, {"ValEngine/play/breaks.txt", "1"}}), "", "cd34");
+    offer(packed(), packed({{"AimHaven/play/extractor/runtime.txt", "cd34\n"}, {"AimHaven/play/breaks.txt", "1"}}), "", "cd34");
     Updater w(other.play(), "1.13.09.1", {server.url(), true});
     w.check();
     at(w, Updater::Offered);
@@ -318,7 +318,7 @@ int wmain(int argc, wchar_t** argv) {
     check(at(w, Updater::Ready) && read(other.play() / "next/app/extractor/runtime.txt") == "cd34\n", "with another .NET, the whole package comes");
     check(other.launch() == 0 && read(other.play() / "version.txt") == "1.13.09.1\n" && read(other.play() / "extractor/extractor.dll") == "old" && read(other.play() / "extractor/runtime.txt") == "ab12\n",
         "a version that does not open gives its place back");
-    check(read(other.root / "ValEngine.exe") == read(launcher) && read(other.play() / "ValEngine.exe") == read(game), "with its programs");
+    check(read(other.root / "AimHaven.exe") == read(launcher) && read(other.play() / "AimHaven.exe") == read(game), "with its programs");
     check(waitFor([&] { return read(other.play() / "opened.txt") == "1"; }) && read(other.play() / "told.txt") == version && !fs::exists(other.play() / "next") && other.keepsOwn(), "the game opens, and knows what happened");
 
     // interrupted in the middle

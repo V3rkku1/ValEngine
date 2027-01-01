@@ -24,7 +24,7 @@ bool download(const Source& source, const std::string& path, uint64_t most, cons
     const bool secure = parts.nScheme == INTERNET_SCHEME_HTTPS;
     if (!secure && !(source.isLocalTest && host == L"127.0.0.1")) return false;
 
-    const Handle session(WinHttpOpen(L"ValEngine", source.isLocalTest ? WINHTTP_ACCESS_TYPE_NO_PROXY : WINHTTP_ACCESS_TYPE_AUTOMATIC_PROXY, nullptr, nullptr, 0));
+    const Handle session(WinHttpOpen(L"AimHaven", source.isLocalTest ? WINHTTP_ACCESS_TYPE_NO_PROXY : WINHTTP_ACCESS_TYPE_AUTOMATIC_PROXY, nullptr, nullptr, 0));
     if (!session || !WinHttpSetTimeouts(session.get(), 10000, 10000, 10000, 10000)) return false;
     const Handle server(WinHttpConnect(session.get(), host.c_str(), parts.nPort, 0));
     if (!server) return false;

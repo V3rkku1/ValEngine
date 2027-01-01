@@ -1,43 +1,41 @@
 <div align="center">
 
-<img src="assets/logo.png" width="160" alt="ValEngine">
+<img src="assets/logo.png" width="160" alt="AimHaven">
 
-# ValEngine
+# AimHaven
 
-An aim and skins trainer for Windows, with the feel, weapons and look of VALORANT, on its own engine in C++ and Direct3D 11.
+Practice aim, movement and matches with friends on the VALORANT maps you already have, in a small Windows program of its own.
 
-[![Version](https://img.shields.io/github/v/release/koalabrezo/ValEngine?label=version&color=ff4655)](https://github.com/koalabrezo/ValEngine/releases/latest)
-[![Downloads](https://img.shields.io/github/downloads/koalabrezo/ValEngine/total?label=downloads&color=ff4655)](https://github.com/koalabrezo/ValEngine/releases)
-[![Check](https://github.com/koalabrezo/ValEngine/actions/workflows/check.yml/badge.svg)](https://github.com/koalabrezo/ValEngine/actions/workflows/check.yml)
-[![License](https://img.shields.io/github/license/koalabrezo/ValEngine?color=lightgrey)](LICENSE)
-
-**[Download](https://github.com/koalabrezo/ValEngine/releases/latest)**
+[Play](#play) · [In the game](#in-the-game) · [Build](#build) · [License](LICENSE)
 
 <img src="assets/screenshot.jpg" width="900" alt="Jett holding the gold Forsaken Operator on Ascent, with an enemy ahead">
 
 </div>
 
-This is a modified copy of [koalabrezo/ValEngine](https://github.com/koalabrezo/ValEngine), changed in 2026 and 2027: it adds every map, deathmatch, a skirmish of one
-against one and matches with friends. The downloads above and below are of the original, which has none of that; the Update button looks for releases of this one.
+- **Every map**, to walk, with its doors, glass and ropes
+- **Deathmatch** and **skirmish 1v1**, against bots or friends, from the first page of the menu
+- **Drills** of attack and defense, with an editor to make your own
+- **Every skin** of the weapons, and a rhythm mode
 
 Models, sounds and stats are read from the game installed on your computer. The game itself is never changed or opened, and nothing of
 it is distributed here.
 
-ValEngine is a free project made by fans. It is not affiliated with Riot Games nor endorsed by it. VALORANT and everything read from it belong to
+AimHaven is a modified copy of [ValEngine, by koalabrezo](https://github.com/koalabrezo/ValEngine), changed in 2026 and 2027 and under the same license.
+Both are free projects made by fans. AimHaven is not affiliated with Riot Games nor endorsed by it. VALORANT and everything read from it belong to
 Riot Games.
 
 ## Play
 
 You need 64-bit Windows 10 or 11 and VALORANT installed.
 
-1. Download the `.zip` of the [latest release](https://github.com/koalabrezo/ValEngine/releases/latest) and extract it to a folder of its own.
+1. Download the `.zip` of the [latest release](https://github.com/V3rkku1/ValEngine/releases/latest) and extract it to a folder of its own.
 2. Copy `.env.example` to `.env` and fill in the key of the installed game version. Put its type mappings in `local/valorant.usmap`. This project does not
    provide either, and some game updates change them.
-3. Open `ValEngine.exe`.
+3. Open `AimHaven.exe`.
 
-The first time, the game reads a map, the weapons and the sounds from your VALORANT before it opens, which takes a few
-minutes: the screen shows what is being read and what went wrong, if anything. The other maps, the agents, the voices and the banners keep being read
-while you play, with a line in the chat until they are ready.
+The first time, everything but the skins is read from your VALORANT before the game opens: the maps, the weapons, the agents, the voices and the
+sounds. It can take a while, and the screen shows what is being read and what went wrong, if anything. It happens only once. Each skin is read when you
+choose it.
 
 ### Updates
 
@@ -52,13 +50,13 @@ The application is not signed, so Windows may warn about it. To know that a file
 PowerShell:
 
 ```powershell
-Get-FileHash ValEngine-*.zip
+Get-FileHash AimHaven-*.zip
 ```
 
 Releases are built by GitHub from the code of this repository. With the [GitHub CLI](https://cli.github.com), this checks it:
 
 ```powershell
-gh attestation verify <file.zip> --repo koalabrezo/ValEngine
+gh attestation verify <file.zip> --repo V3rkku1/ValEngine
 ```
 
 ## In the game
@@ -96,7 +94,8 @@ Some pieces of a map move or break, as in the game: on Ascent, the doors of A an
 Controls page) closes and opens them, bullets turn them red and then destroy them, and the plates in mid and the glass of A break. Each round puts everything back.
 
 F also takes a rope, such as the ones of Abyss, and lets it go. On it, W climbs, or goes down when you look down, and S does the opposite; on a rope that lies, the
-keys take you along it. The walk key slows you down and makes no noise, and a jump takes you off. The bots do not use them.
+keys take you along it. The walk key slows you down and makes no noise, and a jump takes you off. Keep climbing at the top, facing a ledge, and you step onto it; at the bottom you step
+down to the ground. The bots do not use them.
 
 You play as Jett in every mode but the rhythm one: smoke (C, hold to bend it), Updraft (Q), Tailwind (E, then E again to dash) and
 Blade Storm (X, left button for one knife, right button for all of them), and holding the jump key glides. The keys are in the Controls
@@ -112,13 +111,13 @@ page. Smokes also hide you from the bots.
 You need Git, Visual Studio with C++ and the .NET 10 SDK, besides the `.env` of "Play".
 
 ```powershell
-git clone https://github.com/V3rkku1/ValEngine.git
-cd ValEngine
+git clone https://github.com/V3rkku1/ValEngine.git AimHaven
+cd AimHaven
 powershell -ExecutionPolicy Bypass -File tools/dev.ps1 setup
 powershell -ExecutionPolicy Bypass -File tools/dev.ps1 build
 ```
 
-Then open `ValEngine.exe`, which the build leaves in the folder of the project. `dev.ps1 package` makes the same `.zip` of a release, in `build/package`.
+Then open `AimHaven.exe`, which the build leaves in the folder of the project. `dev.ps1 package` makes the same `.zip` of a release, in `build/package`.
 
 ## Structure
 
@@ -138,7 +137,7 @@ runs it on every change.
 
 ## Helping
 
-Problems and ideas go in [Issues](https://github.com/koalabrezo/ValEngine/issues), and changes in a pull request. Never send a key, a mappings file or anything
+Problems and ideas go in [Issues](https://github.com/V3rkku1/ValEngine/issues), and changes in a pull request. Never send a key, a mappings file or anything
 extracted from the game, not even in an issue.
 
 ## License
