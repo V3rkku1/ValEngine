@@ -227,10 +227,6 @@ bool KillBanner::loading() const {
     return !allReady_.empty() && allReady_.back().second.wait_for(std::chrono::seconds(0)) != std::future_status::ready;
 }
 
-std::shared_ptr<KillBanner::Set> KillBanner::current() const {
-    return allReady_.empty() || loading() ? nullptr : allReady_.back().second.get();
-}
-
 // ORA (1) and Popmonz (2): the one of the variant on the weapon
 int KillBanner::which(const Set& k, const Request& p) {
     const int n = int(k.c.size());
@@ -247,14 +243,14 @@ void KillBanner::begin(const std::shared_ptr<Set>& k, const Request& p) {
 }
 
 bool KillBanner::show(Sound& sound, int turn, bool head, int state, double now, const P<ID3D11ShaderResourceView>& victim) {
-    if (!isReady()) return false;
+    if (!isReady() || allReady_.empty()) return false;
     victim_ = victim;
-    const Request p{turn, head, state, now};
-    const auto k = current();
-    if (!k) {
+    const Request p{turn, head, state, now, allReady_.back().second};
+    if (loading()) {
         wait_ = p;
         return false;
     }
+    const auto k = p.set.get();
     if (k->c.empty()) {
         error_ = k->error;
         return false;
@@ -270,7 +266,8 @@ void KillBanner::draw(ID3D11DeviceContext* x, float width, float height, double 
     if (wait_.t >= 0) {
         // the kill arrived before the read finished
         if (now - wait_.t > 1) wait_.t = -1;
-        else if (const auto k = current()) {
+        else if (wait_.set.wait_for(std::chrono::seconds(0)) == std::future_status::ready) {
+            const auto k = wait_.set.get();
             if (k->c.empty()) {
                 error_ = k->error;
                 wait_.t = -1;

@@ -61,6 +61,16 @@ int main(int n, char** a) {
     std::vector<unsigned char> img(saves ? size_t(W) * H * 3 : 0);
     size_t k = 0;
     int bad = 0;
+    // a kill right before another weapon comes to the hand keeps the banner of its own
+    for (const auto& [color, name] : colors) {
+        if (name.find("KillBannerData_Base") != name.npos) continue;
+        av.prepare(color);
+        av.show(sound, 1, false, 0, 100);
+        av.prepare("");
+        for (int i = 0; i < 5000 && av.inUse().empty(); i++, Sleep(1)) av.draw(x.Get(), float(L), float(A), 100);
+        if (name.find(av.inUse()) == name.npos || av.inUse().empty()) return std::printf("FAIL the banner of another weapon: %s\n", av.inUse().c_str()), 1;
+        break;
+    }
     for (const auto& [color, name] : colors) {
         av.prepare(color);
         while (av.loading()) Sleep(1);

@@ -85,13 +85,13 @@ private:
         bool head = false;
         int state = 0;
         double t = -1;
+        std::shared_future<std::shared_ptr<Set>> set;  // of the weapon that killed: another one may be in the hand when it is ready
     } wait_;
 
     P<ID3D11ShaderResourceView> victim_;
     std::shared_ptr<Collection> screen_;
     const View* view_ = nullptr;
     double t0_ = 0;
-    std::shared_ptr<Set> current() const;
     void begin(const std::shared_ptr<Set>& c, const Request& p);
     static int which(const Set& c, const Request& p);
     P<ID3D11VertexShader> vs_;
