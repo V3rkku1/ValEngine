@@ -1,0 +1,3 @@
+#!/bin/sh
+# What goes to GitHub has to pass tools/check_clean.ps1. The dev.ps1 setup turns this on.
+exec powershell -NoProfile -ExecutionPolicy Bypass -File tools/check_clean.ps1

@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <AssemblyName>extractor</AssemblyName>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <ServerGarbageCollector>false</ServerGarbageCollector>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../third_party/CUE4Parse/CUE4Parse/CUE4Parse.csproj" />
+    <PackageReference Include="NVorbis" Version="0.10.5" />
+    <EmbeddedResource Include="../../data_versions.txt" LogicalName="data_versions.txt" />
+    <None Include="../../third_party/ww2ogg/packed_codebooks_aoTuV_603.bin" CopyToOutputDirectory="PreserveNewest" Link="packed_codebooks_aoTuV_603.bin" />
+  </ItemGroup>
+  <!-- CUE4Parse goes on without its native part when it cannot build it; the animations need it -->
+  <Target Name="NeedNatives" AfterTargets="Build">
+    <Error Condition="!Exists('$(OutDir)CUE4Parse-Natives.dll')" Text="CUE4Parse-Natives.dll was not built: run tools/dev.ps1 setup" />
+  </Target>
+</Project>

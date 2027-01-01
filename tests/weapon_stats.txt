@@ -1,0 +1,1625 @@
+Ares acompanha 0.5 0.5
+Ares alcance 100000
+Ares automatica 1
+Ares cadencia 13
+Ares dano 1 0 30 0 0 2 3000 28 -0.0001 -0.0001
+Ares descontoTiro 0
+Ares equipar 1.25
+Ares erro 0 0 1 0 0 1 12 0.7 0 0
+Ares erro.estado 1 1 1 0.6
+Ares erro.mira 1.15 1.15 1.15 1.15
+Ares erro.miraSoma -0.25 -0.25 -0.25 -0.25
+Ares erro.mistura 0 0.15 0 0 0 0 0.25 1 0 0
+Ares gasta 1
+Ares jeito 0 0
+Ares lateral 0 0.2 0 0 0 2 6 0 0.00206 0.00206 2 10 1.5 0.07552 0.07552 2 15 1.85 0.04232 0.04232 2 20 1.95 0 -0.00118 2 27.69938 2.4 -0.01741 -0.01741 2 44 2.75 0.00219 0.00219
+Ares lateral.descida 0 0 2 0 0
+Ares lateral.descidaSoma 1
+Ares lateral.estado 1 1.4 1.4 0.6
+Ares lateral.mira 0.7 0.7 0.7 0.7
+Ares lateral.miraSoma 0 0 0 0
+Ares lateral.mistura 0 0.15 0 0 0 0 0.25 1 0 0
+Ares lateral.subida 2
+Ares mola1 200 0.95
+Ares mola2 400 0.65
+Ares movimento.descida 2 2.25 100 -111.1127 -111.116 2 4.5 3 0 0
+Ares movimento.descidaSoma 4
+Ares movimento.subida 1000000
+Ares movimento0 1 0 0 0 0 1 0.275 3 0 0 1 0.66 6 3.62888 0
+Ares movimento1 1 0.66 6.5 3.62888 0
+Ares movimento2 0 0 10 0 0
+Ares movimento3 1 0 0 0 0 1 0.3 0.4 3.62888 0
+Ares olhar1 3 89 4
+Ares olhar1m 3 89 4
+Ares olhar2 0 90 4
+Ares opacidade 2 0 1 -0.00113 -0.00244 2 5 0 -0.44363 -0.44363
+Ares pente 50
+Ares potencia 0.75 0.52 0.52 0.75
+Ares projeteis 1
+Ares queda 1 0 0.7 -3 0 2 0.225 0 0 0
+Ares rajada 0 0
+Ares recarga 3.25 2 0 0
+Ares regioes 1 2.5 0.85
+Ares reserva 100
+Ares toque 1
+Ares tranco 6 6 0 6 0.5 0.5
+Ares tranco.lateral 2 0 0 7.68967 7.68968 2 0.05 0.125 -0.03708 -0.03708 2 1 0 -0.1722 -0.1722
+Ares tranco.mira -1.25
+Ares tranco.mira.curva 0 0 0 5.26127 0 0 0.05 1 0.00179 -0.07294 2 0.06 1 -0.71646 -2.72341 2 1 0 -0.09717 -0.09717
+Ares tranco.vertical 2 0 0 7.68967 7.68968 2 0.05 0.125 -0.03708 -0.03708 2 1 0 -0.1722 -0.1722
+Ares troca.balas 6
+Ares troca.chance 0.05
+Ares troca.estado 1 1.5 1.5 0.67
+Ares troca.tempo 1
+Ares velocidade 0.76
+Ares vertical 2 0 0 0 0.84455 2 9 6 0.0387 0.60997 2 19 8 0.14375 0.4425 2 29 10 -0.00497 0.59585 2 39 12 0.08958 0.23691 0 47 13 0 0
+Ares vertical.descida 0 0 2 0 0
+Ares vertical.descidaSoma 1
+Ares vertical.estado 1 1.4 1.4 0.6
+Ares vertical.mira 1 1 1 0.7
+Ares vertical.miraSoma 0 0 0 0
+Ares vertical.mistura 0 0.15 0 0 0 0 0.25 1 0 0
+Ares vertical.subida 2
+Ares volta 0 0 0.025 0 0 0 5 0.65 0.38149 0.00305
+Ares voltaFixa 0.65
+Ares zoom 1.15 60
+Ares zoom.cadencia 1
+Ares zoom.distancia 27.5
+Ares zoom.tempo 0.25 0.15
+Ares zoom.velocidade 0.76
+Bandit acompanha 0.8 0.8
+Bandit alcance 100000
+Bandit automatica 0
+Bandit cadencia 5.1
+Bandit dano 1 0 39 0 0 0 3000 34 0 0
+Bandit descontoTiro 0
+Bandit equipar 0.75
+Bandit erro 2 0 0.275 0 0 2 1 0.55 0.12402 0.12402 0 2 0.9 0 0 1 3 2 0 0
+Bandit erro.estado 1 1 1 0.75
+Bandit erro.mira 1 1 1 1
+Bandit erro.miraSoma 0 0 0 0
+Bandit erro.mistura 0 0.15 0 0 0 0 0.25 1 0 0
+Bandit gasta 1
+Bandit jeito 0 0
+Bandit lateral 0 0 0 0 0
+Bandit lateral.descida 0 0 2 0 0
+Bandit lateral.descidaSoma 0.5
+Bandit lateral.estado 1 1.5 1.5 0.75
+Bandit lateral.mira 1 1 1 1
+Bandit lateral.miraSoma 0 0 0 0
+Bandit lateral.mistura 0 0.15 0 0 0 0 0.25 1 0 0
+Bandit lateral.subida 1000000
+Bandit mola1 300 0.75
+Bandit mola2 1050 0.65
+Bandit movimento.descida 2 1.25 100 -206.3319 -206.3427 2 2.5 3 0 0
+Bandit movimento.descidaSoma 4
+Bandit movimento.subida 1000000
+Bandit movimento0 1 0 0 0 0 1 0.275 1.2 0 0 1 0.62 2.7 3.62888 0
+Bandit movimento1 1 0.601 2.7 3.62888 0
+Bandit movimento2 0 0 7 0 0
+Bandit movimento3 2 0 0 0 0 1 0.25 0 -0.00274 0 2 0.3 0.5 3.62888 0
+Bandit opacidade 0 0 1 0.00542 0 2 3 0 -0.5279 -0.5279
+Bandit pente 8
+Bandit potencia 0.75 0.52 0.52 0.75
+Bandit projeteis 1
+Bandit queda 1 0 0.7 -3 0 2 0.225 0 0 0
+Bandit rajada 0 0
+Bandit recarga 1.5 0.85 0 0
+Bandit regioes 1 3.9 0.85
+Bandit reserva 24
+Bandit toque 4
+Bandit tranco 5.75 8 0 6 0.5 0.5
+Bandit tranco.lateral 0 0 0 7.68967 0 0 0.05 0.15 -0.03708 -0.03708 2 1 0 -0.1722 -0.1722
+Bandit tranco.vertical 0 0 0 7.68967 0 0 0.05 0.3 -0.03708 -0.03708 2 1 0 -0.1722 -0.1722
+Bandit troca.balas 0
+Bandit troca.chance 0
+Bandit troca.estado 1 3 6 0.5
+Bandit troca.tempo 0.225
+Bandit velocidade 0.85
+Bandit vertical 0 0 0 0 0 0 1 0.55 0 0 0 2 1 0 0 0 4 3 0 0
+Bandit vertical.descida 0 0 2 0 0
+Bandit vertical.descidaSoma 0.5
+Bandit vertical.estado 1 1.5 1.5 0.75
+Bandit vertical.mira 1 1 1 1
+Bandit vertical.miraSoma 0 0 0 0
+Bandit vertical.mistura 0 0.15 0 0 0 0 0.25 1 0 0
+Bandit vertical.subida 1000000
+Bandit volta 0 0 0.025 0.05988 0 0 4 0.4 0 0
+Bandit voltaFixa 0.4
+Bandit zoom.distancia 27.5
+Bucky acompanha 0 0
+Bucky alcance 5000
+Bucky alt.alcance 750
+Bucky alt.cadencia 1.111
+Bucky alt.dano 0 0 20 0 0
+Bucky alt.descontoTiro 0
+Bucky alt.erro 0 0 2 0 0
+Bucky alt.erro.estado 1 1 1 0.9
+Bucky alt.erro.mira 1 1 1 1
+Bucky alt.erro.miraSoma 0 0 0 0
+Bucky alt.erro.mistura 0 0.15 0 0 0 0 0.25 1 0 0
+Bucky alt.explode 1
+Bucky alt.gasta 1
+Bucky alt.jeito 2 2
+Bucky alt.lateral 0 0 0 0 0
+Bucky alt.lateral.descida 
+Bucky alt.lateral.descidaSoma 0
+Bucky alt.lateral.estado 1 1 1.5 1
+Bucky alt.lateral.mira 1 1 1 1
+Bucky alt.lateral.miraSoma 0 0 0 0
+Bucky alt.lateral.mistura 
+Bucky alt.lateral.subida 1000000
+Bucky alt.movimento.descida 2 1.25 100 -206.3319 -206.3427 2 2.5 3 0 0
+Bucky alt.movimento.descidaSoma 0
+Bucky alt.movimento.subida 1000000
+Bucky alt.movimento0 1 0 0 0 0 1 0.275 1 0 0 1 0.61 3 0 0
+Bucky alt.movimento1 1 0.61 3 0 0
+Bucky alt.movimento2 0 0 6 0 0
+Bucky alt.movimento3 1 0 0 0 0 1 0.3 0.7 0 0
+Bucky alt.potencia 1 1 1 1
+Bucky alt.projeteis 1
+Bucky alt.queda 1 0 0.7 -3 0 2 0.225 0 0 0
+Bucky alt.rajada 0 0
+Bucky alt.regioes 1 2 0.75
+Bucky alt.toque 1000
+Bucky alt.tranco.mira 0
+Bucky alt.troca.balas 0
+Bucky alt.troca.chance 0.03
+Bucky alt.troca.estado 1 3 6 0.5
+Bucky alt.troca.tempo 0.12
+Bucky alt.vertical 
+Bucky alt.vertical.descida 
+Bucky alt.vertical.descidaSoma 0
+Bucky alt.vertical.estado 1 1 1.5 1
+Bucky alt.vertical.mira 1 1 1 1
+Bucky alt.vertical.miraSoma 0 0 0 0
+Bucky alt.vertical.mistura 
+Bucky alt.vertical.subida 1000000
+Bucky alt.volta 
+Bucky alt.voltaFixa 0
+Bucky automatica 0
+Bucky cadencia 1.1
+Bucky dano 1 0 17 -0.03623 0 1 800 13 0 0 1 1200 9 0 0
+Bucky descontoTiro 0
+Bucky equipar 1
+Bucky erro 0 0 3 0 0
+Bucky erro.estado 1 1 1 0.85
+Bucky erro.mira 1 1 1 1
+Bucky erro.miraSoma 0 0 0 0
+Bucky erro.mistura 0 0.15 0 0 0 0 0.25 1 0 0
+Bucky gasta 1
+Bucky jeito 2 2
+Bucky lateral 
+Bucky lateral.descida 0 0 2 0 0
+Bucky lateral.descidaSoma 0.5
+Bucky lateral.estado 1 1.5 1.5 0.75
+Bucky lateral.mira 1 1 1 1
+Bucky lateral.miraSoma 0 0 0 0
+Bucky lateral.mistura 0 0.15 0 0 0 0 0.25 1 0 0
+Bucky lateral.subida 1000000
+Bucky mola1 500 0.7
+Bucky mola2 700 0.45
+Bucky movimento.descida 2 1.25 100 -206.3319 -206.3427 2 2.5 3 0 0
+Bucky movimento.descidaSoma 4
+Bucky movimento.subida 1000000
+Bucky movimento0 1 0 0 0 0 1 0.275 1 0 0 1 0.61 2 3.62888 0
+Bucky movimento1 1 0.67 2 3.62888 0
+Bucky movimento2 0 0 4 0 0
+Bucky movimento3 1 0 0 0 0 1 0.3 0.5 3.62888 0
+Bucky olhar1 3 89 4
+Bucky olhar2 3 89 4
+Bucky opacidade 0 0 1 0.00542 0 2 3 0 -0.5279 -0.5279
+Bucky pente 5
+Bucky potencia 1 1 1 1
+Bucky projeteis 15
+Bucky queda 1 0 0.7 -3 0 2 0.225 0 0 0
+Bucky rajada 0 0
+Bucky recarga 0.5 0.2 0.25 1
+Bucky regioes 1 2 0.85
+Bucky reserva 10
+Bucky toque 1000
+Bucky tranco 0 6 0 6 1 1
+Bucky tranco.lateral 0 0 0 0 0 2 0.01 0.4 -0.00132 -0.00132 2 0.25 0 -2.94916 -2.94925
+Bucky tranco.vertical 0 0 0 0 0 2 0.01 2.75 -0.00132 -0.00132 2 0.25 0 -22.12248 -22.12276
+Bucky troca.balas 0
+Bucky troca.chance 0.03
+Bucky troca.estado 1 3 6 0.5
+Bucky troca.tempo 0.225
+Bucky velocidade 0.75
+Bucky vertical 0 0 0 0 0
+Bucky vertical.descida 0 0 2 0 0
+Bucky vertical.descidaSoma 0.5
+Bucky vertical.estado 1 1.5 1.5 0.75
+Bucky vertical.mira 1 1 1 1
+Bucky vertical.miraSoma 0 0 0 0
+Bucky vertical.mistura 0 0.15 0 0 0 0 0.25 1 0 0
+Bucky vertical.subida 1000000
+Bucky volta 0 0 0.01 0 0
+Bucky voltaFixa 0
+Bucky zoom.distancia 27.5
+Bulldog acompanha 0.5 0.5
+Bulldog alcance 100000
+Bulldog alt.alcance 100000
+Bulldog alt.cadencia 13.333
+Bulldog alt.dano 1 0 35 0 0
+Bulldog alt.descontoTiro 0
+Bulldog alt.erro 0 0 0.1 0 0 0 1 0.18 0 0 0 2 0.4 0 0 0 3 0.82 0 0 0 4 1.5 0 0
+Bulldog alt.erro.estado 1 1 1 0.75
+Bulldog alt.erro.mira 1 1 1 1
+Bulldog alt.erro.miraSoma 0 0 0 0
+Bulldog alt.erro.mistura 0 0.15 0 0 0 0 0.25 1 0 0
+Bulldog alt.gasta 1
+Bulldog alt.jeito 0 0
+Bulldog alt.lateral 0 0 0 0 0 2 4 0 -0.00693 -0.00692 2 5 0.6 0.38149 0.00305
+Bulldog alt.lateral.descida 0 0 2 0 0
+Bulldog alt.lateral.descidaSoma 0.5
+Bulldog alt.lateral.estado 1 1 1 0.75
+Bulldog alt.lateral.mira 1 1 1 1
+Bulldog alt.lateral.miraSoma 0 0 0 0
+Bulldog alt.lateral.mistura 0 0.15 0 0 0 0 0.25 1 0 0
+Bulldog alt.lateral.subida 1000000
+Bulldog alt.movimento.descida 2 1.25 100 -206.3319 -206.3427 2 2.5 3 0 0
+Bulldog alt.movimento.descidaSoma 4
+Bulldog alt.movimento.subida 1000000
+Bulldog alt.movimento0 1 0 0 0 0 1 0.275 3 0 0 1 0.601 5 3.62888 0
+Bulldog alt.movimento1 1 0.601 6 3.62888 0
+Bulldog alt.movimento2 0 0 10 0 0
+Bulldog alt.movimento3 2 0 0 0 0 0 0.29 0 -0.00274 -0.00274 2 0.3 0.8 3.62888 0
+Bulldog alt.potencia 1 1 1 1
+Bulldog alt.projeteis 1
+Bulldog alt.queda 1 0 0.7 -3 0 2 0.225 0 0 0
+Bulldog alt.rajada 3 0.25
+Bulldog alt.regioes 1 3.3 0.85
+Bulldog alt.toque 1000
+Bulldog alt.tranco.mira -5
+Bulldog alt.troca.balas 3
+Bulldog alt.troca.chance 0.06
+Bulldog alt.troca.estado 1 3 6 0.5
+Bulldog alt.troca.tempo 0.225
+Bulldog alt.vertical 0 0 0 0 0 0 1 0.1 0 0 0 2 0.4 0 0 0 3 0.9 0 0 0 4 1.7 0 0 0 5 2.75 0 0 0 6 4 0 0
+Bulldog alt.vertical.descida 0 0 2 0 0
+Bulldog alt.vertical.descidaSoma 0.5
+Bulldog alt.vertical.estado 1 1 1 0.75
+Bulldog alt.vertical.mira 1 1 1 1
+Bulldog alt.vertical.miraSoma 0 0 0 0
+Bulldog alt.vertical.mistura 0 0.15 0 0 0 0 0.25 1 0 0
+Bulldog alt.vertical.subida 1000000
+Bulldog alt.volta 0 0 0 0.06571 0 2 3 0.35 0.24828 0.24912
+Bulldog alt.voltaFixa 0.3
+Bulldog automatica 1
+Bulldog cadencia 10
+Bulldog dano 1 0 35 0 0
+Bulldog descontoTiro 0
+Bulldog equipar 1
+Bulldog erro 2 0 0.3 0 0 2 1 0.4 0.27165 0 0 2 0.5 0.33398 0.20833 0 6 1.25 0 0
+Bulldog erro.estado 1 1 1 0.85
+Bulldog erro.mira 1 1 1 1
+Bulldog erro.miraSoma 0 0 0 0
+Bulldog erro.mistura 0 0.15 0 0 0 0 0.25 1 0 0
+Bulldog gasta 1
+Bulldog jeito 0 0
+Bulldog lateral 2 0 0 0 0 2 2 0.1 0.0984 0.0984 2 5 0.5 -0.22963 -0.22963 2 9 -1.50738 -0.33637 -0.33637 2 11.90141 -1.82144 -0.02387 -0.02387 2 14.8479 -1.64696 0 0 2 17.79439 -1.82144 0.00351 0.00351 2 19.82645 -1.62951 0.00139 0.00139 2 21.94647 -1.81565 -0.01188 -0.01188 2 24.10763 -1.68036 0 0
+Bulldog lateral.descida 0 0 2 0 0
+Bulldog lateral.descidaSoma 1
+Bulldog lateral.estado 1 1.5 1.5 0.85
+Bulldog lateral.mira 1 1 1 1
+Bulldog lateral.miraSoma 0 0 0 0
+Bulldog lateral.mistura 0 0.15 0 0 0 0 0.25 1 0 0
+Bulldog lateral.subida 12
+Bulldog mola1 400 0.75
+Bulldog mola2 700 0.68
+Bulldog movimento.descida 2 1.25 100 -206.3319 -206.3427 2 2.5 3 0 0
+Bulldog movimento.descidaSoma 4
+Bulldog movimento.subida 1000000
+Bulldog movimento0 1 0 0 0 0 1 0.275 3 0 0 1 0.601 5 3.62888 0
+Bulldog movimento1 1 0.601 6 3.62888 0
+Bulldog movimento2 0 0 10 0 0
+Bulldog movimento3 2 0 0 0 0 0 0.29 0 -0.00274 -0.00274 2 0.3 0.8 3.62888 0
+Bulldog olhar1 3 89 4
+Bulldog olhar1m 3 89 4
+Bulldog olhar2 3 89 4
+Bulldog opacidade 2 0 1 -0.00113 -0.00244 2 5.75 0 -0.44363 -0.44363
+Bulldog pente 24
+Bulldog potencia 0.75 0.52 0.52 0.75
+Bulldog projeteis 1
+Bulldog queda 1 0 0.7 -3 0 2 0.225 0 0 0
+Bulldog rajada 0 0.2
+Bulldog recarga 2.5 1.65 0 0
+Bulldog regioes 1 3.3 0.85
+Bulldog reserva 72
+Bulldog toque 3
+Bulldog tranco 5 7 0 2 0.8 0.8
+Bulldog tranco.lateral 0 0 0 0 0 2 0.01 0.15 -0.05936 -0.05936 2 1 0 -0.29936 -0.29936
+Bulldog tranco.mira -5
+Bulldog tranco.mira.curva 0 0 0 5.26127 0 0 0.05 1 0.00179 -0.07294 2 0.06 1 -0.71646 -2.72341 2 1 0 -0.09717 -0.09717
+Bulldog tranco.vertical 0 0 0 0 0 2 0.01 0.15 -0.05936 -0.05936 2 1 0 -0.29936 -0.29936
+Bulldog troca.balas 6
+Bulldog troca.chance 0.1
+Bulldog troca.estado 1 1.5 1.5 0.67
+Bulldog troca.tempo 0.6
+Bulldog velocidade 0.8
+Bulldog vertical 0 0 0 0 0 0 1 0.35 0 0 0 2 0.8 1.10264 1.10263 2 7 5.5 0.56148 0.35335 2 9.22723 6.08017 0.03096 0.01987 2 11.78457 5.81774 0.06465 0.06465 2 14.01342 6.38961 0.03094 0.03094 2 16.50917 5.9639 0.03101 0.03101 2 18.58897 6.53152 0.04332 0.04332 2 20.87674 6.15311 0.04788 0.04788 2 22.54058 6.72073 0 0
+Bulldog vertical.descida 0 0 2 0 0
+Bulldog vertical.descidaSoma 1
+Bulldog vertical.estado 1 1.5 1.5 0.85
+Bulldog vertical.mira 1 1 1 1
+Bulldog vertical.miraSoma 0 0 0 0
+Bulldog vertical.mistura 0 0.15 0 0 0 0 0.25 1 0 0
+Bulldog vertical.subida 12
+Bulldog volta 0 0 0.02 0.70502 0 0 4 0.35 0 0
+Bulldog voltaFixa 0.35
+Bulldog zoom 1.25 55.2
+Bulldog zoom.cadencia 1
+Bulldog zoom.distancia 27.5
+Bulldog zoom.tempo 0.15 0.15
+Bulldog zoom.velocidade 0.76
+Classic acompanha 0.8 0.8
+Classic alcance 100000
+Classic alt.alcance 100000
+Classic alt.cadencia 2.22
+Classic alt.dano 1 0 26 0 0 0 3000 22 0 0
+Classic alt.descontoTiro 0
+Classic alt.erro 1 0 1.9 0 0 1 1 2.4 0 0 0 1.4 6 0 0
+Classic alt.erro.estado 1 1 1 0.9
+Classic alt.erro.mira 1 1 1 1
+Classic alt.erro.miraSoma 0 0 0 0
+Classic alt.erro.mistura 0 0.15 0 0 0 0 0.25 1 0 0
+Classic alt.gasta 3
+Classic alt.jeito 2 2
+Classic alt.lateral 
+Classic alt.lateral.descida 0 0 2 0 0
+Classic alt.lateral.descidaSoma 0.5
+Classic alt.lateral.estado 1 1.5 1.5 0.75
+Classic alt.lateral.mira 1 1 1 1
+Classic alt.lateral.miraSoma 0 0 0 0
+Classic alt.lateral.mistura 
+Classic alt.lateral.subida 1000000
+Classic alt.movimento.descida 2 1.25 100 -206.3319 -206.3427 2 2.5 3 0 0
+Classic alt.movimento.descidaSoma 4
+Classic alt.movimento.subida 1000000
+Classic alt.movimento0 1 0 0 0 0 1 0.275 0.6 0 0 1 0.62 1.5 3.62888 0
+Classic alt.movimento1 1 0.601 1.5 3.62888 0
+Classic alt.movimento2 0 0 2.25 0 0
+Classic alt.movimento3 2 0 0 0 0
+Classic alt.potencia 0.75 0.52 0.52 0.75
+Classic alt.projeteis 3
+Classic alt.queda 
+Classic alt.rajada 0 0
+Classic alt.regioes 1 3 0.85
+Classic alt.toque 1000
+Classic alt.tranco.mira 0
+Classic alt.troca.balas 0
+Classic alt.troca.chance 0.03
+Classic alt.troca.estado 1 3 6 0.5
+Classic alt.troca.tempo 0.12
+Classic alt.vertical 0 0 0 0 0
+Classic alt.vertical.descida 0 0 2 0 0
+Classic alt.vertical.descidaSoma 0.5
+Classic alt.vertical.estado 1 1.5 1.5 0.75
+Classic alt.vertical.mira 1 1 1 1
+Classic alt.vertical.miraSoma 0 0 0 0
+Classic alt.vertical.mistura 
+Classic alt.vertical.subida 1000000
+Classic alt.volta 0 0 0 0.38149 0 0 0 0 0 0 0 0.05 0.1 0 0
+Classic alt.voltaFixa 0.1
+Classic automatica 0
+Classic cadencia 6.75
+Classic dano 1 0 26 0 0 0 3000 22 0 0
+Classic descontoTiro 0
+Classic equipar 0.75
+Classic erro 2 0 0.4 0 0 2 1 0.8 0.0429 0.0429 1 3 1.8 0 0
+Classic erro.estado 1 1 1 0.75
+Classic erro.mira 1 1 1 1
+Classic erro.miraSoma 0 0 0 0
+Classic erro.mistura 0 0.15 0 0 0 0 0.25 1 0 0
+Classic gasta 1
+Classic jeito 0 0
+Classic lateral 0 0 0 0 0
+Classic lateral.descida 0 0 2 0 0
+Classic lateral.descidaSoma 0.5
+Classic lateral.estado 1 1.5 1.5 0.75
+Classic lateral.mira 1 1 1 1
+Classic lateral.miraSoma 0 0 0 0
+Classic lateral.mistura 0 0.15 0 0 0 0 0.25 1 0 0
+Classic lateral.subida 1000000
+Classic mola1 400 0.75
+Classic mola2 1000 0.55
+Classic movimento.descida 2 1.25 100 -206.3319 -206.3427 2 2.5 3 0 0
+Classic movimento.descidaSoma 4
+Classic movimento.subida 1000000
+Classic movimento0 1 0 0 0 0 1 0.275 1.1 0 0 1 0.62 2.1 3.62888 0
+Classic movimento1 1 0.601 2.3 3.62888 0
+Classic movimento2 0 0 7 0 0
+Classic movimento3 2 0 0 0 0 1 0.25 0 -0.00274 0 2 0.3 0.5 3.62888 0
+Classic opacidade 0 0 1 0.00542 0 2 3 0 -0.5279 -0.5279
+Classic pente 12
+Classic potencia 0.75 0.52 0.52 0.75
+Classic projeteis 1
+Classic queda 1 0 0.7 -3 0 2 0.225 0 0 0
+Classic rajada 0 0
+Classic recarga 1.75 1.15 0 0
+Classic regioes 1 3 0.85
+Classic reserva 36
+Classic toque 4
+Classic tranco 5 6 0 6 1 1
+Classic tranco.lateral 0 0 0 0 0 0 0.025 0.15 0 0 0 1 0 0 0
+Classic tranco.vertical 0 0 0 7.68967 0 0 0.025 0.15 -0.03708 -0.03708 0 1 0 -0.1722 -0.1722
+Classic troca.balas 0
+Classic troca.chance 0
+Classic troca.estado 1 3 6 0.5
+Classic troca.tempo 0.225
+Classic velocidade 0.85
+Classic vertical 0 0 0 0 0 0 3 1 0 0
+Classic vertical.descida 0 0 2 0 0
+Classic vertical.descidaSoma 0.5
+Classic vertical.estado 1 1.5 1.5 0.75
+Classic vertical.mira 1 1 1 1
+Classic vertical.miraSoma 0 0 0 0
+Classic vertical.mistura 0 0.15 0 0 0 0 0.25 1 0 0
+Classic vertical.subida 1000000
+Classic volta 0 0 0.025 0 0 0 4 0.3 0.38149 0.00305
+Classic voltaFixa 0.3
+Classic zoom.distancia 27.5
+Frenzy acompanha 0.5 0.5
+Frenzy alcance 100000
+Frenzy automatica 1
+Frenzy cadencia 10
+Frenzy dano 1 0 26 0 0 0 2000 21 0 0
+Frenzy descontoTiro 0
+Frenzy equipar 1
+Frenzy erro 0 0 0.65 0.28462 0 0 1 0.85 0.02564 0.54055 0 2 1.05 0.02266 0.42176 0 4 1.7 0 0
+Frenzy erro.estado 1 1 1 0.85
+Frenzy erro.mira 1 1 1 1
+Frenzy erro.miraSoma 0 0 0 0
+Frenzy erro.mistura 0 0.15 0 0 0 0 0.25 1 0 0
+Frenzy gasta 1
+Frenzy jeito 0 0
+Frenzy lateral 2 0 0 0 0 2 2 0 0.00272 0.00272 2 5 1.25 0.62956 0.00305
+Frenzy lateral.descida 0 0 2 0 0
+Frenzy lateral.descidaSoma 1
+Frenzy lateral.estado 1 1.25 1.25 0.85
+Frenzy lateral.mira 1 1 1 1
+Frenzy lateral.miraSoma 0 0 0 0
+Frenzy lateral.mistura 0 0.15 0 0 0 0 0.25 1 0 0
+Frenzy lateral.subida 12
+Frenzy mola1 450 0.75
+Frenzy mola2 1100 0.65
+Frenzy movimento.descida 2 1.25 100 -206.3319 -206.3427 2 2.5 3 0 0
+Frenzy movimento.descidaSoma 4
+Frenzy movimento.subida 1000000
+Frenzy movimento0 1 0 0 0 0 1 0.275 0.8 0 0 1 0.62 2 3.62888 0
+Frenzy movimento1 1 0.62 2 3.62888 0
+Frenzy movimento2 0 0 7 0 0
+Frenzy movimento3 2 0 0 0 0 1 0.25 0 -0.00274 0 2 0.3 0.5 3.62888 0
+Frenzy olhar1 0 90 4
+Frenzy olhar2 0 90 4
+Frenzy opacidade 2 0 1 -0.00113 -0.00244 2 4 0 -0.44363 -0.44363
+Frenzy pente 15
+Frenzy potencia 0.75 0.52 0.52 0.75
+Frenzy projeteis 1
+Frenzy queda 1 0 0.7 -3 0 2 0.225 0 0 0
+Frenzy rajada 0 0
+Frenzy recarga 1.5 1.1 0 0
+Frenzy regioes 1 3 0.85
+Frenzy reserva 45
+Frenzy toque 3
+Frenzy tranco 2.75 6 0 6 1 1
+Frenzy tranco.lateral 2 0 0 7.68967 7.68968 2 0.05 0.15 -0.03708 -0.03708 2 1 0 -0.1722 -0.1722
+Frenzy tranco.vertical 2 0 0 7.68967 7.68968 2 0.05 0.15 -0.03708 -0.03708 2 1 0 -0.1722 -0.1722
+Frenzy troca.balas 4
+Frenzy troca.chance 0.03
+Frenzy troca.estado 1 1.5 1.5 0.67
+Frenzy troca.tempo 0.25
+Frenzy velocidade 0.85
+Frenzy vertical 0 0 0 0.91877 0 0 1 0.4 0 0 0 2 0.9 2.00443 2.00443 2 4 5.5 3.32129 1.1
+Frenzy vertical.descida 0 0 2 0 0
+Frenzy vertical.descidaSoma 1
+Frenzy vertical.estado 1 1.5 1.25 0.85
+Frenzy vertical.mira 1 1 1 1
+Frenzy vertical.miraSoma 0 0 0 0
+Frenzy vertical.mistura 0 0.15 0 0 0 0 0.25 1 0 0
+Frenzy vertical.subida 12
+Frenzy volta 0 0 0.025 0 0 0 5 0.4 0.38149 0.00305
+Frenzy voltaFixa 0.45
+Frenzy zoom.distancia 27.5
+Ghost acompanha 0.8 0.8
+Ghost alcance 100000
+Ghost automatica 0
+Ghost cadencia 6.75
+Ghost dano 1 0 30 0 0 0 3000 25 0 0
+Ghost descontoTiro 0
+Ghost equipar 0.75
+Ghost erro 2 0 0.3 0 0 2 1 0.65 0.12402 0.12402 1 3 1.65 0 0
+Ghost erro.estado 1 1 1 0.75
+Ghost erro.mira 1 1 1 1
+Ghost erro.miraSoma 0 0 0 0
+Ghost erro.mistura 0 0.15 0 0 0 0 0.25 1 0 0
+Ghost gasta 1
+Ghost jeito 0 0
+Ghost lateral 0 0 0 0 0
+Ghost lateral.descida 0 0 2 0 0
+Ghost lateral.descidaSoma 0.5
+Ghost lateral.estado 1 1.5 1.5 0.75
+Ghost lateral.mira 1 1 1 1
+Ghost lateral.miraSoma 0 0 0 0
+Ghost lateral.mistura 0 0.15 0 0 0 0 0.25 1 0 0
+Ghost lateral.subida 1000000
+Ghost mola1 300 0.75
+Ghost mola2 1050 0.65
+Ghost movimento.descida 2 1.25 100 -206.3319 -206.3427 2 2.5 3 0 0
+Ghost movimento.descidaSoma 4
+Ghost movimento.subida 1000000
+Ghost movimento0 1 0 0 0 0 1 0.275 1.1 0 0 1 0.62 2.3 3.62888 0
+Ghost movimento1 1 0.601 2.3 3.62888 0
+Ghost movimento2 0 0 7 0 0
+Ghost movimento3 2 0 0 0 0 1 0.25 0 -0.00274 0 2 0.3 0.5 3.62888 0
+Ghost opacidade 0 0 1 0.00542 0 2 3 0 -0.5279 -0.5279
+Ghost pente 13
+Ghost potencia 0.75 0.52 0.52 0.75
+Ghost projeteis 1
+Ghost queda 1 0 0.7 -3 0 2 0.225 0 0 0
+Ghost rajada 0 0
+Ghost recarga 1.5 0.85 0 0
+Ghost regioes 1 3.5 0.85
+Ghost reserva 39
+Ghost toque 4
+Ghost tranco 8 6 0 6 1 1
+Ghost tranco.lateral 0 0 0 7.68967 0 0 0.025 0.15 -0.03708 -0.03708 2 1 0 -0.1722 -0.1722
+Ghost tranco.vertical 0 0 0 7.68967 0 0 0.025 0.15 -0.03708 -0.03708 2 1 0 -0.1722 -0.1722
+Ghost troca.balas 0
+Ghost troca.chance 0
+Ghost troca.estado 1 3 6 0.5
+Ghost troca.tempo 0.225
+Ghost velocidade 0.85
+Ghost vertical 0 0 0 0 0 0 5 2 0 0
+Ghost vertical.descida 0 0 2 0 0
+Ghost vertical.descidaSoma 0.5
+Ghost vertical.estado 1 1.5 1.5 0.75
+Ghost vertical.mira 1 1 1 1
+Ghost vertical.miraSoma 0 0 0 0
+Ghost vertical.mistura 0 0.15 0 0 0 0 0.25 1 0 0
+Ghost vertical.subida 1000000
+Ghost volta 0 0 0.025 0.08006 0 2 4 0.3 0.1639 0.06331
+Ghost voltaFixa 0.3
+Ghost zoom.distancia 27.5
+Guardian acompanha 0.5 0.5
+Guardian alcance 100000
+Guardian automatica 0
+Guardian cadencia 5.25
+Guardian dano 1 0 65 0 0
+Guardian descontoTiro 0
+Guardian equipar 1
+Guardian erro 1 0 0.1 0 0 1 1 0.3 0 0 1 2 1.1 0 0 0 3 1.6 0 0
+Guardian erro.estado 1 1 1 0.85
+Guardian erro.mira 1 1 1 1
+Guardian erro.miraSoma -0.1 -0.1 -0.1 -0.1
+Guardian erro.mistura 0 0.15 0 0 0 0 0.25 1 0 0
+Guardian gasta 1
+Guardian jeito 0 0
+Guardian lateral 2 0 0 -0.00973 -0.00973 2 2 -0.1 -0.14197 -0.14197 2 7 -1.25 -0.11627 -0.11627
+Guardian lateral.descida 0 0 2 0 0
+Guardian lateral.descidaSoma 1
+Guardian lateral.estado 1 1.5 1.5 0.85
+Guardian lateral.mira 1 1 1 1
+Guardian lateral.miraSoma 0 0 0 0
+Guardian lateral.mistura 0 0.15 0 0 0 0 0.25 1 0 0
+Guardian lateral.subida 12
+Guardian mola1 600 0.7
+Guardian mola2 775 0.6
+Guardian movimento.descida 2 1.25 100 -206.3319 -206.3427 2 2.5 3 0 0
+Guardian movimento.descidaSoma 4
+Guardian movimento.subida 1000000
+Guardian movimento0 1 0 0 0 0 1 0.275 3 0 0 1 0.601 5 3.62888 0
+Guardian movimento1 1 0.601 6 3.62888 0
+Guardian movimento2 0 0 10 0 0
+Guardian movimento3 2 0 0 0 0 0 0.29 0 -0.00274 -0.00274 2 0.3 0.8 3.62888 0
+Guardian olhar1 3 89 4
+Guardian olhar1m 3 89 4
+Guardian olhar2 3 89 4
+Guardian opacidade 2 0 1 -0.00113 -0.00244 2 4 0 -0.70467 -0.70466
+Guardian pente 12
+Guardian potencia 0.75 0.52 0.52 0.75
+Guardian projeteis 1
+Guardian queda 1 0 0.7 -3 0 2 0.225 0 0 0
+Guardian rajada 0 0
+Guardian recarga 2.5 1.35 0 0
+Guardian regioes 1 3 0.75
+Guardian reserva 36
+Guardian toque 10
+Guardian tranco 8 8 0 6 0.8 0.8
+Guardian tranco.lateral 0 0 0 7.68967 0 0 0.025 0.15 -0.03708 -0.03708 0 1 0 -0.1722 -0.1722
+Guardian tranco.mira -7.5
+Guardian tranco.mira.curva 0 0 0 5.26127 0 0 0.05 1 0.00179 -0.07294 2 0.06 1 -0.71646 -2.72341 2 1 0 -0.09717 -0.09717
+Guardian tranco.vertical 0 0 0 7.68967 0 0 0.025 0.15 -0.03708 -0.03708 0 1 0 -0.1722 -0.1722
+Guardian troca.balas 3
+Guardian troca.chance 0.085
+Guardian troca.estado 1 1.5 1.5 0.67
+Guardian troca.tempo 0.2
+Guardian velocidade 0.8
+Guardian vertical 0 0 0 0.00103 0 0 1 0.25 0 0 0 2 1 0 0 2 6 5 1.81265 2.72093
+Guardian vertical.descida 0 0 2 0 0
+Guardian vertical.descidaSoma 1
+Guardian vertical.estado 1 1.5 1.5 0.85
+Guardian vertical.mira 1 1 1 1
+Guardian vertical.miraSoma 0 0 0 0
+Guardian vertical.mistura 0 0.15 0 0 0 0 0.25 1 0 0
+Guardian vertical.subida 12
+Guardian volta 0 0 0.05 0.01929 0 0 3 0.295 0.00269 0.00269
+Guardian voltaFixa 0.295
+Guardian zoom 1.5 25
+Guardian zoom.cadencia 1
+Guardian zoom.distancia 50
+Guardian zoom.tempo 0.15 0.15
+Guardian zoom.velocidade 0.76
+Judge acompanha 0.8 0
+Judge alcance 100000
+Judge automatica 1
+Judge cadencia 3.5
+Judge dano 1 0 17 0 0 1 1000 10 0 0 0 1500 7 0 0
+Judge descontoTiro 0
+Judge equipar 1
+Judge erro 2 0 2.5 0 0 2 1 3 0.00104 0.00104 2 2 3.5 0.00602 0.00602 0 3 4 0 0
+Judge erro.estado 1 1 1 0.85
+Judge erro.mira 1 1 1 1
+Judge erro.miraSoma 0 0 0 0
+Judge erro.mistura 0 0.15 0 0 0 0 0.25 1 0 0
+Judge gasta 1
+Judge jeito 0 0
+Judge lateral 2 0 0 1.16207 1.16207 0 2 2.5 0 0
+Judge lateral.descida 0 0 2 0 0
+Judge lateral.descidaSoma 0.5
+Judge lateral.estado 1 1.5 1.5 0.75
+Judge lateral.mira 1 1 1 1
+Judge lateral.miraSoma 0 0 0 0
+Judge lateral.mistura 0 0.15 0 0 0 0 0.25 1 0 0
+Judge lateral.subida 1000000
+Judge mola1 290 0.72
+Judge mola2 500 0.5
+Judge movimento.descida 2 1.25 100 -206.3319 -206.3427 2 2.5 3 0 0
+Judge movimento.descidaSoma 4
+Judge movimento.subida 1000000
+Judge movimento0 1 0 0 0 0 1 0.275 1 0 0 1 0.61 2 3.62888 0
+Judge movimento1 1 0.67 2 3.62888 0
+Judge movimento2 0 0 4 0 0
+Judge movimento3 1 0 0 0 0 1 0.3 0.5 3.62888 0
+Judge olhar1 3 89 4
+Judge olhar2 3 89 4
+Judge opacidade 0 0 1 0.00542 0 2 3 0 -0.5279 -0.5279
+Judge pente 5
+Judge potencia 1 1 1 1
+Judge projeteis 12
+Judge queda 1 0 0.7 -3 0 2 0.225 0 0 0
+Judge rajada 0 0
+Judge recarga 2.2 1.45 0 0
+Judge regioes 1 2 0.85
+Judge reserva 15
+Judge toque 4
+Judge tranco 0 6 0 6 0.5 0.5
+Judge tranco.lateral 2 0 0 7.68967 7.68968 2 0.05 0.15 -0.03708 -0.03708 2 1 0 -0.1722 -0.1722
+Judge tranco.vertical 2 0 0 7.68967 7.68968 2 0.05 0.15 -0.03708 -0.03708 2 1 0 -0.1722 -0.1722
+Judge troca.balas 0
+Judge troca.chance 0.1
+Judge troca.estado 1 4 6 0.5
+Judge troca.tempo 0.175
+Judge velocidade 0.75
+Judge vertical 0 0 0 0 0 2 3 5 0.9 0.9 2 4 6 0.01066 0.01066 2 6 5 0.11233 0.11233 0 7 6.25 0 0
+Judge vertical.descida 0 0 2 0 0
+Judge vertical.descidaSoma 0.5
+Judge vertical.estado 1 1.5 1.5 0.75
+Judge vertical.mira 1 1 1 1
+Judge vertical.miraSoma 0 0 0 0
+Judge vertical.mistura 0 0.15 0 0 0 0 0.25 1 0 0
+Judge vertical.subida 1000000
+Judge volta 0 0 0.025 0 0 2 4 0.4 0 0.00305
+Judge voltaFixa 0.4
+Judge zoom.distancia 27.5
+Marshal acompanha 0.5 0.5
+Marshal alcance 100000
+Marshal automatica 0
+Marshal cadencia 1.5
+Marshal dano 1 0 101 0 0
+Marshal descontoTiro 0
+Marshal equipar 1.25
+Marshal erro 0 0 1 0 0 0 0.05 1.25 0 0
+Marshal erro.estado 1 1 1 0.9
+Marshal erro.mira 1 1 1 1
+Marshal erro.miraSoma 0 0 0 0
+Marshal erro.mistura 0 0.15 0 0 0 0 0.25 1 0 0
+Marshal gasta 1
+Marshal jeito 0 0
+Marshal lateral 0 0 0 0 0
+Marshal lateral.descida 0 0 2 0 0
+Marshal lateral.descidaSoma 0.5
+Marshal lateral.estado 1 1.5 1.5 0.75
+Marshal lateral.mira 1 1 1 1
+Marshal lateral.miraSoma 0 0 0 0
+Marshal lateral.mistura 0 0.15 0 0 0 0 0.25 1 0 0
+Marshal lateral.subida 1000000
+Marshal mira.descontoTiro 0
+Marshal mira.erro 0 0 0 0 0 0 0.05 0.5 0 0
+Marshal mira.erro.estado 1 1 1 1
+Marshal mira.erro.mira 1 1 1 1
+Marshal mira.erro.miraSoma 0 0 0 0
+Marshal mira.erro.mistura 
+Marshal mira.jeito 2 2
+Marshal mira.lateral 0 0 0 0 0 0 1 1 0 0
+Marshal mira.lateral.descida 0 0 2 0 0
+Marshal mira.lateral.descidaSoma 0.5
+Marshal mira.lateral.estado 1 1.5 1.5 1
+Marshal mira.lateral.mira 1 1 1 1
+Marshal mira.lateral.miraSoma 0 0 0 0
+Marshal mira.lateral.mistura 
+Marshal mira.lateral.subida 1000000
+Marshal mira.movimento.descida 2 1.25 100 -206.3319 -206.3427 2 2.5 3 0 0
+Marshal mira.movimento.descidaSoma 4
+Marshal mira.movimento.subida 1000000
+Marshal mira.movimento0 1 0 0 0 0 1 0.3 10 0 0 1 0.62 15 3.62888 0
+Marshal mira.movimento1 1 0.62 15 3.62888 0
+Marshal mira.movimento2 0 0 10 0 0
+Marshal mira.movimento3 1 0 0 0 0 1 0.3 7.5 0 0
+Marshal mira.potencia 0.5 0.5 0.5 0.5
+Marshal mira.queda 1 0 0.7 -3 0 2 0.225 0 0 0
+Marshal mira.toque 1000
+Marshal mira.troca.balas 0
+Marshal mira.troca.chance 0.03
+Marshal mira.troca.estado 1 3 6 0.5
+Marshal mira.troca.tempo 0.12
+Marshal mira.vertical 0 0 0 0 0 0 1 3 0 0
+Marshal mira.vertical.descida 0 0 2 0 0
+Marshal mira.vertical.descidaSoma 0.5
+Marshal mira.vertical.estado 1 1.5 1.5 1
+Marshal mira.vertical.mira 1 1 1 1
+Marshal mira.vertical.miraSoma 0 0 0 0
+Marshal mira.vertical.mistura 
+Marshal mira.vertical.subida 1000000
+Marshal mira.volta 0 0 0 0 0
+Marshal mira.voltaFixa 0
+Marshal mola1 700 0.65
+Marshal mola2 600 0.45
+Marshal movimento.descida 2 1.25 100 -206.3319 -206.3427 2 2.5 3 0 0
+Marshal movimento.descidaSoma 4
+Marshal movimento.subida 1000000
+Marshal movimento0 1 0 0 0 0 1 0.3 10 0 0 1 0.62 15 3.62888 0
+Marshal movimento1 1 0.62 15 3.62888 0
+Marshal movimento2 0 0 20 0 0
+Marshal movimento3 1 0 0 0 0 1 0.3 7.5 0 0
+Marshal olhar1 3 89 4
+Marshal olhar1m 0 90 4
+Marshal olhar2 3 89 4
+Marshal olhar2m 0 90 4
+Marshal opacidade 0 0 1 0.00542 0 2 3 0 -0.5279 -0.5279
+Marshal pente 5
+Marshal potencia 0.75 0.52 0.52 0.75
+Marshal projeteis 1
+Marshal queda 1 0 0.7 -3 0 2 0.225 0 0 0
+Marshal rajada 0 0
+Marshal recarga 0.5 0.3 0.25 1
+Marshal regioes 1 2 0.85
+Marshal reserva 15
+Marshal toque 1000
+Marshal tranco 3 6 0 6 0.5 0.5
+Marshal tranco.lateral 0 0 0 7.68967 0 0 0.025 0.25 -0.03708 -0.03708 0 1 0 -0.1722 -0.1722
+Marshal tranco.mira 0
+Marshal tranco.mira.curva 0 0 0 5.26127 0 0 0.05 1 0.00179 -0.07294 2 0.06 1 -0.71646 -2.72341 2 1 0 -0.09717 -0.09717
+Marshal tranco.vertical 0 0 0 7.68967 0 0 0.025 1 -0.03708 -0.03708 0 1 0 -0.1722 -0.1722
+Marshal troca.balas 0
+Marshal troca.chance 0.03
+Marshal troca.estado 1 3 6 0.5
+Marshal troca.tempo 0.225
+Marshal velocidade 0.8
+Marshal vertical 0 0 0 0 0
+Marshal vertical.descida 0 0 2 0 0
+Marshal vertical.descidaSoma 0.5
+Marshal vertical.estado 1 1.5 1.5 0.75
+Marshal vertical.mira 1 1 1 1
+Marshal vertical.miraSoma 0 0 0 0
+Marshal vertical.mistura 0 0.15 0 0 0 0 0.25 1 0 0
+Marshal vertical.subida 1000000
+Marshal volta 0 0 0 0 0
+Marshal voltaFixa 0
+Marshal zoom 3.5 5
+Marshal zoom.cadencia 0.8
+Marshal zoom.distancia 75
+Marshal zoom.tempo 0.1 0
+Marshal zoom.velocidade 0.9
+Odin acompanha 0.5 0.5
+Odin alcance 100000
+Odin automatica 1
+Odin cadencia 12
+Odin dano 0 0 38 0 0 0 3000 38 0 0 1 3000 31 0 0
+Odin descontoTiro 0.05
+Odin equipar 1.25
+Odin erro 2 0 0.8 0.01823 0.01823 0 35 1.1 0.00259 0.00842 2 75 1.3 0.00105 0.00105
+Odin erro.estado 1 1 1 0.6
+Odin erro.mira 1.15 1.15 1.15 1.15
+Odin erro.miraSoma -0.13 -0.13 -0.13 -0.13
+Odin erro.mistura 0 0.15 0 0 0 0 0.25 1 0 0
+Odin gasta 1
+Odin jeito 0 0
+Odin lateral 0 0 0 0 0 2 1 0 0.04159 0.04159 2 9 1.65 0.17504 0.08666 2 16.4052 1.8 0.00304 0.00304 2 25.19514 2.5 0.00475 0.00475 2 32.06229 2 0 0 2 38.89618 2.75 0.00578 0.00578 2 47.57351 2.6 0.01053 0.01053 2 54.02588 3.5 0.01295 0.01295 2 63.37069 3.15 -0.00016 -0.00016 2 70.71304 3.75 -0.04272 -0.04272
+Odin lateral.descida 0 0 2 0 0
+Odin lateral.descidaSoma 1
+Odin lateral.estado 1 1.4 1.4 0.6
+Odin lateral.mira 0.7 0.7 0.7 0.7
+Odin lateral.miraSoma 0 0 0 0
+Odin lateral.mistura 0 0.15 0 0 0 0 0.25 1 0 0
+Odin lateral.subida 2
+Odin mola1 300 0.75
+Odin mola2 220 0.65
+Odin movimento.descida 2 2.25 100 -111.1127 -111.116 2 4.5 3 0 0
+Odin movimento.descidaSoma 4
+Odin movimento.subida 1000000
+Odin movimento0 1 0 0 0 0 1 0.275 3 0 0 1 0.66 6 3.62888 0
+Odin movimento1 1 0.66 6.5 3.62888 0
+Odin movimento2 0 0 10 0 0
+Odin movimento3 1 0 0 0 0 1 0.3 0.4 3.62888 0
+Odin olhar1 0 90 4
+Odin olhar1m 3 89 4
+Odin olhar2 3 89 4
+Odin opacidade 2 0 1 -0.00113 -0.00244 2 5 0 -0.44363 -0.44363
+Odin pente 100
+Odin potencia 0.75 0.52 0.52 0.75
+Odin projeteis 1
+Odin queda 1 0 0.7 -3 0 2 0.225 0 0 0
+Odin rajada 0 0
+Odin recarga 5 4 0 0
+Odin regioes 1 2.5 0.85
+Odin reserva 200
+Odin toque 1
+Odin tranco 6.5 6 0 6 0.5 0.5
+Odin tranco.lateral 2 0 0 7.68967 7.68968 2 0.05 0.125 -0.03708 -0.03708 2 1 0 -0.1722 -0.1722
+Odin tranco.mira -3
+Odin tranco.mira.curva 0 0 0 5.26127 0 0 0.05 1 0.00179 -0.07294 2 0.06 1 -0.71646 -2.72341 2 1 0 -0.09717 -0.09717
+Odin tranco.vertical 2 0 0 7.68967 7.68968 2 0.05 0.125 -0.03708 -0.03708 2 1 0 -0.1722 -0.1722
+Odin troca.balas 6
+Odin troca.chance 0.05
+Odin troca.estado 1 1.5 1.5 0.67
+Odin troca.tempo 1
+Odin velocidade 0.76
+Odin vertical 0 0 0 0 0 0 1 0.35 0 0 0 2 1 0 0 2 11.80164 8.14394 0.54513 0.54513 2 27.38842 11.5 0.2943 0.29429 2 35 13 0.02857 0.02857 2 44 15 -0.00944 -0.00944 0 55 15.75 0 0 2 65.02162 16.2 -0.0295 -0.0295 2 75 17 0.03686 0.03686
+Odin vertical.descida 0 0 2 0 0
+Odin vertical.descidaSoma 1
+Odin vertical.estado 1 1.4 1.4 0.6
+Odin vertical.mira 0.7 0.7 0.7 0.7
+Odin vertical.miraSoma 0 0 0 0
+Odin vertical.mistura 0 0.15 0 0 0 0 0.25 1 0 0
+Odin vertical.subida 2
+Odin volta 0 0 0.025 0 0 0 6 0.65 0.38149 0.00305
+Odin voltaFixa 0.65
+Odin zoom 1.15 60
+Odin zoom.cadencia 1.3
+Odin zoom.distancia 27.5
+Odin zoom.tempo 0.25 0.15
+Odin zoom.velocidade 0.76
+Operator acompanha 0.5 0.5
+Operator alcance 100000
+Operator automatica 0
+Operator cadencia 0.6
+Operator dano 1 0 150 0 0
+Operator descontoTiro 0
+Operator equipar 1.5
+Operator erro 0 0 5 0 0 0 0.35 5.25 0 0
+Operator erro.estado 1 1 1 0.9
+Operator erro.mira 1 1 1 1
+Operator erro.miraSoma 0 0 0 0
+Operator erro.mistura 0 0.15 0 0 0 0 0.25 1 0 0
+Operator gasta 1
+Operator jeito 0 0
+Operator lateral 0 0 0 0 0
+Operator lateral.descida 0 0 2 0 0
+Operator lateral.descidaSoma 0.5
+Operator lateral.estado 1 1.5 1.5 0.75
+Operator lateral.mira 1 1 1 1
+Operator lateral.miraSoma 0 0 0 0
+Operator lateral.mistura 0 0.15 0 0 0 0 0.25 1 0 0
+Operator lateral.subida 1000000
+Operator mira.descontoTiro 0
+Operator mira.erro 0 0 0 0 0 0 0.25 1 0 0
+Operator mira.erro.estado 1 1 1 1
+Operator mira.erro.mira 1 1 1 1
+Operator mira.erro.miraSoma 0 0 0 0
+Operator mira.erro.mistura 
+Operator mira.jeito 2 2
+Operator mira.lateral 0 0 0 0 0
+Operator mira.lateral.descida 0 0 2 0 0
+Operator mira.lateral.descidaSoma 0.5
+Operator mira.lateral.estado 1 1.5 1.5 1
+Operator mira.lateral.mira 1 1 1 1
+Operator mira.lateral.miraSoma 0 0 0 0
+Operator mira.lateral.mistura 
+Operator mira.lateral.subida 1000000
+Operator mira.movimento.descida 2 1.25 100 -206.3319 -206.3427 2 2.5 3 0 0
+Operator mira.movimento.descidaSoma 4
+Operator mira.movimento.subida 1000000
+Operator mira.movimento0 1 0 0 0 0 1 0.15 10 0 0 1 0.62 15 3.62888 0
+Operator mira.movimento1 1 0.62 15 3.62888 0
+Operator mira.movimento2 0 0 20 0 0
+Operator mira.movimento3 1 0 0 0 0 1 0.15 3.75 0 0 1 0.3 7.5 0 0
+Operator mira.potencia 0.75 0.75 0.75 0.75
+Operator mira.queda 1 0 0.7 -3 0 2 0.225 0 0 0
+Operator mira.toque 1000
+Operator mira.troca.balas 0
+Operator mira.troca.chance 0.03
+Operator mira.troca.estado 1 3 6 0.5
+Operator mira.troca.tempo 0.12
+Operator mira.vertical 0 0 0 0 0
+Operator mira.vertical.descida 0 0 2 0 0
+Operator mira.vertical.descidaSoma 0.5
+Operator mira.vertical.estado 1 1.5 1.5 1
+Operator mira.vertical.mira 1 1 1 1
+Operator mira.vertical.miraSoma 0 0 0 0
+Operator mira.vertical.mistura 
+Operator mira.vertical.subida 1000000
+Operator mira.volta 0 0 0 0 0
+Operator mira.voltaFixa 0
+Operator mola1 270 0.65
+Operator mola2 450 0.5
+Operator movimento.descida 2 1.25 100 -206.3319 -206.3427 2 2.5 3 0 0
+Operator movimento.descidaSoma 4
+Operator movimento.subida 1000000
+Operator movimento0 1 0 0 0 0 1 0.15 10 0 0 1 0.62 15 3.62888 0
+Operator movimento1 1 0.62 15 3.62888 0
+Operator movimento2 0 0 15 0 0
+Operator movimento3 1 0 0 0 0 1 0.15 3.75 0 0 1 0.3 7.5 0 0
+Operator olhar1 0 90 4
+Operator olhar1m 0 90 4
+Operator olhar2 0 90 4
+Operator olhar2m 0 90 4
+Operator opacidade 0 0 1 0.00542 0 2 3 0 -0.5279 -0.5279
+Operator pente 5
+Operator potencia 0.75 0.52 0.52 0.75
+Operator projeteis 1
+Operator queda 1 0 0.7 -3 0 2 0.225 0 0 0
+Operator rajada 0 0
+Operator recarga 3.7 2 0 0
+Operator regioes 1 1.7 0.8
+Operator reserva 10
+Operator toque 1000
+Operator tranco 3 6 0.5 6 0.5 0.5
+Operator tranco.lateral 0 0 0 7.68967 0 0 0.025 0.75 -0.73117 -0.73116 0 1 0 0.1738 0.1738
+Operator tranco.mira 0
+Operator tranco.mira.curva 0 0 0 5.26127 0 0 0.05 1 0.00179 -0.07294 2 0.06 1 -0.71646 -2.72341 2 1 0 -0.09717 -0.09717
+Operator tranco.vertical 0 0 0 7.68967 0 0 0.025 1.25 -0.73117 -0.73116 0 1 0 0.1738 0.1738
+Operator troca.balas 0
+Operator troca.chance 0.03
+Operator troca.estado 1 3 6 0.5
+Operator troca.tempo 0.225
+Operator velocidade 0.76
+Operator vertical 0 0 0 0 0
+Operator vertical.descida 0 0 2 0 0
+Operator vertical.descidaSoma 0.5
+Operator vertical.estado 1 1.5 1.5 0.75
+Operator vertical.mira 1 1 1 1
+Operator vertical.miraSoma 0 0 0 0
+Operator vertical.mistura 0 0.15 0 0 0 0 0.25 1 0 0
+Operator vertical.subida 1000000
+Operator volta 0 0 0 0 0
+Operator voltaFixa 0
+Operator zoom 2.5 5 5 5
+Operator zoom.cadencia 1
+Operator zoom.distancia 75
+Operator zoom.tempo 0.2 0
+Operator zoom.velocidade 0.72
+Outlaw acompanha 0.5 0.5
+Outlaw alcance 100000
+Outlaw automatica 0
+Outlaw cadencia 2.75
+Outlaw dano 1 0 140 0 0
+Outlaw descontoTiro 0
+Outlaw equipar 1.25
+Outlaw erro 0 0 3.5 0 0
+Outlaw erro.estado 1 1 1 0.9
+Outlaw erro.mira 1 1 1 1
+Outlaw erro.miraSoma 0 0 0 0
+Outlaw erro.mistura 0 0.15 0 0 0 0 0.25 1 0 0
+Outlaw gasta 1
+Outlaw jeito 0 0
+Outlaw lateral 
+Outlaw lateral.descida 0 0 2 0 0
+Outlaw lateral.descidaSoma 0.5
+Outlaw lateral.estado 1 1.5 1.5 0.75
+Outlaw lateral.mira 1 1 1 1
+Outlaw lateral.miraSoma 0 0 0 0
+Outlaw lateral.mistura 0 0.15 0 0 0 0 0.25 1 0 0
+Outlaw lateral.subida 1000000
+Outlaw mira.descontoTiro 0
+Outlaw mira.erro 1 0 0 0 0 0 1 2.25 0 0
+Outlaw mira.erro.estado 1 1 1 1
+Outlaw mira.erro.mira 1 1 1 1
+Outlaw mira.erro.miraSoma 0 0 0 0
+Outlaw mira.erro.mistura 
+Outlaw mira.jeito 2 2
+Outlaw mira.lateral 0 0 0 0 0
+Outlaw mira.lateral.descida 0 0 2 0 0
+Outlaw mira.lateral.descidaSoma 0.5
+Outlaw mira.lateral.estado 1 1.5 1.5 1
+Outlaw mira.lateral.mira 1 1 1 1
+Outlaw mira.lateral.miraSoma 0 0 0 0
+Outlaw mira.lateral.mistura 
+Outlaw mira.lateral.subida 1000000
+Outlaw mira.movimento.descida 2 1.25 100 -206.3319 -206.3427 2 2.5 3 0 0
+Outlaw mira.movimento.descidaSoma 4
+Outlaw mira.movimento.subida 1000000
+Outlaw mira.movimento0 1 0 0 0 0 1 0.3 10 0 0 1 0.62 15 3.62888 0
+Outlaw mira.movimento1 1 0.62 15 3.62888 0
+Outlaw mira.movimento2 0 0 10 0 0
+Outlaw mira.movimento3 1 0 0 0 0 1 0.3 7.5 0 0
+Outlaw mira.potencia 1 1 1 1
+Outlaw mira.queda 1 0 0.7 -3 0 2 0.225 0 0 0
+Outlaw mira.toque 1000
+Outlaw mira.troca.balas 0
+Outlaw mira.troca.chance 0.03
+Outlaw mira.troca.estado 1 3 6 0.5
+Outlaw mira.troca.tempo 0.12
+Outlaw mira.vertical 2 0 0 0 6.21917 0 1 4 0 0
+Outlaw mira.vertical.descida 0 0 2 0 0
+Outlaw mira.vertical.descidaSoma 0.5
+Outlaw mira.vertical.estado 1 1 1.5 0.85
+Outlaw mira.vertical.mira 1 1 1 0.7
+Outlaw mira.vertical.miraSoma 0 0 0 0
+Outlaw mira.vertical.mistura 
+Outlaw mira.vertical.subida 1000000
+Outlaw mira.volta 0 0.05 0 0 0 0 1 0.15 0 0
+Outlaw mira.voltaFixa 0.15
+Outlaw mola1 700 0.65
+Outlaw mola2 600 0.45
+Outlaw movimento.descida 2 1.25 100 -206.3319 -206.3427 2 2.5 3 0 0
+Outlaw movimento.descidaSoma 4
+Outlaw movimento.subida 1000000
+Outlaw movimento0 1 0 0 0 0 1 0.3 10 0 0 1 0.62 15 3.62888 0
+Outlaw movimento1 1 0.62 15 3.62888 0
+Outlaw movimento2 0 0 20 0 0
+Outlaw movimento3 1 0 0 0 0 1 0.3 7.5 0 0
+Outlaw olhar1 3 89 4
+Outlaw olhar1m 0 90 4
+Outlaw olhar2 3 89 4
+Outlaw olhar2m 0 90 4
+Outlaw opacidade 0 0 1 0.00542 0 2 3 0 -0.5279 -0.5279
+Outlaw pente 2
+Outlaw potencia 0.75 0.52 0.52 0.75
+Outlaw projeteis 1
+Outlaw queda 1 0 0.7 -3 0 2 0.225 0 0 0
+Outlaw rajada 0 0
+Outlaw recarga 1.65 0.6 0.65 0
+Outlaw regioes 1 1.7 0.85
+Outlaw reserva 10
+Outlaw toque 1000
+Outlaw tranco 3 4 3.5 3.5 0.3 0.5
+Outlaw tranco.lateral 0 0 0 7.68967 0 0 0.025 0.25 -0.03708 -0.03708 0 1 0 -0.1722 -0.1722
+Outlaw tranco.mira 0
+Outlaw tranco.mira.curva 0 0 0 5.26127 0 0 0.05 1 0.00179 -0.07294 2 0.06 1 -0.71646 -2.72341 2 1 0 -0.09717 -0.09717
+Outlaw tranco.vertical 0 0 0 7.68967 0 0 0.025 1 -0.03708 -0.03708 0 1 0 -0.1722 -0.1722
+Outlaw troca.balas 0
+Outlaw troca.chance 0.03
+Outlaw troca.estado 1 3 6 0.5
+Outlaw troca.tempo 0.225
+Outlaw vazia 2.6 1.5 1.2 0
+Outlaw velocidade 0.8
+Outlaw vertical 0 0 0 0 0 0 1 3 0 0
+Outlaw vertical.descida 0 0 2 0 0
+Outlaw vertical.descidaSoma 0.5
+Outlaw vertical.estado 1 1.5 1.5 0.75
+Outlaw vertical.mira 1 1 1 1
+Outlaw vertical.miraSoma 0 0 0 0
+Outlaw vertical.mistura 0 0.15 0 0 0 0 0.25 1 0 0
+Outlaw vertical.subida 1000000
+Outlaw volta 0 0.05 0 0 0 2 1 0.1 0 0
+Outlaw voltaFixa 0
+Outlaw zoom 3.5 5
+Outlaw zoom.cadencia 1
+Outlaw zoom.distancia 75
+Outlaw zoom.tempo 0.1 0
+Outlaw zoom.velocidade 0.8
+Phantom acompanha 0.5 0.5
+Phantom alcance 100000
+Phantom automatica 1
+Phantom cadencia 11
+Phantom dano 1 0 39 0 0 0 2000 35 0 0
+Phantom descontoTiro 0
+Phantom equipar 1
+Phantom erro 2 0 0.2 0 -0.002 2 1 0.28 0.1204 0 0 2 0.36 0.22187 0.05699 0 4 0.9 0.16136 0.16136
+Phantom erro.estado 1 1 1 0.85
+Phantom erro.mira 1.15 1.15 1.15 1.15
+Phantom erro.miraSoma -0.12 -0.12 -0.12 -0.12
+Phantom erro.mistura 0 0.15 0 0 0 0 0.25 1 0 0
+Phantom gasta 1
+Phantom jeito 0 0
+Phantom lateral 2 0 0 0 0 2 3.16255 0.09201 0.08995 0.08995 2 13 1.8 0.01567 0.01567 2 15.56075 1.73727 0.0068 0.0068 2 18.18806 1.83528 -0.00715 -0.00715 2 20.33712 1.70311 -0.00782 -0.00782 2 22.00655 1.80543 -0.00111 -0.00111 2 24.02462 1.699 0.00464 0.00464 2 26.21436 1.82495 0.00375 0.00375 2 28.09278 1.71425 0 0
+Phantom lateral.descida 0 0 2 0 0
+Phantom lateral.descidaSoma 1
+Phantom lateral.estado 1 1.5 1.5 0.85
+Phantom lateral.mira 0.7 0.7 0.7 0.7
+Phantom lateral.miraSoma 0 0 0 0
+Phantom lateral.mistura 0 0.15 0 0 0 0 0.25 1 0 0
+Phantom lateral.subida 12
+Phantom mola1 600 0.75
+Phantom mola2 220 0.68
+Phantom movimento.descida 2 1.25 100 -206.3319 -206.3427 2 2.5 3 0 0
+Phantom movimento.descidaSoma 4
+Phantom movimento.subida 1000000
+Phantom movimento0 1 0 0 0 0 1 0.275 3 0 0 1 0.601 5 3.62888 0
+Phantom movimento1 1 0.601 6 3.62888 0
+Phantom movimento2 0 0 10 0 0
+Phantom movimento3 2 0 0 0 0 0 0.29 0 -0.00274 -0.00274 2 0.3 0.8 3.62888 0
+Phantom olhar1 3 89 4
+Phantom olhar1m 3 89 4
+Phantom olhar2 3 89 4
+Phantom opacidade 2 0 1 -0.00113 -0.00244 2 5.75 0 -0.44363 -0.44363
+Phantom pente 30
+Phantom potencia 0.75 0.52 0.52 0.75
+Phantom projeteis 1
+Phantom queda 1 0 0.7 -3 0 2 0.225 0 0 0
+Phantom rajada 0 0
+Phantom recarga 2.5 1.5 0 0
+Phantom regioes 1 4 0.85
+Phantom reserva 60
+Phantom toque 4
+Phantom tranco 5 6 0 2 0.8 0.8
+Phantom tranco.lateral 0 0 0 0 0 2 0.01 0.15 -0.05936 -0.05936 2 1 0 -0.29936 -0.29936
+Phantom tranco.mira -2.5
+Phantom tranco.mira.curva 0 0 0 5.26127 0 0 0.05 1 0.00179 -0.07294 2 0.06 1 -0.71646 -2.72341 2 1 0 -0.09717 -0.09717
+Phantom tranco.vertical 0 0 0 0 0 2 0.01 0.15 -0.05936 -0.05936 2 1 0 -0.29936 -0.29936
+Phantom troca.balas 8
+Phantom troca.chance 0.1
+Phantom troca.estado 1 1.5 1.5 0.67
+Phantom troca.tempo 0.6
+Phantom velocidade 0.8
+Phantom vertical 0 0 0 0 0 0 1 0.3 0 0 0 2 0.7 0 0 0 7 6.4 1.15 1.15 2 9.08408 6.76651 0.01393 0.01393 2 12.30117 6.47385 0.03172 0.03172 2 15.27764 6.96297 0.03374 0.03374 2 18.20448 6.67302 0.02752 0.02752 2 21.13132 7.12406 0.00492 0.00492 2 24.75136 6.70524 -0.00475 -0.00475 2 27.90927 7.09184 0 0
+Phantom vertical.descida 0 0 2 0 0
+Phantom vertical.descidaSoma 1
+Phantom vertical.estado 1 1.8 1.5 0.85
+Phantom vertical.mira 0.7 0.7 0.7 0.7
+Phantom vertical.miraSoma 0 0 0 0
+Phantom vertical.mistura 0 0.15 0 0 0 0 0.25 1 0 0
+Phantom vertical.subida 12
+Phantom volta 0 0 0.02 0.70502 0 0 4 0.35 0 0
+Phantom voltaFixa 0.35
+Phantom zoom 1.25 55.2
+Phantom zoom.cadencia 0.9
+Phantom zoom.distancia 27.5
+Phantom zoom.tempo 0.15 0.15
+Phantom zoom.velocidade 0.76
+Sheriff acompanha 0.8 0.8
+Sheriff alcance 100000
+Sheriff automatica 0
+Sheriff cadencia 4
+Sheriff dano 1 0 55 0 0 0 3000 50 0 0
+Sheriff descontoTiro 0
+Sheriff equipar 1
+Sheriff erro 2 0 0.25 0 0 2 1 1.1 0.10438 0.10438 1 2 2.75 0 0
+Sheriff erro.estado 1 1 1 0.75
+Sheriff erro.mira 1 1 1 1
+Sheriff erro.miraSoma 0 0 0 0
+Sheriff erro.mistura 0 0.15 0 0 0 0 0.25 1 0 0
+Sheriff gasta 1
+Sheriff jeito 0 0
+Sheriff lateral 0 0 0 0 0
+Sheriff lateral.descida 0 0 2 0 0
+Sheriff lateral.descidaSoma 0.5
+Sheriff lateral.estado 1 1.5 1.5 0.75
+Sheriff lateral.mira 1 1 1 1
+Sheriff lateral.miraSoma 0 0 0 0
+Sheriff lateral.mistura 0 0.15 0 0 0 0 0.25 1 0 0
+Sheriff lateral.subida 1000000
+Sheriff mola1 400 0.7
+Sheriff mola2 900 0.65
+Sheriff movimento.descida 2 1.25 100 -206.3319 -206.3427 2 2.5 3 0 0
+Sheriff movimento.descidaSoma 4
+Sheriff movimento.subida 1000000
+Sheriff movimento0 1 0 0 0 0 1 0.275 1.2 0 0 1 0.62 3 3.62888 0
+Sheriff movimento1 1 0.601 3 3.62888 0
+Sheriff movimento2 0 0 7 0 0
+Sheriff movimento3 2 0 0 0 0 1 0.25 0 -0.00274 0 2 0.3 0.5 3.62888 0
+Sheriff opacidade 0 0 1 0.00542 0 2 3 0 -0.5279 -0.5279
+Sheriff pente 6
+Sheriff potencia 0.75 0.52 0.52 0.75
+Sheriff projeteis 1
+Sheriff queda 1 0 0.7 -3 0 2 0.225 0 0 0
+Sheriff rajada 0 0
+Sheriff recarga 2.25 1.25 0 0
+Sheriff regioes 1 2.9 0.85
+Sheriff reserva 24
+Sheriff toque 2
+Sheriff tranco 8 6 0 6 0.5 0.5
+Sheriff tranco.lateral 0 0 0 7.68967 0 0 0.025 0.25 -0.03708 -0.03708 0 1 0 -0.1722 -0.1722
+Sheriff tranco.vertical 0 0 0 7.68967 0 0 0.025 0.5 -0.03708 -0.03708 0 1 0 -0.1722 -0.1722
+Sheriff troca.balas 0
+Sheriff troca.chance 0
+Sheriff troca.estado 1 3 6 0.5
+Sheriff troca.tempo 0.225
+Sheriff velocidade 0.8
+Sheriff vertical 0 0 0 0 0 0 1 1 0 0 0 2 2 0 0
+Sheriff vertical.descida 0 0 2 0 0
+Sheriff vertical.descidaSoma 0.5
+Sheriff vertical.estado 1 1.5 1.5 0.75
+Sheriff vertical.mira 1 1 1 1
+Sheriff vertical.miraSoma 0 0 0 0
+Sheriff vertical.mistura 0 0.15 0 0 0 0 0.25 1 0 0
+Sheriff vertical.subida 1000000
+Sheriff volta 0 0 0.025 0.05988 0 0 2 0.25 0.64129 0.64129 0 3 0.5 0 0
+Sheriff voltaFixa 0.5
+Sheriff zoom.distancia 27.5
+Shorty acompanha 0 0
+Shorty alcance 5000
+Shorty automatica 0
+Shorty cadencia 3
+Shorty dano 1 0 11 0 0 1 700 6 0 0 0 1500 3 0 0
+Shorty descontoTiro 0
+Shorty equipar 0.75
+Shorty erro 0 0 4 0 0 0 0.1 4.5 0 0
+Shorty erro.estado 1 1 1 0.85
+Shorty erro.mira 1 1 1 1
+Shorty erro.miraSoma 0 0 0 0
+Shorty erro.mistura 0 0.15 0 0 0 0 0.25 1 0 0
+Shorty gasta 1
+Shorty jeito 2 2
+Shorty lateral 
+Shorty lateral.descida 0 0 2 0 0
+Shorty lateral.descidaSoma 0.5
+Shorty lateral.estado 1 1.5 1.5 0.75
+Shorty lateral.mira 1 1 1 1
+Shorty lateral.miraSoma 0 0 0 0
+Shorty lateral.mistura 0 0.15 0 0 0 0 0.25 1 0 0
+Shorty lateral.subida 1000000
+Shorty mola1 300 0.75
+Shorty mola2 975 0.55
+Shorty movimento.descida 2 1.25 100 -206.3319 -206.3427 2 2.5 3 0 0
+Shorty movimento.descidaSoma 4
+Shorty movimento.subida 1000000
+Shorty movimento0 1 0 0 0 0 1 0.275 1 0 0 1 0.61 2 3.62888 0
+Shorty movimento1 1 0.67 2 3.62888 0
+Shorty movimento2 0 0 4 0 0
+Shorty movimento3 1 0 0 0 0 1 0.3 0.5 3.62888 0
+Shorty opacidade 0 0 1 0.00542 0 2 3 0 -0.5279 -0.5279
+Shorty pente 2
+Shorty potencia 1 1 1 1
+Shorty projeteis 15
+Shorty queda 1 0 0.7 -3 0 2 0.225 0 0 0
+Shorty rajada 0 0
+Shorty recarga 1.75 1 0 0
+Shorty regioes 1 2 0.85
+Shorty reserva 6
+Shorty toque 1000
+Shorty tranco 1.75 6 0 6 1 1
+Shorty tranco.lateral 2 0 0 7.68967 7.68968 2 0.05 0.2 -0.03708 -0.03708 2 1 0 -0.1722 -0.1722
+Shorty tranco.vertical 2 0 0 7.68967 7.68968 2 0.05 2 -0.03708 -0.03708 2 1 0 -0.1722 -0.1722
+Shorty troca.balas 0
+Shorty troca.chance 0.03
+Shorty troca.estado 1 3 6 0.5
+Shorty troca.tempo 0.225
+Shorty velocidade 0.8
+Shorty vertical 
+Shorty vertical.descida 0 0 2 0 0
+Shorty vertical.descidaSoma 0.5
+Shorty vertical.estado 1 1.5 1.5 0.75
+Shorty vertical.mira 1 1 1 1
+Shorty vertical.miraSoma 0 0 0 0
+Shorty vertical.mistura 0 0.15 0 0 0 0 0.25 1 0 0
+Shorty vertical.subida 1000000
+Shorty volta 
+Shorty voltaFixa 0
+Shorty zoom.distancia 27.5
+Spectre acompanha 0.5 0.5
+Spectre alcance 100000
+Spectre automatica 1
+Spectre cadencia 13.333
+Spectre dano 1 0 26 0 0 1 1500 22 0 0 1 3000 20 0 0
+Spectre descontoTiro 0
+Spectre equipar 0.75
+Spectre erro 2 0 0.4 0 0 2 2 0.85 0.00353 0.00353 2 5 1.05 -0.00225 -0.00225 0 7 1.4 0 0
+Spectre erro.estado 1 1 1 0.85
+Spectre erro.mira 1 1 1 1
+Spectre erro.miraSoma -0.15 -0.15 -0.15 -0.15
+Spectre erro.mistura 0 0.15 0 0 0 0 0.25 1 0 0
+Spectre gasta 1
+Spectre jeito 0 0
+Spectre lateral 2 0 0 -0.00087 -0.00505 2 6 0 0.00102 -0.00377 0 13 1.25 0 0
+Spectre lateral.descida 0 0 2 0 0
+Spectre lateral.descidaSoma 1
+Spectre lateral.estado 1 1.5 1.5 0.85
+Spectre lateral.mira 1 1 1 1
+Spectre lateral.miraSoma 0 0 0 0
+Spectre lateral.mistura 0 0.15 0 0 0 0 0.25 1 0 0
+Spectre lateral.subida 12
+Spectre mola1 600 0.8
+Spectre mola2 400 0.68
+Spectre movimento.descida 2 2.25 100 -111.1127 -111.116 2 4.5 3 0 0
+Spectre movimento.descidaSoma 4
+Spectre movimento.subida 1000000
+Spectre movimento0 1 0 0 0 0 1 0.275 1 0 0 2 0.62 2.5 3.62888 0
+Spectre movimento1 2 0.601 2.5 3.62888 0
+Spectre movimento2 0 0 10 0 0
+Spectre movimento3 1 0 0 0 0 2 0.3 0.15 3.62888 0
+Spectre olhar1 3 89 4
+Spectre olhar1m 3 89 4
+Spectre olhar2 3 89 4
+Spectre opacidade 2 0 1 -0.00113 -0.00244 2 4 0 -0.44363 -0.44363
+Spectre pente 30
+Spectre potencia 0.75 0.52 0.52 0.75
+Spectre projeteis 1
+Spectre queda 1 0 0.7 -3 0 2 0.225 0 0 0
+Spectre rajada 0 0
+Spectre recarga 2.25 1.25 0 0
+Spectre regioes 1 3 0.85
+Spectre reserva 90
+Spectre toque 3
+Spectre tranco 4 6 0 6 0.8 0.8
+Spectre tranco.lateral 2 0 0 7.68967 7.68968 2 0.05 0.15 -0.03708 -0.03708 2 1 0 -0.1722 -0.1722
+Spectre tranco.mira -2.75
+Spectre tranco.mira.curva 0 0 0 5.26127 0 0 0.05 1 0.00179 -0.07294 2 0.06 1 -0.71646 -2.72341 2 1 0 -0.09717 -0.09717
+Spectre tranco.vertical 2 0 0 7.68967 7.68968 2 0.05 0.15 -0.03708 -0.03708 2 1 0 -0.1722 -0.1722
+Spectre troca.balas 5
+Spectre troca.chance 0.06
+Spectre troca.estado 1 1.5 1.5 0.67
+Spectre troca.tempo 0.28
+Spectre velocidade 0.85
+Spectre vertical 0 0 0 0 0 0 1 0.15 0 0 0 2 0.5 0 0 2 9 5 0.18871 0.18871 2 11 5.4 0.01535 0.01535
+Spectre vertical.descida 0 0 2 0 0
+Spectre vertical.descidaSoma 1
+Spectre vertical.estado 1 1.8 1.5 0.85
+Spectre vertical.mira 1 1 1 1
+Spectre vertical.miraSoma 0 0 0 0
+Spectre vertical.mistura 0 0.15 0 0 0 0 0.25 1 0 0
+Spectre vertical.subida 12
+Spectre volta 0 0 0.025 0 0 2 8 0.45 0 0.00305
+Spectre voltaFixa 0.45
+Spectre zoom 1.15 60
+Spectre zoom.cadencia 0.9
+Spectre zoom.distancia 27.5
+Spectre zoom.tempo 0.125 0.15
+Spectre zoom.velocidade 0.76
+Stinger acompanha 0.5 0.5
+Stinger alcance 100000
+Stinger alt.alcance 100000
+Stinger alt.cadencia 18
+Stinger alt.dano 1 0 27 0 0 0 1500 23 0 0
+Stinger alt.descontoTiro 0
+Stinger alt.erro 2 0 0.35 0.08446 -0.00355 2 4 1 0.36816 0.94262 2 7 2.75 -0.0184 0
+Stinger alt.erro.estado 1 1 1 0.75
+Stinger alt.erro.mira 1 1 1 1
+Stinger alt.erro.miraSoma 0 0 0 0
+Stinger alt.erro.mistura 0 0.15 0 0 0 0 0.25 1 0 0
+Stinger alt.gasta 1
+Stinger alt.jeito 0 0
+Stinger alt.lateral 2 0 0 0 0 2 3 -0.5 -0.20384 -0.20384
+Stinger alt.lateral.descida 0 0 2 0 0
+Stinger alt.lateral.descidaSoma 0
+Stinger alt.lateral.estado 1 1.5 1.25 0.85
+Stinger alt.lateral.mira 1 1 1 1
+Stinger alt.lateral.miraSoma 0 0 0 0
+Stinger alt.lateral.mistura 0 0.15 0 0 0 0 0.25 1 0 0
+Stinger alt.lateral.subida 12
+Stinger alt.movimento.descida 2 1.25 100 -206.3319 -206.3427 2 2.5 3 0 0
+Stinger alt.movimento.descidaSoma 4
+Stinger alt.movimento.subida 1000000
+Stinger alt.movimento0 1 0 0 0 0 1 0.275 1 0 0 2 0.62 2.5 3.62888 0
+Stinger alt.movimento1 2 0.601 2.5 3.62888 0
+Stinger alt.movimento2 0 0 10 0 0
+Stinger alt.movimento3 1 0 0 0 0 2 0.3 0.15 3.62888 0
+Stinger alt.potencia 0.75 0.52 0.52 0.75
+Stinger alt.projeteis 1
+Stinger alt.queda 1 0 0.7 -3 0 2 0.225 0 0 0
+Stinger alt.rajada 4 0.25
+Stinger alt.regioes 1 2.5 0.85
+Stinger alt.toque 1000
+Stinger alt.tranco.mira -2
+Stinger alt.troca.balas 2
+Stinger alt.troca.chance 0.1
+Stinger alt.troca.estado 1 3 6 0.5
+Stinger alt.troca.tempo 0.225
+Stinger alt.vertical 2 0 0 -0.08356 0.10079 2 4 2.4 0.8 1.06521 2 7 5 0 0
+Stinger alt.vertical.descida 0 0 2 0 0
+Stinger alt.vertical.descidaSoma 0
+Stinger alt.vertical.estado 1 1.5 1.25 0.85
+Stinger alt.vertical.mira 1 1 1 1
+Stinger alt.vertical.miraSoma 0 0 0 0
+Stinger alt.vertical.mistura 0 0.15 0 0 0 0 0.25 1 0 0
+Stinger alt.vertical.subida 12
+Stinger alt.volta 0 0 0.2 0 0 0 3 0.4 0 0.00305
+Stinger alt.voltaFixa 0.4
+Stinger automatica 1
+Stinger cadencia 16
+Stinger dano 1 0 27 0 0 0 1500 23 0 0
+Stinger descontoTiro 0
+Stinger equipar 0.75
+Stinger erro 0 0 0.65 0 0 0 6 1.5 0 0
+Stinger erro.estado 1 1 1 0.85
+Stinger erro.mira 1 1 1 1
+Stinger erro.miraSoma 0 0 0 0
+Stinger erro.mistura 0 0.15 0 0 0 0 0.25 1 0 0
+Stinger gasta 1
+Stinger jeito 0 0
+Stinger lateral 2 0 0 0 0 2 10 1.5 0.12506 0.12506
+Stinger lateral.descida 0 0 2 0 0
+Stinger lateral.descidaSoma 1
+Stinger lateral.estado 1 1.25 1.25 0.85
+Stinger lateral.mira 1 1 1 1
+Stinger lateral.miraSoma 0 0 0 0
+Stinger lateral.mistura 0 0.15 0 0 0 0 0.25 1 0 0
+Stinger lateral.subida 12
+Stinger mola1 800 0.75
+Stinger mola2 500 0.7
+Stinger movimento.descida 2 2.25 100 -111.1127 -111.116 2 4.5 3 0 0
+Stinger movimento.descidaSoma 4
+Stinger movimento.subida 1000000
+Stinger movimento0 1 0 0 0 0 1 0.275 1 0 0 2 0.62 2.5 3.62888 0
+Stinger movimento1 2 0.601 2.5 3.62888 0
+Stinger movimento2 0 0 10 0 0
+Stinger movimento3 1 0 0 0 0 2 0.3 0.15 3.62888 0
+Stinger olhar1 3 89 4
+Stinger olhar1m 3 89 4
+Stinger olhar2 3 89 4
+Stinger opacidade 2 0 1 -0.00113 -0.00244 2 4 0 -0.52405 -0.52405
+Stinger pente 20
+Stinger potencia 0.75 0.52 0.52 0.75
+Stinger projeteis 1
+Stinger queda 1 0 0.7 -3 0 2 0.225 0 0 0
+Stinger rajada 0 0
+Stinger recarga 2.25 1.25 0 0
+Stinger regioes 1 2.5 0.85
+Stinger reserva 60
+Stinger toque 1
+Stinger tranco 4 6 0 6 0.8 0.8
+Stinger tranco.lateral 2 0 0 7.68967 7.68968 2 0.05 0.15 -0.03708 -0.03708 2 1 0 -0.1722 -0.1722
+Stinger tranco.mira -2
+Stinger tranco.mira.curva 0 0 0 5.26127 0 0 0.05 1 0.00179 -0.07294 2 0.06 1 -0.71646 -2.72341 2 1 0 -0.09717 -0.09717
+Stinger tranco.vertical 2 0 0 7.68967 7.68968 2 0.05 0.15 -0.03708 -0.03708 2 1 0 -0.1722 -0.1722
+Stinger troca.balas 3
+Stinger troca.chance 0.07
+Stinger troca.estado 1 1.5 1.5 0.67
+Stinger troca.tempo 0.37
+Stinger velocidade 0.85
+Stinger vertical 2 0 0 -0.04451 0.32547 2 6 5 1.79814 2.06746 2 11 9 0.06439 0.01614
+Stinger vertical.descida 0 0 2 0 0
+Stinger vertical.descidaSoma 1
+Stinger vertical.estado 1 1.25 1.25 0.85
+Stinger vertical.mira 1 1 1 1
+Stinger vertical.miraSoma 0 0 0 0
+Stinger vertical.mistura 0 0.15 0 0 0 0 0.25 1 0 0
+Stinger vertical.subida 12
+Stinger volta 0 0 0.025 0 0 2 4 0.45 0 0.00305
+Stinger voltaFixa 0.45
+Stinger zoom 1.15 60
+Stinger zoom.cadencia 1
+Stinger zoom.distancia 27.5
+Stinger zoom.tempo 0.125 0.15
+Stinger zoom.velocidade 0.76
+Vandal acompanha 0.5 0.5
+Vandal alcance 100000
+Vandal automatica 1
+Vandal cadencia 9.75
+Vandal dano 1 0 40 0 0
+Vandal descontoTiro 0
+Vandal equipar 1
+Vandal erro 2 0 0.25 0 0 2 1 0.3 0.18197 -0.00083 0 2 0.35 0.18187 0.18187 0 5 1 0 0
+Vandal erro.estado 1 1 1 0.85
+Vandal erro.mira 1.15 1.15 1.15 1.15
+Vandal erro.miraSoma -0.13 -0.13 -0.13 -0.13
+Vandal erro.mistura 0 0.15 0 0 0 0 0.25 1 0 0
+Vandal gasta 1
+Vandal jeito 0 0
+Vandal lateral 2 0 0 0.00951 0.00951 2 3 0.15 0.11366 0.11366 2 12.35256 2 0.1496 0.1496 2 14.95311 1.9382 0.01683 0.01683 2 17.16759 2.08101 0 0 2 19.30888 1.9382 0.00824 0.00824 2 21.80809 2.11926 -0.00388 -0.00388 0 24.0538 1.91981 0 0
+Vandal lateral.descida 0 0 2 0 0
+Vandal lateral.descidaSoma 1
+Vandal lateral.estado 1 1.5 1.5 0.85
+Vandal lateral.mira 0.7 0.7 0.7 0.7
+Vandal lateral.miraSoma 0 0 0 0
+Vandal lateral.mistura 0 0.15 0 0 0 0 0.25 1 0 0
+Vandal lateral.subida 12
+Vandal mola1 600 0.75
+Vandal mola2 220 0.68
+Vandal movimento.descida 2 1.25 100 -206.3319 -206.3427 2 2.5 3 0 0
+Vandal movimento.descidaSoma 4
+Vandal movimento.subida 1000000
+Vandal movimento0 1 0 0 0 0 1 0.275 3 0 0 1 0.601 5 3.62888 0
+Vandal movimento1 1 0.601 6 3.62888 0
+Vandal movimento2 0 0 10 0 0
+Vandal movimento3 2 0 0 0 0 0 0.29 0 -0.00274 -0.00274 2 0.3 0.8 3.62888 0
+Vandal olhar1 3 89 4
+Vandal olhar1m 3 89 4
+Vandal olhar2 3 89 4
+Vandal opacidade 2 0 1 -0.00113 -0.00244 2 7 0 -0.44363 -0.44363
+Vandal pente 25
+Vandal potencia 0.75 0.52 0.52 0.75
+Vandal projeteis 1
+Vandal queda 1 0 0.7 -3 0 2 0.225 0 0 0
+Vandal rajada 0 0
+Vandal recarga 2.5 1.5 0 0
+Vandal regioes 1 4 0.85
+Vandal reserva 50
+Vandal toque 6
+Vandal tranco 5 7 0 2 0.8 0.8
+Vandal tranco.lateral 0 0 0 0 0 2 0.01 0.15 -0.05936 -0.05936 2 1 0 -0.29936 -0.29936
+Vandal tranco.mira -5
+Vandal tranco.mira.curva 0 0 0 5.26127 0 0 0.05 1 0.00179 -0.07294 2 0.06 1 -0.71646 -2.72341 2 1 0 -0.09717 -0.09717
+Vandal tranco.vertical 0 0 0 0 0 2 0.01 0.15 -0.05936 -0.05936 2 1 0 -0.29936 -0.29936
+Vandal troca.balas 6
+Vandal troca.chance 0.1
+Vandal troca.estado 1 1.5 1.5 0.67
+Vandal troca.tempo 0.6
+Vandal velocidade 0.8
+Vandal vertical 0 0 0 0 0 0 1 0.4 0 0 0 2 0.9 0 0 2 7 7.6 0.96777 0.96777 2 8.7737 7.45539 0.13862 0.13862 2 10.48918 8.08367 0.01969 0.01969 2 12.80231 7.53472 0.0181 0.0181 2 14.87118 8.163 0.04952 0.04952 2 17.60838 7.77271 0.04025 0.04025 2 19.81984 8.36219 0.03454 0.03454 2 22.20241 7.93136 0.08979 0.08979
+Vandal vertical.descida 0 0 2 0 0
+Vandal vertical.descidaSoma 1
+Vandal vertical.estado 1 1.8 1.5 0.85
+Vandal vertical.mira 0.7 0.7 0.7 0.7
+Vandal vertical.miraSoma 0 0 0 0
+Vandal vertical.mistura 0 0.15 0 0 0 0 0.25 1 0 0
+Vandal vertical.subida 12
+Vandal volta 0 0 0.025 0.22107 0 0 6 0.375 0 0
+Vandal voltaFixa 0.375
+Vandal zoom 1.25 55.2
+Vandal zoom.cadencia 0.9
+Vandal zoom.distancia 27.5
+Vandal zoom.tempo 0.15 0.15
+Vandal zoom.velocidade 0.76
+Warden acompanha 0.5 0.5
+Warden alcance 100000
+Warden automatica 1
+Warden cadencia 7
+Warden dano 1 0 50 0 0
+Warden descontoTiro 0
+Warden equipar 1
+Warden erro 2 0 0.15 0 0.09206 0 1 0.2 0 0 2 2 0.5 0.2125 0.08115 0 5 1 0 0
+Warden erro.estado 1 1 1 0.85
+Warden erro.mira 1.15 1.15 1.15 1.15
+Warden erro.miraSoma -0.13 -0.13 -0.13 -0.13
+Warden erro.mistura 0 0.15 0 0 0 0 0.25 1 0 0
+Warden gasta 1
+Warden jeito 0 0
+Warden lateral 2 0 0 0.00951 0.00951 2 3 0.15 0.11366 0.11366 2 8.35754 1.33736 0.09143 0.09143 2 15.31065 1.27556 0.00884 0.00884 2 17.52513 1.41838 0 0 2 19.66642 1.27556 0.00824 0.00824 2 22.16563 1.45663 -0.00388 -0.00388 0 24.41135 1.25718 0 0
+Warden lateral.descida 0 0 2 0 0
+Warden lateral.descidaSoma 1
+Warden lateral.estado 1 1.5 1.5 0.85
+Warden lateral.mira 0.7 0.7 0.7 0.7
+Warden lateral.miraSoma 0 0 0 0
+Warden lateral.mistura 0 0.15 0 0 0 0 0.25 1 0 0
+Warden lateral.subida 12
+Warden mola1 600 0.75
+Warden mola2 220 0.68
+Warden movimento.descida 2 1.25 100 -206.3319 -206.3427 2 2.5 3 0 0
+Warden movimento.descidaSoma 4
+Warden movimento.subida 1000000
+Warden movimento0 1 0 0 0 0 1 0.275 3 0 0 1 0.601 5 3.62888 0
+Warden movimento1 1 0.601 6 3.62888 0
+Warden movimento2 0 0 10 0 0
+Warden movimento3 2 0 0 0 0 0 0.29 0 -0.00274 -0.00274 2 0.3 0.8 3.62888 0
+Warden olhar1 3 89 4
+Warden olhar1m 0 90 4
+Warden olhar2 3 89 4
+Warden olhar2m 0 90 4
+Warden opacidade 2 0 1 -0.00113 -0.00244 2 7 0 -0.44363 -0.44363
+Warden pente 18
+Warden potencia 0.75 0.52 0.52 0.75
+Warden projeteis 1
+Warden queda 1 0 0.7 -3 0 2 0.225 0 0 0
+Warden rajada 0 0
+Warden recarga 2.5 1.5 0 0
+Warden regioes 1 4 0.85
+Warden reserva 36
+Warden toque 9
+Warden tranco 4 6 0 2 0.5 0.5
+Warden tranco.lateral 0 0 0 0 0 2 0.01 0.15 -0.05936 -0.05936 2 1 0 -0.29936 -0.29936
+Warden tranco.mira -1.25
+Warden tranco.mira.curva 0 0 0 5.26127 0 0 0.05 1 0.00179 -0.07294 2 0.06 1 -0.71646 -2.72341 2 1 0 -0.09717 -0.09717
+Warden tranco.vertical 0 0 0 0 0 2 0.01 0.15 -0.05936 -0.05936 2 1 0 -0.29936 -0.29936
+Warden troca.balas 3
+Warden troca.chance 0.07
+Warden troca.estado 1 1.5 1.5 0.67
+Warden troca.tempo 0.6
+Warden velocidade 0.8
+Warden vertical 0 0 0 0 0 0 1 0.45 0 0 0 2 0.9 0 0 0 3 1.8 0 0 0 4 3.2 0 0 2 6 6 1.01429 1.01429 0 7.5 6.75 0 0 2 8.7737 7.45539 0.44617 0.44617 2 10.48918 8.08367 0.01969 0.01969 2 12.80231 7.53472 0.0181 0.0181 2 14.87118 8.163 0.04952 0.04952 2 17.60838 7.77271 0.04025 0.04025 2 19.81984 8.36219 0.03453 0.03453 2 22.20241 7.93136 0.08979 0.08979
+Warden vertical.descida 0 0 2 0 0
+Warden vertical.descidaSoma 1
+Warden vertical.estado 1 1.5 1.5 0.85
+Warden vertical.mira 0.7 0.7 0.7 0.7
+Warden vertical.miraSoma 0 0 0 0
+Warden vertical.mistura 0 0.15 0 0 0 0 0.25 1 0 0
+Warden vertical.subida 12
+Warden volta 0 0 0.025 0.22107 0 0 2 0.15 0 0 0 5 0.4 0 0
+Warden voltaFixa 0.4
+Warden zoom 2 15
+Warden zoom.cadencia 1
+Warden zoom.distancia 27.5
+Warden zoom.tempo 0.1 0
+Warden zoom.velocidade 0.76

@@ -1,0 +1,3 @@
+// Made by CMake from data_versions.txt.
+#pragma once
+inline constexpr const char* kDataVersionsText = R"versions(@DATA_VERSIONS@)versions";

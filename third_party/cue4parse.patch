@@ -1,0 +1,40 @@
+diff --git a/CUE4Parse/CUE4Parse.csproj b/CUE4Parse/CUE4Parse.csproj
+index 02d7dc97..840bfc80 100644
+--- a/CUE4Parse/CUE4Parse.csproj
++++ b/CUE4Parse/CUE4Parse.csproj
+@@ -31,20 +31,14 @@
+   </ItemGroup>
+ 
+   <ItemGroup>
+-    <None Remove="Resources\ACE7Key.bin" />
+-    <EmbeddedResource Include="Resources\ACE7Key.bin" />
+     <None Remove="Resources\PUBGNameHashMap.json" />
+     <EmbeddedResource Include="Resources\PUBGNameHashMap.json" />
+     <None Remove="Resources\PUBGNewStateNameHashMap.json" />
+     <EmbeddedResource Include="Resources\PUBGNewStateNameHashMap.json" />
+     <None Remove="Resources\BL4SoundTagsMap.json" />
+     <EmbeddedResource Include="Resources\BL4SoundTagsMap.json" />
+-    <None Remove="Resources\ProSpiDecryptor.dll" />
+-    <EmbeddedResource Include="Resources\ProSpiDecryptor.dll.gz" />
+     <None Remove="Resources\ShaderHashedNames.json" />
+     <EmbeddedResource Include="Resources\ShaderHashedNames.json" />
+-    <None Remove="Resources\MogKeyPool.bin" />
+-    <EmbeddedResource Include="Resources\MogKeyPool.bin" />
+   </ItemGroup>
+ 
+   <PropertyGroup>
+diff --git a/CUE4Parse/UE4/Wwise/WwiseProvider.cs b/CUE4Parse/UE4/Wwise/WwiseProvider.cs
+index 6ab7516b..8d0d239a 100644
+--- a/CUE4Parse/UE4/Wwise/WwiseProvider.cs
++++ b/CUE4Parse/UE4/Wwise/WwiseProvider.cs
+@@ -453,9 +453,7 @@ private void CacheWwiseFile(WwiseReader wwiseReader)
+                 if (hirc.Data is HierarchyMusicSwitchContainer musicSwitchContainer)
+                     IndexMusicSwitchContainer(musicSwitchContainer);
+ 
+-                // Not needed for resolving audio
+-                if (hirc.Type is EAKBKHircType.AudioBus or EAKBKHircType.ActorMixer)
+-                    continue;
++                // ValEngine: AudioBus and ActorMixer are kept, because the volume of each sound depends on them.
+ 
+                 uint id = hirc.Data.Id;
+                 if (_wwiseHierarchyTables.TryGetValue(id, out var existing))
