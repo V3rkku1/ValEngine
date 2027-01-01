@@ -26,6 +26,9 @@ how a new version is found, downloaded and installed.
   triangles (only up and down: the grid of the collision is flat), `Scene::changePiece` what is drawn (place, turn, glow), and `app/map_parts.cpp`
   ties them. What glows red as it is hit and the lamp of the switch use the `Emissive Mult` the game writes; the words next to a switch hang in
   the world (`App::hudUse`, `GameHud::drawUse`).
+- **Ropes of a map:** `findRopes` (`src/game/maps/ropes.cpp`) finds them among the drawn pieces, by name and shape, and `stepRope` moves who holds one.
+  A rope that cannot be used has another name: look for it in `<map>.ropes.txt`, in the data folder, and add it to `isRopeName`. Not done yet: their
+  sound, and bots that use them.
 - **Drill:** every drill is made in the editor and saved as a `DrillPlan` (a text file in `drills`, next to `data`: the side, the start,
   the time, how much of it is filled each round and every place). `Drill` is what the application knows of one, and there is a class for
   each side. `AttackDrill` draws the places of each round (the same share in every part of the map: `spread`), opens who hides and ends
@@ -107,7 +110,7 @@ how a new version is found, downloaded and installed.
 - **New map:** its `.map` in the data folder is enough for the main menu to show it, by the name and with the picture the game gives it
   (`mapsIn`, in `main_menu.cpp`, and `Maps`, in `Hud.cs`). `Setup` reads Ascent before the game opens, and `App::startReaders` the others of
   `kMaps` (`app.h`) while one plays. A map the game adds goes in `kMaps`, `Maps` and `regionsOf`, and raises `Spike.spike` for its bomb sites.
-  Not done yet: ropes, teleporters, timed and turning doors, and the water whose program is not in `Materials.Effect`.
+  Not done yet: teleporters, timed and turning doors, and the water whose program is not in `Materials.Effect`.
 - **Matches:** `Match` (`src/game/match`) has the rules of the deathmatch and of the skirmish, and is the only one that takes life, kills and says where one
   appears. `Session` (`src/net`) runs it in who hosts, or in a practice, and tells the guests: 64 packets a second with where everybody is, and the
   `MatchEvent`s, which are repeated until they arrive (`Link`). `wire.h` is the format: everything a `Reader` gives was checked, and a change in it is another

@@ -169,6 +169,7 @@ bool App::loadLevel() {
             findWays();
             parts.init(level.map);
             placeParts();
+            readRopes();
         }
         dropDrawnMap();
     }

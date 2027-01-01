@@ -26,6 +26,7 @@ struct Command {
     // of the abilities: added to the speed after everything else (uu/s2), and times the gravity and the most speed
     Vec3 force;
     float gravity = 1, top = 1;
+    float pitch = 0;  // radians; only a rope asks for it
 };
 
 // What a bullet that hits does to the speed. Each kind has its own strength and time; with several at once the slowest wins.
@@ -43,6 +44,7 @@ struct Player {
     float tLanded = 9, landingForce = 0;  // seconds since landing
     Vec3 wall;  // speed that the wall touched in this step took; zero without one
     std::array<float, 3> tTagged{9, 9, 9};  // seconds since the last hit of each kind of Tag
+    int rope = -1;  // the one it holds, of the map; -1: none
     void tag(Tag t) { tTagged[size_t(t)] = 0; }
 };
 
@@ -50,6 +52,17 @@ struct Player {
 struct OtherBody {
     Vec3 pos;
     float height = 196;
+};
+
+// from: its lowest end
+struct Rope {
+    Vec3 from, to;
+    bool stands() const {
+        const Vec3 d = to - from;
+        return d.z * d.z > dot(d, d) * .5f;
+    }
+    // height of the body, from the feet, that is held to it: the middle, or over the head when the rope lies
+    float hangs(float height) const { return stands() ? height * .5f : height + 10; }
 };
 
 inline constexpr float kStep = 1.0f / 128.0f;
@@ -60,3 +73,4 @@ float tagSlowdown(Tag tag, float t);  // same, after being hit
 float tagged(const Player& j);  // from 0 to 1, how much of the speed the hits are taking now
 void stepMovement(Player& j, const Command& c, const MovementSettings& a, const World& world, float dt = kStep,
     const std::vector<OtherBody>* bodies = nullptr);
+void stepRope(Player& j, const Command& c, const MovementSettings& a, const World& world, const Rope& rope, float dt = kStep);  // instead of stepMovement

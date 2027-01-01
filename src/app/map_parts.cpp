@@ -59,6 +59,23 @@ void App::stepParts() {
     placeParts();
 }
 
+// What was found is left next to the map: a rope of the game that is missing here shows up there by its name.
+void App::readRopes() {
+    std::string seen;
+    ropes = findRopes(level.map, &seen);
+    std::ofstream(std::filesystem::path(level.file).replace_extension(L".ropes.txt")) << seen;
+}
+
+int App::ropeToTake() const {
+    return alive && !editor && player.rope < 0 && defuse.since < 0 && !waitsForMatch() ? ropeAtHand(ropes, player, level.world()) : -1;
+}
+
+void App::holdRope() {
+    if (!alive) player.rope = -1;
+    if (!clicked[ActUse] || parts.atHand(camera.eye) >= 0) return;
+    player.rope = player.rope >= 0 ? -1 : ropeToTake();
+}
+
 void App::partSound(const std::string& name, const Vec3& at, bool stops) {
     for (PartSound& s : level.map.partSounds) {
         if (s.event.name != name) continue;
@@ -82,10 +99,17 @@ void App::hitParts(const std::vector<Bullet>& bullets, const Damage& damage) {
 // The words of the switches (Interactable_Strings), on a panel that hangs in the world next to the switch and faces the camera. The
 // numbers are of InWorldUsableWidgetZOffsetCurve and InWorldUsableWidgetScalingCurve, by the distance to the player.
 void App::hudUse() {
-    const int part = alive && !online() ? parts.atHand(camera.eye) : -1;
-    if (part < 0) return;
-    const int seconds = int(std::ceil(parts.wait(part)));
-    const float (&m)[16] = level.map.parts[size_t(part)].switchAt;
+    const int part = alive && !online() ? parts.atHand(camera.eye) : -1, rope = part < 0 ? ropeToTake() : -1;
+    if (part < 0 && rope < 0) return;
+    const int seconds = part < 0 ? 0 : int(std::ceil(parts.wait(part)));
+    float m[16]{1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1};
+    if (part >= 0) std::copy_n(level.map.parts[size_t(part)].switchAt, 16, m);
+    else {
+        // on the rope, where the eyes are
+        const Rope& r = ropes[size_t(rope)];
+        const Vec3 line = r.to - r.from, at = r.from + line * std::clamp(dot(camera.eye - r.from, line) / dot(line, line), 0.f, 1.f);
+        m[12] = at.x, m[13] = at.y, m[14] = at.z;
+    }
     const Vec3 d = player.pos + Vec3{0, 0, player.height / 2} - Vec3{m[12], m[13], m[14]};
     const float away = std::sqrt(dot(d, d)) / 12000, up = -30 - 320 * away, size = std::sqrt(m[0] * m[0] + m[1] * m[1] + m[2] * m[2]);
     const Vec3 center{m[12] + m[8] * up, m[13] + m[9] * up, m[14] + m[10] * up};
@@ -104,5 +128,5 @@ void App::hudUse() {
     };
     if (vp[12] * center.x + vp[13] * center.y + vp[14] * center.z + vp[15] < 5) return;  // behind
     gameHud.drawUse(settings.keys.t[ActUse][0] ? settings.keys.t[ActUse][0] : settings.keys.t[ActUse][1],
-        seconds ? "Available in " + std::to_string(seconds) + (seconds == 1 ? " Second" : " Seconds") : "TOGGLE DOOR", !seconds, place);
+        seconds ? "Available in " + std::to_string(seconds) + (seconds == 1 ? " Second" : " Seconds") : part < 0 ? "USE ROPE" : "TOGGLE DOOR", !seconds, place);
 }

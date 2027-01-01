@@ -95,6 +95,9 @@ explodes. In an attack drill it is yours, and they come to defuse it; in a defen
 Some pieces of a map move or break, as in the game: on Ascent, the doors of A and B start open and F at their switch ("Use Object" in the
 Controls page) closes and opens them, bullets turn them red and then destroy them, and the plates in mid and the glass of A break. Each round puts everything back.
 
+F also takes a rope, such as the ones of Abyss, and lets it go. On it, W climbs, or goes down when you look down, and S does the opposite; on a rope that lies, the
+keys take you along it. The walk key slows you down, and a jump takes you off. Ropes have no sound yet, and the bots do not use them.
+
 You play as Jett in every mode but the rhythm one: smoke (C, hold to bend it), Updraft (Q), Tailwind (E, then E again to dash) and
 Blade Storm (X, left button for one knife, right button for all of them), and holding the jump key glides. The keys are in the Controls
 page. Smokes also hide you from the bots.

@@ -1,3 +1,4 @@
+#include "game/maps/ropes.h"
 #include "game/settings/settings.h"
 #include <cmath>
 #include <cstdio>
@@ -361,6 +362,56 @@ int main() {
     for (int i = 0; i < 160; i++) stepMovement(j, w, a, invisible);
     verifies("invisible wall holds the player", j.pos.x, 157, 158.1f);
     verifies("bullet goes through the invisible wall", invisible.raycast({0, 0, 60}, {1000, 0, 60}).found ? 1.f : 0.f, 0, 0);
+
+    {
+        // A rope in two pieces, up to a floor at 600, and things that are not ropes.
+        MapCpu map;
+        const auto mesh = [&](const char* name, float half) {
+            MeshCpu m;
+            m.name = name;
+            m.v = {{{-5, -5, -half}, {}, 0, 0, 0, 0}, {{5, 5, half}, {}, 0, 0, 0, 0}};
+            map.meshes.push_back(m);
+        };
+        const auto piece = [&](int which, Vec3 at) { map.pieces.push_back({which, {1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, at.x, at.y, at.z, 1}, {}, {}, -1, -1, -1, {}}); };
+        mesh("/Game/Ropes/SM_Pole", 400), mesh("/Game/A/SM_Propeller", 400), mesh("/Game/A/SM_Rope_A", 200);
+        piece(0, {900, 0, 400}), piece(1, {1200, 0, 400}), piece(2, {0, 0, 200}), piece(2, {0, 0, 600});
+        const std::vector<Rope> ropes = findRopes(map);
+        verifies("only the rope is a rope", float(ropes.size()), 1, 1);
+        verifies("its pieces are one", ropes[0].to.z - ropes[0].from.z, 799, 801);
+        const World place = create({surface, {{60, -300, 550}, {900, 300, 600}}, {{-400, -300, 0}, {-300, 300, 900}}});
+        Player r = onGround(a, place);
+        r.pos.x = -100;
+        verifies("the rope is at hand", float(ropeAtHand(ropes, r, place)), 0, 0);
+        Player far = r;
+        far.pos.y = 400;
+        verifies("and from far it is not", float(ropeAtHand(ropes, far, place)), -1, -1);
+        r.rope = 0;
+        Command up;
+        up.forward = 1;
+        float before = 0;
+        for (int i = 0; i < 64; i++) {
+            if (i == 32) before = r.pos.z;
+            stepRope(r, up, a, place, ropes[0]);
+        }
+        verifies("climbs at the speed of the rope (uu/s)", (r.pos.z - before) / (32 * kStep), 505, 521);
+        for (int i = 0; i < 256; i++) stepRope(r, up, a, place, ropes[0]);
+        verifies("stops at its end", r.pos.z + r.height / 2, 795, 801);
+        verifies("and stays on it", float(r.rope), 0, 0);
+        const float still = r.pos.z;
+        for (int i = 0; i < 128; i++) stepRope(r, {}, a, place, ropes[0]);
+        verifies("does not fall without keys", r.pos.z - still, -1, 1);
+        Player off = r;
+        Command leap = up;
+        leap.jump = true;
+        stepRope(off, leap, a, place, ropes[0]);
+        verifies("a jump lets it go", float(off.rope), -1, -1);
+        for (int i = 0; i < 128; i++) stepMovement(off, up, a, place);
+        verifies("and lands on the floor above", off.onGround ? off.pos.z : -1.f, 599, 602);
+        Command down = up;
+        down.pitch = -1;
+        for (int i = 0; i < 512 && r.rope >= 0; i++) stepRope(r, down, a, place, ropes[0]);
+        verifies("looking down goes down to the ground", r.onGround && r.rope < 0 ? r.pos.z : -99.f, -1, 1);
+    }
 
     Settings s;
     s.volume = 0.25f;

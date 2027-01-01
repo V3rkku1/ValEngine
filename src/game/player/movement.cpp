@@ -337,3 +337,50 @@ void stepMovement(Player& j, const Command& c, const MovementSettings& a, const 
     j.smooth += j.smoothSpeed * dt;
     j.smoothSpeed -= (kFollows * j.smooth + 2 * j.smoothSpeed) * kFollows * dt;
 }
+
+// Holding a rope: along it with the keys, by where one looks. A jump or the ground lets it go.
+void stepRope(Player& j, const Command& c, const MovementSettings& a, const World& world, const Rope& rope, float dt) {
+    constexpr float kSpeed = 513;  // as running with an Operator, which is what Riot said of it
+    constexpr float kAside = 45, kPull = 12, kLooksDown = -.35f;  // ours: uu from the rope, 1/s, radians
+    const Vec3 line = rope.to - rope.from;
+    const float length = std::sqrt(dot(line, line)), s = std::sin(c.yaw), k = std::cos(c.yaw);
+    const Vec3 along = line * (1 / length);
+    Vec3 wish{k * c.forward - s * c.side, s * c.forward + k * c.side, 0};
+    wish = wish * (1 / std::max(1.0f, std::sqrt(dot(wish, wish))));
+    for (float& t : j.tTagged) t += dt;
+    j.onGround = false;
+    j.smooth = j.smoothSpeed = j.climb = 0;
+    if (c.jump) {
+        j.rope = -1;
+        j.vel = wish * (a.maxSpeed * a.weaponFactor);
+        j.vel.z = 4 * a.jumpHeight / a.jumpTime;
+    } else {
+        float way = rope.stands() ? c.forward * (c.pitch < kLooksDown ? -1.0f : 1.0f) : dot(wish, along);
+        if (std::fabs(way) < .3f) way = 0;
+        else way = way > 0 ? 1.0f : -1.0f;
+        const Vec3 held = j.pos + Vec3{0, 0, rope.hangs(j.height)};
+        const float at = dot(held - rope.from, along);
+        const float next = std::clamp(std::clamp(at, 0.0f, length) + way * kSpeed * (c.walk ? a.walkFactor : 1.0f) * dt, 0.0f, length);
+        // it stays on its own side of a rope that stands, and right under one that lies
+        Vec3 aside;
+        if (rope.stands()) {
+            aside = held - (rope.from + along * at);
+            const float n = std::sqrt(dot(aside, aside));
+            aside = n > 1 ? aside * (kAside / n) : Vec3{-k * kAside, -s * kAside, 0};
+        }
+        const Vec3 off = rope.from + along * at + aside - held;
+        // an end far away is reached in a moment too, and not at once
+        const float most = std::max(kSpeed * dt, std::fabs(next - at) * kPull * dt), moves = std::clamp(next - at, -most, most);
+        j.vel = along * (moves / dt) + off * kPull;
+        j.pos = j.pos + j.vel * dt;
+        const Contacts t = detach(j, a.radius, a.stair, world);
+        if (t.ground && way * along.z < 0) {
+            j.rope = -1;
+            j.onGround = true;
+            j.groundZ = t.groundZ;
+            j.vel.z = 0;
+        }
+    }
+    j.peakFeet = j.pos.z;
+    j.output = j.apex = j.pos.z + j.height * 0.5f;  // a fall is measured from here
+}

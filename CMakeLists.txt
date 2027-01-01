@@ -38,6 +38,7 @@ add_library(val_rules STATIC
   src/game/drills/spike_routes.cpp
   src/game/drills/walker.cpp
   src/game/maps/map_parts.cpp
+  src/game/maps/ropes.cpp
   src/game/maps/ways.cpp
   src/game/match/match.cpp
   src/game/match/wire.cpp

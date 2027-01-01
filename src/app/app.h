@@ -25,6 +25,7 @@
 #include "game/modes/scoreboard.h"
 #include "game/maps/level.h"
 #include "game/maps/map_parts.h"
+#include "game/maps/ropes.h"
 #include "game/maps/ways.h"
 #include "game/modes/game_mode.h"
 #include "game/settings/settings.h"
@@ -223,6 +224,10 @@ private:
     void partSound(const std::string& name, const Vec3& at, bool stops);
     void hitParts(const std::vector<Bullet>& bullets, const Damage& damage);
     void hudUse();
+    void readRopes();
+    int ropeToTake() const;  // -1: none
+    void holdRope();  // the key
+    void movePlayer(Player& p, const Command& c, const MovementSettings& mov, float step);
 
     // drawing.cpp
     void renderWorld(bool advance);  // advance: effects only move while playing
@@ -375,6 +380,7 @@ private:
     std::unique_ptr<GameMode> mode;
     Scene scene;
     MapParts parts;
+    std::vector<Rope> ropes;
     Sign sign;
     Glass glass;
     std::unique_ptr<RhythmStage> rhythm;  // only in the rhythm room

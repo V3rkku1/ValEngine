@@ -122,6 +122,7 @@ void App::simulate() {
     bots.rules = mode->botRules(settings, alive);
     if (test.on) rhythm ? testRhythm() : testHunt();
     c.yaw = yaw;
+    c.pitch = pitch;
     if (drill) c = drill->steer(c);
     stepTime += dt;
     abilityKeys();
@@ -133,14 +134,14 @@ void App::simulate() {
     const double before = now();
     const World& world = level.world();
     int steps = 0;
+    holdRope();
     for (; stepTime >= kStep; stepTime -= kStep, steps++) {
         previousPlayer = player;
         c.jump = std::exchange(jumpRequested, false);
-        const auto others = botsActive() ? bots.bodies() : std::vector<OtherBody>{};
         holdDefuse(c);
         Command pushed = c;
         pushAbilities(pushed, kStep);
-        stepMovement(player, pushed, mov, world, kStep, &others);
+        movePlayer(player, pushed, mov, kStep);
         stepAbilities(pushed);
         if (drill) drill->confine(player);
         if (waitsForMatch()) confine();
@@ -159,6 +160,13 @@ void App::simulate() {
     measures.peakSpeed = std::max(measures.peakSpeed, horizontalSpeed(player));
 }
 
+void App::movePlayer(Player& p, const Command& c, const MovementSettings& mov, float step) {
+    if (dot(c.force, c.force) > 0) p.rope = -1;  // an ability takes one out of it
+    if (p.rope >= 0) return stepRope(p, c, mov, level.world(), ropes[size_t(p.rope)], step);
+    const auto others = botsActive() ? bots.bodies() : std::vector<OtherBody>{};
+    stepMovement(p, c, mov, level.world(), step, &others);
+}
+
 // The camera does not wait for the next step: it follows the player moved by the time that is still to simulate.
 void App::lookAhead(Command c, const MovementSettings& mov) {
     shown = player;
@@ -169,9 +177,8 @@ void App::lookAhead(Command c, const MovementSettings& mov) {
         c.jump = false;
         c.crouch = true;
     }
-    const auto others = botsActive() ? bots.bodies() : std::vector<OtherBody>{};
     pushAbilities(c, float(stepTime));
-    stepMovement(shown, c, mov, level.world(), float(stepTime), &others);
+    movePlayer(shown, c, mov, float(stepTime));
 }
 
 // otherwise: when there is no ground below
@@ -188,6 +195,7 @@ int App::surfaceUnder(const Vec3& feet, int otherwise) const {
 }
 
 void App::playSteps(const MovementSettings& mov) {
+    if (player.rope >= 0) return;  // shortcut: the sound of a rope is not read from the game yet
     const Foot foot = footsteps.step(previousPlayer, player, mov, kStep);
     if (foot == Foot::None || !alive) return;
     groundSurface = surfaceUnder(player.pos, groundSurface);
@@ -283,6 +291,8 @@ void App::updateWeapons() {
     if (!fire) triggerReleased = true;
     const WeaponButtons buttons = test.on && test.keys.empty() ? testButtons(fire) : handsButtons(fire);
     const auto state = [&](float weaponSpeed) {
+        // on a rope the aim is the one of walking while it moves, and 65% of it while still
+        if (player.rope >= 0) return ShotState{settings.mov.walkFactor * (dot(player.vel, player.vel) > 100 * 100 ? 1 : .65f), true, false, false};
         return ShotState{horizontalSpeed(player) / (settings.mov.maxSpeed * weaponSpeed), player.onGround,
             player.height < settings.mov.height - 1, false};
     };
