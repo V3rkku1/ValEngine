@@ -52,6 +52,7 @@ inline constexpr std::pair<const char*, const char*> kMaps[]{{"Ascent", "ASCENT"
     {"Port", "ICEBOX"}, {"Foxtrot", "BREEZE"}, {"Canyon", "FRACTURE"}, {"Pitt", "PEARL"}, {"Jam", "LOTUS"}, {"Juliett", "SUNSET"},
     {"Infinity", "ABYSS"}, {"Rook", "CORRODE"}, {"Plummet", "SUMMIT"},
     {"Skirmish_A", "SKIRMISH A"}, {"Skirmish_B", "SKIRMISH B"}, {"Skirmish_C", "SKIRMISH C"}};
+inline bool isArena(const std::wstring& map) { return map.starts_with(L"Skirmish_"); }  // of the skirmish
 std::string mapTitle(const std::wstring& map);  // the name people know it by, and not the one of its file
 
 class App {
@@ -173,6 +174,7 @@ private:
     void versusPage();
     void versusRows();  // of the match being played
     void enterMatch();
+    std::filesystem::path readMatchChoice();  // the name and the address, once; where they are kept
     void beginMatch(Session::Role role);
 
     // simulation.cpp: keys, movement and weapon

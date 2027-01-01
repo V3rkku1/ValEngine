@@ -73,6 +73,8 @@ wrong; Enter opens it, with everything said so far, and the mouse wheel scrolls 
 **Match**, in the main menu, has a **deathmatch** (up to 14, the first to 40 kills in 9 minutes) and a **skirmish 1v1** (the first to 10 rounds, in the arenas of the
 game), with the times, the life and the places of VALORANT and without abilities. Alone, it is played against bots.
 
+The first page has them too, next to **WALK THE MAP**: **DEATHMATCH** (**SKIRMISH 1V1** in an arena), **HOST** and **JOIN**, for the map chosen.
+
 To play with friends, one of them presses **HOST**. While that match lasts, UDP port 27815 of the router is opened by UPnP, and the Match page of the Esc menu
 shows the address to send them; they write it under **JOIN**. If the router does not allow it, open that port by hand. Everybody needs the same version
 and the map already read. Whoever hosts shares the address of their connection, and the host trusts what each player says it hit: play with people you know.

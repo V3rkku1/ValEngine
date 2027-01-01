@@ -140,12 +140,26 @@ void App::mapDrills(const std::wstring& map, const std::string& title) {
     const HudColor none = MenuKit::dark(0), full = MenuKit::dark(.9f);
     kit.skewed(at.x, at.x + size.x, at.y + 20, at.y + size.y, 0, {none, none, full, full});
     kit.border(at, size, MenuKit::cream(.3f));
-    art.text(HudArt::Title, 46, {at.x + 26, at.y + size.y - 86}, title, MenuKit::cream());
-    constexpr float kButton = 240;
-    const ImVec2 button{at.x + size.x - kButton - 20, at.y + size.y - 64};
-    if (kit.button("WALK THE MAP", button, {kButton, 46})) go(map);
-    const std::string why = "Alone, to explore it or to make a drill";
-    art.text(HudArt::Regular, 11, {button.x - 20 - art.measure(HudArt::Regular, 11, why).x, button.y + 14}, why, MenuKit::cream(.75f));
+    art.text(HudArt::Title, 46, {at.x + 26, at.y + size.y - 138}, title, MenuKit::cream());
+    const bool arena = isArena(map), idle = !program.session;  // not while it looks for a host
+    const ImVec2 button{std::min(240.f, (wide - 70) / 4), 46};
+    float next = at.x + 20;
+    const auto pressed = [&](const char* text, const char* hint, bool on = true) {
+        const bool r = kit.button(text, {next, at.y + size.y - 64}, button, MenuKit::Look::Plain, on);
+        kit.tip(hint);
+        next += button.x + 10;
+        return r;
+    };
+    const auto match = [&](Session::Role role) {
+        program.choice.kind = int(arena ? MatchKind::Skirmish : MatchKind::Deathmatch);
+        program.choice.map = map;
+        subpage[MatchPage] = 2;  // the page that says why, if it cannot begin
+        beginMatch(role);
+    };
+    if (pressed("WALK THE MAP", "Alone, to explore it or to make a drill")) go(map);
+    if (pressed(arena ? "SKIRMISH 1V1" : "DEATHMATCH", "Against bots, in this computer", idle)) match(Session::Role::Practice);
+    if (pressed("HOST", "For your friends to join: opens a port in your router while you host", idle)) match(Session::Role::Host);
+    if (pressed("JOIN", "Write the address of a friend who hosts")) subpage[MatchPage] = 2;
 
     std::array<std::vector<const SavedDrill*>, 2> sides;
     for (const SavedDrill& d : drillsOf(textOf(map))) sides[d.defense].push_back(&d);

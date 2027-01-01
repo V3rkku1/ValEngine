@@ -7,8 +7,6 @@
 #include <fstream>
 
 namespace {
-    bool isArena(const std::wstring& map) { return map.starts_with(L"Skirmish_"); }
-
     void put(char* to, size_t size, const std::string& from) { std::snprintf(to, size, "%s", from.c_str()); }
 }
 
@@ -28,7 +26,20 @@ void App::enterMatch() {
     ui.quit = true;
 }
 
+std::filesystem::path App::readMatchChoice() {
+    Program::MatchChoice& c = program.choice;
+    const auto file = options.exe.parent_path() / L"match.txt";
+    if (!std::exchange(c.read, true)) {
+        std::string name = "Player", address;
+        if (std::ifstream f(file); f) std::getline(f, name), std::getline(f, address);
+        put(c.name, sizeof c.name, name);
+        put(c.address, sizeof c.address, address);
+    }
+    return file;
+}
+
 void App::beginMatch(Session::Role role) {
+    readMatchChoice();
     const Program::MatchChoice& c = program.choice;
     Session::Setup s;
     s.role = role;
@@ -51,13 +62,7 @@ void App::beginMatch(Session::Role role) {
 
 void App::versusPage() {
     Program::MatchChoice& c = program.choice;
-    const auto file = options.exe.parent_path() / L"match.txt";
-    if (!std::exchange(c.read, true)) {
-        std::string name = "Player", address;
-        if (std::ifstream f(file); f) std::getline(f, name), std::getline(f, address);
-        put(c.name, sizeof c.name, name);
-        put(c.address, sizeof c.address, address);
-    }
+    const auto file = readMatchChoice();
     readMaps();
     std::vector<std::wstring> maps;
     std::vector<std::string> titles;
