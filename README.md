@@ -18,7 +18,7 @@ An aim and skins trainer for Windows, with the feel, weapons and look of VALORAN
 </div>
 
 This is a modified copy of [koalabrezo/ValEngine](https://github.com/koalabrezo/ValEngine), changed in 2026 and 2027: it adds every map, deathmatch, a skirmish of one
-against one and matches with friends. The downloads and the updates above and below are of the original, which has none of that.
+against one and matches with friends. The downloads above and below are of the original, which has none of that; the Update button looks for releases of this one.
 
 Models, sounds and stats are read from the game installed on your computer. The game itself is never changed or opened, and nothing of
 it is distributed here.
