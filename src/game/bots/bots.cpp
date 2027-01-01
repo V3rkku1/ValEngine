@@ -616,7 +616,7 @@ void Bots::step(const World& m, const Player& player, const MovementSettings& mo
             b.tDeath += dt;
             b.motion.death = b.tDeath * (b.dissolves ? kBlastDeath : 1);
             if (b.exists && !b.lean) lie(b, m);
-            if (b.exists && b.tDeath > (b.dissolves ? kDissolved : rules.corpse)) b.exists = false;
+            if (b.exists && b.tDeath > (b.dissolves ? kDissolved : b.stays.value_or(rules.corpse))) b.exists = false;
             if (b.tDeath >= rules.respawn && !b.exists && std::fmod(b.tDeath, .1f) < dt) spawn(b, m, player);
             if (!b.alive) {
                 b.ant = b.j;
@@ -740,6 +740,7 @@ Hit Bots::aimAt(const Vec3& from, const Vec3& dir, float until, float k, size_t*
 
 void Bots::hurt(Bot& target, Hit& a, const Vec3& dir) {
     target.dissolves = false;
+    target.stays.reset();
     a.agent = target.agent;
     a.who = int(&target - list.data());
     if (target.tFirst < 0) target.tFirst = time_;

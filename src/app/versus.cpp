@@ -140,12 +140,67 @@ void App::confine() {
     player.vel.x = player.vel.y = 0;
 }
 
-void App::drawVersus() {
+// The finishers of the skins in hand: read from the game once each, in the background, and from the disk between two rounds.
+void App::pollFinishers() {
+    static double checked = 0;
+    if (!hasWeapons || test.on || time - checked < .5) return;
+    checked = time;
+    if (const int r = readingFinisher.empty() ? 0 : finisherReader.check()) {
+        if (r == 2) finisherError = readingFinisher + " could not be read from the game (finisher.log)";
+        readingFinisher.clear();
+    }
+    // what the last one plays may still be fading
+    const bool loads = versus() && versus()->rules().rounds && waitsForMatch() && !finisher.view && time - finisherEnded > 1 && !bots.skeleton.names.empty();
+    for (size_t k = 0; k < finishers.size(); k++) {
+        const std::string n = k == 2 ? std::string(kKnife) : loadout[k];
+        const auto worn = skinInUse.find(n);
+        const Skin* s = worn == skinInUse.end() || worn->second.empty() ? nullptr : findSkin(n, worn->second);
+        const std::string name = s ? textOf(skinFile(dataFolder, *s).stem()) : "";
+        const std::filesystem::path file = dataFolder / L"finishers" / (name + ".finisher");
+        const bool has = s && isCurrent(file, FinisherView::kVersion);
+        if (loads && finishersOf[k] != (has ? name : "")) {
+            finishersOf[k] = has ? name : "";
+            finishers[k].clear();
+            if (has) finishers[k].init(renderer, file, bots.skeleton.names.size(), finisherError);
+            return;  // one at a time
+        }
+        if (s && !has && readingFinisher.empty() && !request.reading && finishersTried.insert(name).second
+            && finisherReader.init({"finisher", textOf(file), s->color, s->level})) readingFinisher = name;
+    }
+}
+
+void App::finish(FinisherView& view, size_t who) {
+    if (!view.isReady()) return;
+    Bot& b = bots.list[who];
+    finisher.view = &view;
+    finisher.who = who;
+    if (view.turns()) {
+        const Vec3 d = player.pos - b.j.pos;
+        b.motion.look = b.before.look = b.motion.feet = b.before.feet = std::atan2(d.y, d.x);
+    }
+    if (const BotClip* c = view.clip()) {
+        static constexpr const char* kName = "Finisher";
+        BotSkeleton& s = bots.skeleton;
+        if (const auto had = s.clipNames.find(kName); had == s.clipNames.end()) s.add(kName, *c);
+        else s.clips[had->second] = *c;
+        b.motion.deathClip = kName;
+        b.lean = 0;
+    }
+    b.stays = view.hides() < 0 ? 1e9f : view.hides();
+    view.begin(b.j.pos, b.motion.feet, hasSound ? &sound : nullptr, spikeEar());
+}
+
+void App::drawVersus(const SpikeView::Frame& f) {
     const auto ring = [&](const Vec3& at, float radius, float height, Vec3 color, float strength, float streaks) {
         veil.draw(renderer.ctx(), renderer.aspect(), viewCamera(), {at, radius, height, {color.x, color.y, color.z}, strength, streaks}, float(time));
     };
     if (const float left = waitsForMatch() ? 1 : 1 - float(time - barrierFell) / kFalls; left > 0)
         ring(level.start.pos - Vec3{0, 0, 100}, kBarrier, 100 + kBarrierHigh * left, {.2f, .85f, .8f}, left, 0);
+    if (finisher.view && finisher.who < bots.list.size()) {
+        finisher.view->draw(renderer, f, bots.skeleton.names, bots.bones(bots.list[finisher.who], drawAlpha));
+        if (finisher.view->hasLooks()) return;
+    } else
+        for (FinisherView& view : finishers) view.draw(renderer, f, {}, {});  // gets its paints ready
     const float t = float(time - finisher.since);
     if (t >= kFinisher) return;
     const Vec3 color = finisher.mine ? Vec3{1, .7f, .25f} : Vec3{1, .2f, .25f};
@@ -189,6 +244,10 @@ void App::matchEvent(const MatchEvent& e) {
         if (who < bots.list.size()) bots.list[who].alive = bots.list[who].exists = false;
         return;
     case MatchEvent::Spawn: {
+        if (finisher.view) {
+            finisher.view->end(hasSound ? &sound : nullptr);
+            finisherEnded = time;
+        }
         finisher = {};
         if (e.who != me) {
             bots.put(who, e.at, e.yaw, e.who, s.online());
@@ -239,7 +298,11 @@ void App::matchEvent(const MatchEvent& e) {
     } else if (dies || e.by != me) bots.wound(who, e.region, e.dir, dies);
     if (!dies) return;
     // one against one, the first to die ends the round
-    if (s.rules().rounds && e.by >= 0) finisher = {e.who == me || who >= bots.list.size() ? player.pos : bots.list[who].j.pos, time, e.by == me};
+    if (s.rules().rounds && e.by >= 0) {
+        const bool here = e.who != me && who < bots.list.size();
+        finisher = {here ? bots.list[who].j.pos : player.pos, time, e.by == me};
+        if (here && finisher.mine) finish(finishers[e.gun == kKnifeGun ? 2 : size_t(slotOf(gun))], who);
+    }
     if (e.by != me || e.who == me) return gameHud.killed({fighter(e.by < 0 ? e.who : e.by), fighter(e.who), gun, e.region == Head, e.wall}, time);
     const bool knifed = e.gun == kKnifeGun;
     Hit h;

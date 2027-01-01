@@ -420,6 +420,7 @@ void App::pollReaders() {
         if (r == 1 && isCurrent(weaponFile(kKnife))) requestKnife();
     }
     pollRefresher();
+    pollFinishers();
 }
 
 void App::pollRefresher() {

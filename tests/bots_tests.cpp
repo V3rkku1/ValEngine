@@ -520,6 +520,17 @@ int main() {
         verifies("the shot moves the chest", r[1].t.z, 4.9f, 5.1f);
         verifies("the shot leaves the legs alone", std::fabs(r[2].t.z) + std::fabs(r[2].r.y), 0, 1e-4f);
     }
+    // The body a finisher plays on stays for as long as it says, and not for what the rules say.
+    for (const float stays : {0.f, 4.f}) {
+        b.reset(1);
+        b.rules.respawn = 1e9f;
+        b.put(0, {300, 0, 0}, 0, -1, true);
+        b.wound(0, Body, {1, 0, 0}, true);
+        if (stays > 0) b.list[0].stays = stays;
+        float t = 0;
+        for (; t < 10 && b.list[0].exists; t += kStep) b.step(m, player, mov);
+        verifies(stays > 0 ? "the body of a finisher stays" : "a dead one stays", t, (stays > 0 ? stays : b.rules.corpse) - .1f, (stays > 0 ? stays : b.rules.corpse) + .1f);
+    }
     std::printf("%d failure(s)\n", failures);
     return failures != 0;
 }

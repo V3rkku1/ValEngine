@@ -93,6 +93,7 @@ add_library(val_game STATIC
   src/game/bots/agent_pool.cpp
   src/game/bots/bot_renderer.cpp
   src/game/spike/spike_view.cpp
+  src/game/weapons/finisher_view.cpp
   src/game/maps/level.cpp
   src/game/modes/game_mode.cpp
   src/game/ui/countdown.cpp

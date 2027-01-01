@@ -173,6 +173,7 @@ std::pair<int, int> deleteSkins(const fs::path& cache) {
         failed += !fs::remove(f, e);
         fs::remove(f.native() + L".version", e);
     }
+    fs::remove_all(cache / L"finishers", e);
     return {int(files.size()) - failed, failed};
 }
 

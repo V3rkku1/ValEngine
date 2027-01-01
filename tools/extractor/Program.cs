@@ -7,6 +7,7 @@ if (args.Length < 1) {
           refresh <data folder> <file>...                files that are already there, again
           weapons <data folder> <weapon>...              weapons and their skin lists
           skin <output.weapon> <chroma> <level>          one skin
+          finisher <output.finisher> <chroma> <level>    the finisher of one skin
           skins <output.skins> <weapon>                  skin list of a weapon
           table <output.txt>                             stats of the weapons
           spawns <output.txt>                            where one appears in the deathmatch of each map
@@ -115,6 +116,10 @@ if (args[0] == "impacts") {
 if (args[0] == "skins") new Weapon(p, args.ElementAtOrDefault(2) ?? "Vandal").Catalog(args[1]);
 if (args[0] == "skin") {
     Weapon.ConvertSkin(p, args[1], args[2], args[3]);
+    return Keep(args[1]);
+}
+if (args[0] == "finisher") {
+    Weapon.Finisher(p, args[1], args[2], args[3]);
     return Keep(args[1]);
 }
 return StudyCommands.Run(p, args);

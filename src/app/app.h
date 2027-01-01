@@ -36,6 +36,7 @@
 #include "game/ui/countdown.h"
 #include "game/ui/kill_banner.h"
 #include "game/weapons/impacts.h"
+#include "game/weapons/finisher_view.h"
 #include "game/weapons/skins.h"
 #include "game/weapons/weapon.h"
 #include <atomic>
@@ -161,7 +162,9 @@ private:
     bool canShop() const;
     bool waitsForMatch() const;  // one neither leaves its place nor shoots yet
     void confine();
-    void drawVersus();  // the barrier, and what rises from the last one to die in a round
+    void drawVersus(const SpikeView::Frame& f);  // the barrier, and what becomes of the last one to die in a round
+    void pollFinishers();
+    void finish(FinisherView& view, size_t who);  // who: place in Bots::list
     void falls(int seat);
     void tellHit(const Hit& hit, const Vec3& from, const Vec3& dir, int gun, bool wall);
     void matchEvent(const MatchEvent& e);
@@ -391,7 +394,15 @@ private:
         Vec3 at;
         double since = -9;
         bool mine = false;
+        FinisherView* view = nullptr;  // the one of the skin, when it has one
+        size_t who = 0;
     } finisher;
+    std::array<FinisherView, 3> finishers;  // of the primary, the sidearm and the knife
+    std::string finishersOf[3];  // the skin each one is of
+    double finisherEnded = -9;
+    GameReader finisherReader;
+    std::string readingFinisher, finisherError;
+    std::set<std::string> finishersTried;
     std::unique_ptr<RhythmStage> rhythm;  // only in the rhythm room
     std::unique_ptr<Drill> drill;  // only in a drill of a map
     std::string drillTitle, drillNotice, settingsNotice;

@@ -71,7 +71,9 @@ wrong; Enter opens it, with everything said so far, and the mouse wheel scrolls 
 **Match**, in the main menu, has a **deathmatch** (up to 14, the first to 40 kills in 9 minutes) and a **skirmish 1v1** (the first to 10 rounds, in the arenas of the
 game), with the times, the life and the places of VALORANT and without abilities. Alone, it is played against bots.
 Before it begins, a barrier shows how far you can walk. In the 1v1, the kill that ends a round plays what your skin keeps for the last one (ORA, for
-example), and light rises where the other one fell; the finishers of the skins themselves are not read from the game yet.
+example) and the finisher of the skin: what it does to the body, its effects, its animated models and its sound. What a finisher does to the
+screen, to the arena or to the look of the body is left out, and so are the models that do not move by an animation. Each one is read from the
+game the first time the skin is worn. Without one, and when the other player wins, light rises where the body fell.
 
 The first page has them too, next to **WALK THE MAP**: **DEATHMATCH** (**SKIRMISH 1V1** in an arena), **HOST** and **JOIN**, for the map chosen.
 

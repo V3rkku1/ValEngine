@@ -76,6 +76,7 @@ struct Bot {
     float reaction = 0, accuracy = 1;  // with a sniper rifle: seconds until the shot, and how many of them hit
     std::optional<float> lean;  // of a dead one: how much it turns up or down to lie on the ground, once that is known
     Vec3 falls;  // to where, on the map
+    std::optional<float> stays;  // seconds on the ground, when they are not those of the rules
     bool puppet = false;  // somebody else decides where it is: the pilot, in prepare
     int trips = 0;  // moves between A and B; a peeking bot hides at A and shows up at B
 };

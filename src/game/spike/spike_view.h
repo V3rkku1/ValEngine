@@ -39,6 +39,7 @@ public:
         float dt = 0;  // 0 while it is stopped
         bool leftHanded = false;
     };
+    static void frame(Renderer& v, Painter& pi, const Frame& f, const Camera& lens, float fov);  // what the paints ask of the image
     void draw(Renderer& v, const Frame& f);
     // The hands of the player on it. t: seconds since it began; leaves: seconds since it let go, or below 0
     static constexpr float kLeaves = .2f;
@@ -56,7 +57,6 @@ private:
     std::vector<Bone> pose() const;
     void quiet(Sound* sound);
     void effect(Particles& where, const std::string& action);
-    void frame(Renderer& v, const Frame& f, const Camera& lens, float fov);
     float distance(const Ear& ear) const;
 
     bool shown_ = false, sounding_ = false, red_ = false;

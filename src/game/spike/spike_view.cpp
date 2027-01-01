@@ -258,7 +258,7 @@ void SpikeView::update(const Spike* s, bool runs, Sound* sound, const Ear& ear) 
     if (sound && state_ == Spike::Exploded) sound->follow(data_->sounds[Ring], data_->curves[Ring], std::max(0.f, dist - s->blast()), side);
 }
 
-void SpikeView::frame(Renderer& v, const Frame& f, const Camera& lens, float fov) {
+void SpikeView::frame(Renderer& v, Painter& pi, const Frame& f, const Camera& lens, float fov) {
     ID3D11DeviceContext* x = v.ctx();
     ModelFrame q{};
     cameraMatrix(lens, v.aspect(), q.vp);
@@ -267,9 +267,9 @@ void SpikeView::frame(Renderer& v, const Frame& f, const Camera& lens, float fov
     q.light[0] = f.light.sun * f.sunVisible;
     q.light[1] = f.light.ambient;
     q.light[2] = f.light.exposure;
-    pi_.climb(x, pi_.cb.Get(), &q, sizeof q);
-    pi_.bind(x);
-    pi_.models(x);
+    pi.climb(x, pi.cb.Get(), &q, sizeof q);
+    pi.bind(x);
+    pi.models(x);
     PaintFrame p;
     p.cam = f.cam;
     p.fov = fov;
@@ -280,7 +280,7 @@ void SpikeView::frame(Renderer& v, const Frame& f, const Camera& lens, float fov
     p.sun = f.sun;
     p.sunColor = Vec3{1, .9f, .75f} * (f.light.sun * (.2f + .8f * f.sunVisible));
     p.reflection = f.reflection;
-    pi_.originals.frame(x, p);
+    pi.originals.frame(x, p);
 }
 
 // The states of its animation: opens when planted, turns to each half of the defuse as it goes and closes at the end.
@@ -313,7 +313,7 @@ std::vector<Bone> SpikeView::pose() const {
 void SpikeView::draw(Renderer& v, const Frame& f) {
     if (!data_ || !shown_) return;
     ID3D11DeviceContext* x = v.ctx();
-    frame(v, f, f.cam, 0);
+    frame(v, pi_, f, f.cam, 0);
     pi_.originals.mark = 0;
     idle_ += f.dt;
     pulse_ += f.dt * kFullTurn / every_;
@@ -365,7 +365,7 @@ void SpikeView::drawHands(Renderer& v, const Frame& f, const Hands& hands, float
     v.clearDepth();
     Camera lens = f.cam;
     lens.fovH = kWeaponFov;
-    frame(v, f, lens, lens.fovH);
+    frame(v, pi_, f, lens, lens.fovH);
     std::vector<Bone> pose = data_->arms.base;
     if (leaves >= 0) play(data_->arms, data_->stop, leaves, false, 1, pose);
     else if (t < data_->start.dur) play(data_->arms, data_->start, t, false, 1, pose);

@@ -131,6 +131,11 @@ sealed class Effects(DefaultFileProvider game, int variant = 0) {
             pre + Name(Field(f, "VFXAttachPoint")), V3(Field(f, "ParticleSpawnLocationOffset"), 0), spin, [1, 1, 1], -1, 0, 360,
             0, 0, Yes(Field(f, "AttachToVFX_Camera")), Convert.ToInt32(Field(f, "SortPriority") ?? 0), group, lag));
     }
+    // What a finisher puts on who dies, all at once: FXC_Finisher_Base_Victim.
+    public void OfVictim(string action, string fxc) {
+        foreach (var f in Items(Stats.Value(Stats.Inheritance(Stats.Standard(game, fxc)), "Particle System"))) Um(action, f, "");
+    }
+    public IEnumerable<string> Files() => Places.Select(p => systems[p.System].FilePath);  // of each place
     // Effect the skin's logic spawns by itself. spin: quaternion (4) or angles (3).
     public int Newer(string action, string file, string point, double[] pos, double[] spin, double[] scale, int group, float lag,
         int zoom = -1, Dictionary<string, (float T, float V)[]>? enters = null) {
