@@ -166,7 +166,7 @@ void Jett::killed(bool byAbility) {
     show();
 }
 
-bool Jett::falls(const Command& c, const Player& p) const { return c.jumpHeld && !p.onGround && p.vel.z <= 0; }
+bool Jett::falls(const Command& c, const Player& p) const { return c.jumpHeld && !p.onGround && p.rope < 0 && p.vel.z <= 0; }
 
 void Jett::push(Command& c, const Player& p, const World& world, float dt) const {
     const float slow = tagged(p);

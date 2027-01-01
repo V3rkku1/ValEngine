@@ -386,15 +386,16 @@ int main() {
         far.pos.y = 400;
         verifies("and from far it is not", float(ropeAtHand(ropes, far, place)), -1, -1);
         r.rope = 0;
-        Command up;
-        up.forward = 1;
+        Command up, away;
+        up.forward = away.forward = 1;
+        away.yaw = 3.14159f;
         float before = 0;
         for (int i = 0; i < 64; i++) {
             if (i == 32) before = r.pos.z;
             stepRope(r, up, a, place, ropes[0]);
         }
         verifies("climbs at the speed of the rope (uu/s)", (r.pos.z - before) / (32 * kStep), 505, 521);
-        for (int i = 0; i < 256; i++) stepRope(r, up, a, place, ropes[0]);
+        for (int i = 0; i < 256; i++) stepRope(r, away, a, place, ropes[0]);
         verifies("stops at its end", r.pos.z + r.height / 2, 795, 801);
         verifies("and stays on it", float(r.rope), 0, 0);
         const float still = r.pos.z;
@@ -411,6 +412,35 @@ int main() {
         down.pitch = -1;
         for (int i = 0; i < 512 && r.rope >= 0; i++) stepRope(r, down, a, place, ropes[0]);
         verifies("looking down goes down to the ground", r.onGround && r.rope < 0 ? r.pos.z : -99.f, -1, 1);
+
+        const auto moves = [&](Player& p, const Command& c, const World& w, const Rope& rope, int steps) {
+            for (int i = 0; i < steps; i++) p.rope < 0 ? stepMovement(p, c, a, w) : stepRope(p, c, a, w, rope);
+        };
+        // the rope ends at the floor above, or over it: the same key leaves one standing on it
+        for (const float top : {600.f, 800.f}) {
+            Player p = onGround(a, place);
+            p.pos.x = -60;
+            p.rope = 0;
+            moves(p, up, place, {{0, 0, 0}, {0, 0, top}}, 320);
+            verifies("steps off at the ledge", p.rope < 0 && p.onGround && p.pos.x > 60 ? p.pos.z : -99.f, 599, 602);
+        }
+        // through a hole as wide as the body, up and down, without letting go at its edge
+        const World holed = create({surface, {{50, -400, 300}, {400, 400, 340}}, {{-400, -400, 300}, {-50, 400, 340}}, {{-50, 50, 300}, {50, 400, 340}}, {{-50, -400, 300}, {50, -50, 340}}});
+        const Rope through{{0, 0, 0}, {0, 0, 1000}};
+        Player h = onGround(a, holed);
+        h.pos.x = -60;
+        h.rope = 0;
+        moves(h, up, holed, through, 160);
+        verifies("climbs through a hole in a floor", h.rope == 0 ? h.pos.z : -99.f, 400, 800);
+        moves(h, down, holed, through, 110);
+        verifies("and holds on past its edge, going down", h.rope == 0 ? h.pos.z : -99.f, 1, 300);
+        moves(h, down, holed, through, 160);
+        verifies("until the ground", h.onGround && h.rope < 0 ? h.pos.z : -99.f, -1, 1);
+        // taken from the floor above, looking down
+        h.pos = {-120, 0, 340};
+        h.rope = 0;
+        moves(h, down, holed, {{0, 0, 0}, {0, 0, 400}}, 60);
+        verifies("taken from a ledge, it is not dropped there", h.rope == 0 ? h.pos.z : -99.f, 1, 338);
     }
 
     Settings s;
