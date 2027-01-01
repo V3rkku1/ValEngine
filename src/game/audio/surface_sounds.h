@@ -21,6 +21,8 @@ public:
     // longer than the straight line, 0 for one in sight.
     void stepOf(Sound& sound, const std::string& agent, Foot foot, int surface, float dist, float side, float detour);
     Muffle shotMuffle(float detour) const { return muffle("shot", 0, detour); }  // of the weapon of an enemy
+    // Once per frame. holds: a rope; moves: along it, and not quietly
+    void rope(Sound& sound, bool holds, bool moves, float dt);
     void knife(Sound& sound, const std::string& event, int surface, float dist);  // event: the one of the knife in hand
     void impact(Sound& sound, Touch::Kind kind, int surface, float dist, float side);
     float pace = .3f, landing = 105;
@@ -41,6 +43,7 @@ private:
     Muffle muffle(const std::string& event, float dist, float detour) const;
     static std::unique_ptr<Event> read(const std::filesystem::path& file);
     void load(const std::string& event);
+    SoundEvent* ropeEvent(const std::string& moment);  // null: the game has none, or it was not read yet
     void play(Sound& sound, const Line& line, int surface, float dist = -1, float side = 0, const Muffle& muffle = {});
     std::filesystem::path folder_;
     std::vector<Line> lines_;
@@ -48,6 +51,8 @@ private:
     std::vector<Rule> rules_;
     std::map<std::string, size_t> ruleOf_;
     std::string agent_;
+    bool held_ = false, slides_ = false;
+    float ropeWait_ = 0;  // seconds until it is heard again
     // never released: a voice may still be playing from them
     std::map<std::string, std::unique_ptr<Event>> events_;
     std::map<std::string, std::future<std::unique_ptr<Event>>> loading_;

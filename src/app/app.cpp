@@ -342,6 +342,7 @@ bool App::frame() {
     if (isPlaying && (drill || !ui.shopOpen)) narrate();
     if (test.on) testSequence();
     updateChat();
+    if (hasSound) surfaceSounds.rope(sound, alive && player.rope >= 0, (isPlaying || online()) && !slowly && dot(player.vel, player.vel) > 100 * 100, dt);
     sound.update(test.on ? test.volume : settings.volume);
     menuSounds();
     if (test.on) testSound();

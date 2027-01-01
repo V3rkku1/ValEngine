@@ -78,7 +78,7 @@ bool SurfaceSounds::init(const std::filesystem::path& folder) {
         if (std::getline(s, q.moment, '\t') && std::getline(s, q.event)) lines_.push_back(q);
     }
     for (const Line& q : lines_)
-        if (q.kind == "weapon" || q.kind == "impact" || (q.kind == "agent" && q.who == agent_)) load(q.event);
+        if (q.kind == "weapon" || q.kind == "impact" || q.kind == "rope" || (q.kind == "agent" && q.who == agent_)) load(q.event);
     return true;
 }
 
@@ -169,6 +169,51 @@ void SurfaceSounds::stepOf(Sound& sound, const std::string& agent, Foot foot, in
             q.event += kEnemy;
             play(sound, q, surface, dist, side, m);
         }
+}
+
+SoundEvent* SurfaceSounds::ropeEvent(const std::string& moment) {
+    for (const Line& q : lines_) {
+        if (q.kind != "rope" || q.moment != moment) continue;
+        const auto e = events_.find(q.event);
+        if (e != events_.end() && !e->second->sounds.empty()) return &e->second->sounds[0];
+    }
+    return nullptr;
+}
+
+// Without a sound of the rope, it is the one of the agent stepping on metal.
+void SurfaceSounds::rope(Sound& sound, bool holds, bool moves, float dt) {
+    constexpr int kMetal = 5;  // EAresSurfaceType
+    constexpr float kLong = 1;  // seconds: a shorter sound is one pull, and comes back at the pace of the steps
+    const auto say = [&](const char* moment) {
+        if (keepsList) played += std::string("rope ") + moment + '\n';
+        if (SoundEvent* e = ropeEvent(moment)) sound.play(*e, 0, true);
+        else step(sound, Foot::Run, kMetal, {});
+    };
+    if (holds != std::exchange(held_, holds)) {
+        say(holds ? "grab" : "leave");
+        ropeWait_ = pace;
+    }
+    SoundEvent* const along = ropeEvent("move");
+    float lasts = 0;
+    bool repeats = false;
+    if (along)
+        for (const SoundVoice& v : along->voices) {
+            repeats |= v.recovery > 0;
+            for (const Variation& s : v.variations) lasts = std::max(lasts, v.lag + float(s.pcm.size()) / float(std::max(1, s.channels * s.rate)));
+        }
+    const bool goesOn = repeats || lasts > kLong;
+    if (!holds || !moves) {
+        if (std::exchange(slides_, false) && goesOn) {
+            sound.stop(*along);  // it does not go on without the movement
+            ropeWait_ = 0;
+        }
+        ropeWait_ = std::max(0.f, ropeWait_ - dt);
+        return;
+    }
+    if ((ropeWait_ -= dt) > 0) return;
+    slides_ = true;
+    say("move");
+    ropeWait_ = goesOn ? std::max(lasts, pace) : pace;
 }
 
 // The game plays two sounds: the one of the knife and the one every knife shares, which is the one of a bullet on the first wall.

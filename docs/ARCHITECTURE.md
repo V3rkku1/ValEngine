@@ -27,8 +27,9 @@ how a new version is found, downloaded and installed.
   ties them. What glows red as it is hit and the lamp of the switch use the `Emissive Mult` the game writes; the words next to a switch hang in
   the world (`App::hudUse`, `GameHud::drawUse`).
 - **Ropes of a map:** `findRopes` (`src/game/maps/ropes.cpp`) finds them among the drawn pieces, by name and shape, and `stepRope` moves who holds one.
-  A rope that cannot be used has another name: look for it in `<map>.ropes.txt`, in the data folder, and add it to `isRopeName`. Not done yet: their
-  sound, and bots that use them.
+  A rope that cannot be used has another name: look for it in `<map>.ropes.txt`, in the data folder, and add it to `isRopeName`. Their
+  sounds are guessed by the names of the events (`RopeSounds.cs`), and `surfaces/list.txt` has all it found ("heard"); without one, `SurfaceSounds::rope` plays a step
+  on metal. Not done yet: hearing others on a rope, and bots that use them.
 - **Drill:** every drill is made in the editor and saved as a `DrillPlan` (a text file in `drills`, next to `data`: the side, the start,
   the time, how much of it is filled each round and every place). `Drill` is what the application knows of one, and there is a class for
   each side. `AttackDrill` draws the places of each round (the same share in every part of the map: `spread`), opens who hides and ends

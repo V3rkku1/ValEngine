@@ -195,7 +195,7 @@ int App::surfaceUnder(const Vec3& feet, int otherwise) const {
 }
 
 void App::playSteps(const MovementSettings& mov) {
-    if (player.rope >= 0) return;  // shortcut: the sound of a rope is not read from the game yet
+    if (player.rope >= 0) return;
     const Foot foot = footsteps.step(previousPlayer, player, mov, kStep);
     if (foot == Foot::None || !alive) return;
     groundSurface = surfaceUnder(player.pos, groundSurface);

@@ -7,7 +7,8 @@ using CUE4Parse.UE4.Objects.UObject;
 // a shoe, which sounds different on each surface, and a layer of its own, with what it wears. Each knife has a sound of its own too.
 // surfaces/<event>.sounds, and <event>.enemy.sounds for the steps of an enemy: "TRV2"; how many different sounds; for each surface, which of them, or -1 for silence; the sounds, and
 // after each one, by voice, how much the volume varies and the volume by distance.
-// surfaces/list.txt: "agent", "weapon", "impact" or "knife", who, the moment and the event; and the numbers of the steps.
+// surfaces/list.txt: "agent", "weapon", "impact", "knife" or "rope", who, the moment and the event; and the numbers of the steps. "heard" is every
+// event that looks like one of a rope: nothing reads it, it is there to correct RopeSounds.
 // "path" is how much a wall muffles by how much longer the way around it is, every 75 uu; "rule" is how distance and walls change a
 // sound (see Sounds.Muffled), and "muffled" says which rule each step has, and the shots of the weapons.
 sealed partial class Weapon {
@@ -42,6 +43,9 @@ sealed partial class Weapon {
             if (Stats.Package(Stats.Value(Stats.Inheritance(Stats.Standard(game, "/Game/Blueprints/Weapons/" + BulletClasses[k])),
                 "ImpactEffectAudioEvent")) is {} e) lines.Add($"impact\t{k}\thit\t{Brief(e)}");
         foreach (var e in KnifeHits(game)) lines.Add($"knife\t-\thit\t{e}");
+        var (ropes, all) = RopeSounds.Find(game.Files.Keys);
+        foreach (var (moment, e) in ropes) lines.Add($"rope\t-\t{moment}\t{e}");
+        foreach (var e in all) lines.Add($"heard\t{e}");
         var sounds = new Sounds(game) { Surface = 0 };
         var failed = 0;
         foreach (var enemy in new[] { false, true }) {
@@ -49,7 +53,7 @@ sealed partial class Weapon {
             foreach (var e in lines.Select(l => l.Split('\t')).Where(l => l.Length == 4 && (!enemy || l[0] == "agent"))
                 .Select(l => l[3]).Distinct())
                 try { WriteSurfaces(sounds, e, count, Path.Combine(folder, e + (enemy ? ".enemy.sounds" : ".sounds"))); } catch (Exception x) {
-                    failed++;
+                    if (ropes.All(r => r.Event != e)) failed++;  // they were a guess: without them the rest is whole
                     Log.Step("Notice", $"{e} not read: {x.Message}");
                 }
         }
