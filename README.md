@@ -70,6 +70,8 @@ wrong; Enter opens it, with everything said so far, and the mouse wheel scrolls 
 
 **Match**, in the main menu, has a **deathmatch** (up to 14, the first to 40 kills in 9 minutes) and a **skirmish 1v1** (the first to 10 rounds, in the arenas of the
 game), with the times, the life and the places of VALORANT and without abilities. Alone, it is played against bots.
+Before it begins, a barrier shows how far you can walk. In the 1v1, the kill that ends a round plays what your skin keeps for the last one (ORA, for
+example), and light rises where the other one fell; the finishers of the skins themselves are not read from the game yet.
 
 The first page has them too, next to **WALK THE MAP**: **DEATHMATCH** (**SKIRMISH 1V1** in an arena), **HOST** and **JOIN**, for the map chosen.
 

@@ -18,6 +18,7 @@
 #include "engine/render/renderer.h"
 #include "engine/render/scene.h"
 #include "engine/render/sign.h"
+#include "engine/render/veil.h"
 #include "game/audio/narrator.h"
 #include "game/audio/surface_sounds.h"
 #include "game/bots/bot_renderer.h"
@@ -160,6 +161,7 @@ private:
     bool canShop() const;
     bool waitsForMatch() const;  // one neither leaves its place nor shoots yet
     void confine();
+    void drawVersus();  // the barrier, and what rises from the last one to die in a round
     void falls(int seat);
     void tellHit(const Hit& hit, const Vec3& from, const Vec3& dir, int gun, bool wall);
     void matchEvent(const MatchEvent& e);
@@ -383,6 +385,13 @@ private:
     std::vector<Rope> ropes;
     Sign sign;
     Glass glass;
+    Veil veil;
+    double barrierFell = -9;
+    struct Finisher {
+        Vec3 at;
+        double since = -9;
+        bool mine = false;
+    } finisher;
     std::unique_ptr<RhythmStage> rhythm;  // only in the rhythm room
     std::unique_ptr<Drill> drill;  // only in a drill of a map
     std::string drillTitle, drillNotice, settingsNotice;

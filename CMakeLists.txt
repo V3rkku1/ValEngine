@@ -78,6 +78,7 @@ add_library(val_engine STATIC
   src/engine/render/screen.cpp
   src/engine/render/glass.cpp
   src/engine/render/sign.cpp
+  src/engine/render/veil.cpp
   src/engine/render/ball_paint.cpp
   src/engine/video/video_player.cpp)
 target_include_directories(val_engine PRIVATE ${IMGUI})
@@ -209,6 +210,9 @@ add_test(NAME match COMMAND match_tests)
 add_executable(kill_banner_tests tests/kill_banner_tests.cpp)
 target_link_libraries(kill_banner_tests PRIVATE val_game)
 add_test(NAME kill_banner COMMAND kill_banner_tests ${CMAKE_BINARY_DIR}/data/banners -)
+add_executable(veil_tests tests/veil_tests.cpp)
+target_link_libraries(veil_tests PRIVATE val_engine)
+add_test(NAME veil COMMAND veil_tests)
 add_executable(fake_game WIN32 tests/fake_game.cpp)
 add_executable(update_tests tests/update_tests.cpp)
 foreach(name fake_game update_tests)

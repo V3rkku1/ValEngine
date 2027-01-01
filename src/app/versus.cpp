@@ -8,6 +8,8 @@
 
 namespace {
     constexpr float kFree = 250;  // cm around its place where one can walk before it begins
+    constexpr float kBarrier = kFree + 50, kBarrierHigh = 420, kFalls = .5f;  // ours: the one that is seen, and the seconds it takes to go
+    constexpr float kFinisher = 2.5f;  // as long as a dead one stays on the ground
 
     // The deathmatch of every map has places of its own, that are not in its .map: one line each, with the map, the position and the yaw.
     std::vector<SpawnSpot> spotsOf(const std::filesystem::path& file, const std::string& map) {
@@ -52,6 +54,7 @@ std::unique_ptr<GameMode> App::versusMode() const { return std::make_unique<Vers
 
 // After everything else of the place is ready.
 void App::startVersus() {
+    if (std::string e; !veil.init(renderer.dev(), e) && test.on) std::ofstream(test.folder / L"veil.txt") << e;
     Session& s = *versus();
     matchPilot = std::make_unique<MatchPilot>(s, level.world(), ways, test.on ? 7u : std::random_device{}());
     bots.pilot = matchPilot.get();
@@ -114,6 +117,7 @@ void App::stepVersus() {
                 deaths = 0;
             }
         }
+        if (before == MatchPhase::Buy) barrierFell = time;
         if (!canShop()) ui.shopOpen = false;
     }
     countdown.update(sound, now.phase == MatchPhase::Buy ? now.clock : 0);
@@ -134,6 +138,20 @@ void App::confine() {
     if (n <= kFree) return;
     player.pos = player.pos - d * (1 - kFree / n);
     player.vel.x = player.vel.y = 0;
+}
+
+void App::drawVersus() {
+    const auto ring = [&](const Vec3& at, float radius, float height, Vec3 color, float strength, float streaks) {
+        veil.draw(renderer.ctx(), renderer.aspect(), viewCamera(), {at, radius, height, {color.x, color.y, color.z}, strength, streaks}, float(time));
+    };
+    if (const float left = waitsForMatch() ? 1 : 1 - float(time - barrierFell) / kFalls; left > 0)
+        ring(level.start.pos - Vec3{0, 0, 100}, kBarrier, 100 + kBarrierHigh * left, {.2f, .85f, .8f}, left, 0);
+    const float t = float(time - finisher.since);
+    if (t >= kFinisher) return;
+    const Vec3 color = finisher.mine ? Vec3{1, .7f, .25f} : Vec3{1, .2f, .25f};
+    const float on = std::min(1.f, t / .15f) * std::min(1.f, (kFinisher - t) / .8f);
+    ring(finisher.at, 75 - 8 * t, 700 * std::min(1.f, t / .4f), color, on, 1);
+    if (t < .8f) ring(finisher.at, 60 + 500 * t, 50, color, 1 - t / .8f, 1);
 }
 
 void App::falls(int seat) {
@@ -171,6 +189,7 @@ void App::matchEvent(const MatchEvent& e) {
         if (who < bots.list.size()) bots.list[who].alive = bots.list[who].exists = false;
         return;
     case MatchEvent::Spawn: {
+        finisher = {};
         if (e.who != me) {
             bots.put(who, e.at, e.yaw, e.who, s.online());
             matchPilot->appeared(e.who, e.at);
@@ -219,6 +238,8 @@ void App::matchEvent(const MatchEvent& e) {
         if (dies && e.by >= 0) chatDeath(b);
     } else if (dies || e.by != me) bots.wound(who, e.region, e.dir, dies);
     if (!dies) return;
+    // one against one, the first to die ends the round
+    if (s.rules().rounds && e.by >= 0) finisher = {e.who == me || who >= bots.list.size() ? player.pos : bots.list[who].j.pos, time, e.by == me};
     if (e.by != me || e.who == me) return gameHud.killed({fighter(e.by < 0 ? e.who : e.by), fighter(e.who), gun, e.region == Head, e.wall}, time);
     const bool knifed = e.gun == kKnifeGun;
     Hit h;
@@ -227,7 +248,10 @@ void App::matchEvent(const MatchEvent& e) {
     h.agent = h.who = e.who;
     scoreboard.kill(h);
     Weapon::match.victim = botRenderer.agents.portrait(e.who);
+    // what the skins keep for the last kill of a round
+    const bool last = std::exchange(Weapon::match.last, Weapon::match.last || s.rules().rounds);
     celebrateKill(knifed ? knife : weapon, h.region == Head);
+    Weapon::match.last = last;
     feedKill(h, gun, e.wall);
     narrateKill(h, knifed);
     if (s.rules().rounds || life <= 0) return;
