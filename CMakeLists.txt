@@ -184,10 +184,15 @@ set_target_properties(launcher PROPERTIES OUTPUT_NAME AimHaven RUNTIME_OUTPUT_DI
 target_link_libraries(launcher PRIVATE val_install)
 target_compile_definitions(launcher PRIVATE UNICODE _UNICODE NOMINMAX WIN32_LEAN_AND_MEAN)
 
-# The headers that almost every file reads, read once for each of these.
-foreach(name val_rules val_engine val_game AimHaven)
-  target_precompile_headers(${name} PRIVATE "$<$<COMPILE_LANGUAGE:CXX>:${CMAKE_SOURCE_DIR}/src/engine/core/common.h>")
+# The headers that almost every file of each one reads, read only once.
+foreach(one "val_rules engine/core/common.h" "val_engine engine/core/common_graphics.h" "val_game engine/core/common_graphics.h" "AimHaven app/app.h")
+  separate_arguments(one)
+  list(GET one 0 name)
+  list(GET one 1 header)
+  target_precompile_headers(${name} PRIVATE "$<$<COMPILE_LANGUAGE:CXX>:${CMAKE_SOURCE_DIR}/src/${header}>")
 endforeach()
+# these have names of their own that app.h has too
+set_source_files_properties(src/app/game_hud/match_hud.cpp src/app/game_hud/round_hud.cpp src/app/menu/menu_kit.cpp PROPERTIES SKIP_PRECOMPILE_HEADERS ON)
 
 enable_testing()
 set(STATS_FILE "${CMAKE_SOURCE_DIR}/tests/weapon_stats.txt")
