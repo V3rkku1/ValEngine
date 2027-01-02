@@ -24,10 +24,11 @@ void App::drawHud() {
         }
         return;
     }
-    if (settings.showCrosshair > 0 && !bots.fallen) hudCrosshair();
-    if (settings.showHud <= 0) {
+    if (settings.showCrosshair > 0 && !bots.fallen && !mods.grabs && !mods.view && !(mods.rules[RuleNoCrosshair] > 0)) hudCrosshair();
+    if (settings.showHud <= 0 || mods.rules[RuleNoHud] > 0) {
         if (gameHud.art.ready()) {
             gameHud.begin(screenSize(), time);
+            if (settings.showHud > 0) drawMods();
             hudChat();
         }
         return;
@@ -41,6 +42,7 @@ void App::drawHud() {
         gameHud.drawVersion(options.version);
         hudChat();
         if (valid[ActScoreboard]) hudBoard();
+        drawMods();
     }
     if (botsActive() && settings.botsHitboxes > 0) hudHitboxes();
     if (settings.showHud > 0 && settings.showInfo > 0) hudInfo();
