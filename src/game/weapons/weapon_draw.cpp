@@ -218,6 +218,36 @@ void Weapon::effect(const std::string& request, const std::array<float, 3>& erro
     fx_.bind(p, p->fx, p->pin, which, sight, errors);
 }
 
+// The game has a point for the gun buddy in each weapon: a socket or a bone, with that in its name. The skin may have its own.
+void Weapon::findBuddyPoint() {
+    const Package* mine = &package(1);
+    if (std::exchange(buddyOn_, mine) == mine) return;
+    buddyBone_ = -1;
+    buddySwing_.again();
+    const Model& m = model(1);
+    for (const char* word : {"buddy", "charm"}) {
+        const auto isIt = [&](std::string n) {
+            std::transform(n.begin(), n.end(), n.begin(), [](unsigned char c) { return char(std::tolower(c)); });
+            return n.find(word) != n.npos && n.find('>') == n.npos;  // that is of another model
+        };
+        for (const Package* p : {mine, static_cast<const Package*>(item_->base.get())})
+            for (const FxPoint& k : p->fx.points)
+                if (buddyBone_ < 0 && isIt(k.name)) buddyBone_ = m.bone(k.bone.c_str()), buddyAt_ = k.local;
+        for (size_t i = 0; i < m.names.size() && buddyBone_ < 0; i++)
+            if (isIt(m.names[i])) buddyBone_ = int(i), buddyAt_ = {{}, {}, {1, 1, 1}};
+        if (buddyBone_ >= 0) return;
+    }
+}
+
+std::string Weapon::points() const {
+    std::string r;
+    if (!item_) return r;
+    for (const std::string& n : model(1).names) r += "bone " + n + '\n';
+    for (const Package* p : {&package(1), static_cast<const Package*>(item_->base.get())})
+        for (const FxPoint& k : p->fx.points) r += "point " + k.name + " on " + k.bone + '\n';
+    return r;
+}
+
 // The weapon is drawn with its own field of view: the tracer starts at the point of the world that shows in the same place.
 void Weapon::launchFlights(const Particles::WhereIs& where, const Camera& cam, float fov) {
     if (flights_.empty()) return;
@@ -610,6 +640,21 @@ void Weapon::draw(Renderer& v, const Camera& cam, const Light& light, const Vec3
             }
             parts.push_back({&e.m, os, &package(1).mat, &package(1), root});
         }
+    if (buddy && !lies_) {
+        findBuddyPoint();
+        hangsBuddy = buddyBone_ >= 0;
+        if (std::exchange(buddySwings_, buddy.get()) != buddy.get()) buddySwing_.again();
+        if (hangsBuddy) {
+            const Matrix hung = buddySwing_.step(matrix(buddyAt_) * ga[size_t(buddyBone_)] * worldA, buddy->middle, dtFx_);
+            for (const Buddy::Piece& p : buddy->pieces) {
+                const auto g = globals(p.model, p.model.base);
+                const Matrix root = matrix(p.at) * hung;
+                BoneMatrices os{};
+                for (size_t i = 0; i < g.size(); i++) os[i] = p.model.inverse[i] * g[i] * root;
+                parts.push_back({&p.model, os, &buddy->look.mat, nullptr, root, &buddy->look});
+            }
+        }
+    }
     bool muted = false;
     Matrix barrelPiece{};
     bool hasBarrel = false;
@@ -720,7 +765,7 @@ void Weapon::draw(Renderer& v, const Camera& cam, const Light& light, const Vec3
     }
     const auto swapOf = [](const Part& p) { return p.agent || p.owner->fx.wears.empty() ? nullptr : &p.owner->fx.wears; };
     const auto drawPart = [&](const Part& p, const int* priority) {
-        pi_.originals.mark = p.agent || p.m == &model(0) ? Paints::kHands : Paints::kWeapon;
+        pi_.originals.mark = (p.agent && p.agent == hands.get()) || p.m == &model(0) ? Paints::kHands : Paints::kWeapon;
         pi_.draw(x, *p.m, p.os, *p.mat, p.agent ? p.agent->tex : p.owner->tex, p.agent ? p.agent->pin : p.owner->pin, p.root,
             priority != nullptr, swapOf(p), priority);
     };

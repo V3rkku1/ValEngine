@@ -4,6 +4,8 @@
 #include "engine/assets/data_names.h"
 #include <ostream>
 #include "engine/render/model.h"
+#include "game/weapons/buddy.h"
+#include "game/weapons/buddy_swing.h"
 #include "game/weapons/hands.h"
 #include "game/weapons/held_gun.h"
 #include "game/weapons/look_spring.h"
@@ -196,6 +198,9 @@ public:
     bool hasVariants() const { return item_ && item_->skinPack && item_->skinPack->fx.varies(); }
     void clearKills();
     std::shared_ptr<const Hands> hands;  // the agent's; without it, the arms of the weapon file
+    std::shared_ptr<const Buddy> buddy;  // what hangs from it
+    bool hangsBuddy = true;  // false: this weapon has no point for it
+    std::string points() const;  // the names of its bones and points, to find out why
     bool leftHanded = false;
     bool infiniteReserve = false;
     bool noEffects = false;  // test: compare with and without
@@ -629,6 +634,11 @@ private:
     bool hasPrevious_ = false;
     void notify(const std::string& action, float from, float until, bool end);
     void fall(float dt, const Matrix& space, const std::vector<Matrix>& ga, const Matrix& worldA, float smallest);
+    BuddySwing buddySwing_;
+    const void *buddySwings_ = nullptr, *buddyOn_ = nullptr;
+    int buddyBone_ = -1;
+    Bone buddyAt_{};
+    void findBuddyPoint();
     bool transformPoint(const std::string& n, const std::vector<Matrix>& ga, Matrix& m) const;
     struct Sounding { SoundEvent* e; bool tail; };
     std::vector<Sounding> sounding_;

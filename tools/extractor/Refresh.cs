@@ -38,6 +38,7 @@ static class Refresh {
             case "Impacts.fx": new Weapon(p).Impacts(file); return 0;
             case "Jett.abilities": new Weapon(p).Abilities("Wushu", file); return 0;
             case "WeaponStats.txt": return Stats.Table(p, file);
+            case "icons/Buddies.icons" or "buddies/list.txt": return Weapon.Buddies(p, data);
             case "surfaces/list.txt": return Weapon.Surfaces(p, data);
             case "banners/list.txt":
                 KillBanners.Again = true;
@@ -47,6 +48,10 @@ static class Refresh {
             case "hands": return Weapon.Hands(p, data, stem, true);
             case "agents": return Weapon.AgentBodies(p, data, stem, true);
             case "voices": return Weapon.Voices(p, data, stem, true);
+            case "buddies":
+                Weapon.Buddy(p, file, File.ReadLines(Path.Combine(data, "buddies", "list.txt")).Select(x => x.Split('\t')).FirstOrDefault(x => x.Length == 2 && x[1].EndsWith("/" + stem))?[1]
+                    ?? throw new InvalidDataException("this gun buddy is not in the list"));
+                return 0;
             case "icons": return Icons.Everything(p, data, stem);
             case "skins" or "finishers":
                 var l = Directory.GetFiles(data, "*.skins").SelectMany(File.ReadAllLines).Select(x => x.Split('\t'))

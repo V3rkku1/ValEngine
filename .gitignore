@@ -33,6 +33,8 @@ play/
 *.hands
 *.agent
 *.skins
+*.buddy
+*.finisher
 *.icons
 *.map
 *.air

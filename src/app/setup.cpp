@@ -7,13 +7,10 @@
 #include <cstring>
 #include <imgui_impl_dx11.h>
 
-// Left in the data once the first start is over.
-static constexpr const char* kDone = "setup.done";
-
 Setup::Setup(const std::filesystem::path& data, bool ascentComes) : data_(data) {
-    const auto add = [&](const char* name, std::vector<std::string> args, int parts = 1, bool optional = false) {
+    const auto add = [&](const char* name, std::vector<std::string> args, int parts = 1) {
         const std::wstring log = L"setup" + std::to_wstring(jobs.size() + 1) + L".log";
-        jobs.push_back({name, "", std::move(args), parts, 0, Waiting, std::make_unique<GameReader>(data, log.c_str()), optional});
+        jobs.push_back({name, "", std::move(args), parts, 0, Waiting, std::make_unique<GameReader>(data, log.c_str())});
     };
     const auto file = [&](const char* name) { return textOf(data / name); };
     if (!App::isCurrent(data / "Game.hud", HudArt::kVersion)) add("Interface", {"hud", file("Game.hud")});
@@ -47,21 +44,6 @@ Setup::Setup(const std::filesystem::path& data, bool ascentComes) : data_(data) 
             if (!App::isCurrent(data / (name + ".weapon")) || !std::filesystem::exists(data / (name + ".skins"), e)) args.push_back(name);
         if (args.size() > 2) add(g.name, args, int(args.size()) - 2);
     }
-    if (std::filesystem::exists(data / kDone, e)) return;
-    // the first time, everything else but the skins too. One that fails does not keep the game closed: App::startReaders tries it again
-    const auto lacks = [&](const std::filesystem::path& p) { return !std::filesystem::exists(data / p, e); };
-    const std::string all = textOf(data);
-    if (lacks("hands/list.txt")) add("Hands", {"hands", all}, 1, true);
-    if (lacks("WeaponStats.txt")) add("Weapon numbers", {"table", file("WeaponStats.txt")}, 1, true);
-    if (!App::isCurrent(data / "Impacts.fx", "TRIA")) add("Bullet marks", {"impacts", file("Impacts.fx")}, 1, true);
-    if (!SurfaceSounds::isCurrent(data / "surfaces")) add("Steps", {"surfaces", all}, 1, true);
-    std::vector<std::string> maps{"maps", all};
-    for (const auto& [map, title] : gameMaps())
-        if (map != L"Ascent" && !opens((textOf(map) + ".map").c_str())) maps.push_back(textOf(map));
-    if (maps.size() > 2) add("Other maps", maps, int(maps.size()) - 2, true);
-    if (lacks("agents/list.txt")) add("Agents", {"agents", all}, 1, true);
-    if (!App::isCurrent(Narrator::fileOf(data / "voices", Narrator::kAnnouncer), Narrator::kVersion)) add("Voices", {"voices", all}, 1, true);
-    if (lacks("banners/list.txt")) add("Kill banners", {"kill-banners", all}, 1, true);
 }
 
 void Setup::step(double time) {
@@ -70,14 +52,14 @@ void Setup::step(double time) {
     // Every reader opens the game in the same way. Until one of them gets there the others wait: if it does not, they would all say the same.
     const auto fail = [&](Job& j) {
         j.state = Failed;
-        if (!opened_ && !j.optional) blocked_ = j.now;
+        if (!opened_) blocked_ = j.now;
     };
     int reading = 0;
     for (Job& j : jobs) {
         if (j.state != Reading) continue;
         const int r = j.reader->check();
         const auto& log = j.reader->log();
-        j.done = std::min(j.parts, int(std::count_if(log.begin(), log.end(), [](const auto& l) { return l.find("Skin list ready") != l.npos || l.find("Map ready") != l.npos; })));
+        j.done = std::min(j.parts, int(std::count_if(log.begin(), log.end(), [](const auto& l) { return l.find("Skin list ready") != l.npos; })));
         for (size_t i = log.size(); i--;)
             if (const std::string l = screenLogLine(log[i]); !l.empty()) {
                 const size_t from = l.starts_with("[") && l.find("] ") != l.npos ? l.find("] ") + 2 : 0;  // without the time
@@ -93,10 +75,9 @@ void Setup::step(double time) {
         } else fail(j);
     }
     const int together = opened_ ? 4 : 1;
-    const bool hasNeeded = std::all_of(jobs.begin(), jobs.end(), [](const Job& j) { return j.optional || j.state == Ready; });
     for (Job& j : jobs) {
         if (blocked_) return;
-        if (j.state != Waiting || reading >= together || (j.optional && !hasNeeded)) continue;  // the banners ask for the lists of the weapons
+        if (j.state != Waiting || reading >= together) continue;
         if (j.reader->init(j.args)) {
             j.state = Reading;
             reading++;
@@ -116,14 +97,13 @@ void Setup::retry() {
 }
 
 bool Setup::finished() const {
-    return std::all_of(jobs.begin(), jobs.end(), [](const Job& j) { return j.state == Ready || (j.optional && j.state == Failed); });
+    return std::all_of(jobs.begin(), jobs.end(), [](const Job& j) { return j.state == Ready; });
 }
 
 bool Setup::failed() const {
     if (blocked_) return true;
     bool any = false;
     for (const Job& j : jobs) {
-        if (j.optional) continue;
         if (j.state == Waiting || j.state == Reading) return false;
         any |= j.state == Failed;
     }
@@ -178,8 +158,7 @@ static void drawSetup(const Setup& s, double seconds) {
     const auto last = [&](float y, float size, ImU32 color, const std::string& text) {
         hud::drawLeft(Font::Text, {right - ImGui::GetFont()->CalcTextSizeA(size, 1e6f, 0, text.c_str()).x, y}, size, color, text.c_str());
     };
-    const float row = std::min(44.f, 640.f / float(s.jobs.size())) * u;
-    float y = (s.jobs.size() > 11 && !s.blocked() ? 110 : 200) * u;
+    float y = 200 * u;
     if (s.blocked()) return drawBlocked(*s.blocked(), x, y, right - x, u);
     hud::drawLeft(Font::Number, {x, y}, 54 * u, hud::kWhite, s.failed() ? tr("SOMETHING IS MISSING") : tr("GETTING THE GAME READY"));
     y += 46 * u;
@@ -192,7 +171,7 @@ static void drawSetup(const Setup& s, double seconds) {
     dl->AddRectFilled({x, y}, {x + (right - x) * s.progress(), y + 4 * u}, hud::kWhite);
     y += 24 * u;
     for (const Setup::Job& j : s.jobs) {
-        y += row;
+        y += 44 * u;
         const bool failed = j.state == Setup::Failed, waits = j.state == Setup::Waiting;
         hud::drawLeft(Font::Text, {x, y}, 28 * u, waits ? IM_COL32(236, 230, 255, 110) : hud::kWhite, tr(j.name.c_str()));
         const float room = right - x - ImGui::GetFont()->CalcTextSizeA(28 * u, 1e6f, 0, tr(j.name.c_str())).x - 24 * u;  // beside the name
@@ -203,6 +182,7 @@ static void drawSetup(const Setup& s, double seconds) {
     }
     y += 70 * u;
     if (s.failed()) hud::drawLeft(Font::Text, {x, y}, 24 * u, hud::kWhite, tr("Enter tries again. Esc closes."));
+    else hud::drawLeft(Font::Text, {x, y}, 22 * u, hud::kLilac, tr("The agents, the voices and the banners come later, while you already play."));
     if (!s.failed()) last(y, 22 * u, hud::kLilac, std::to_string(int(seconds) / 60) + ":" + (int(seconds) % 60 < 10 ? "0" : "") + std::to_string(int(seconds) % 60));
 }
 
@@ -212,11 +192,7 @@ bool App::setup() {
     std::error_code e;
     std::filesystem::create_directories(dataFolder, e);
     Setup s(dataFolder, mapReads.of(L"Ascent") != MapReads::State::None && level.name != L"Ascent");
-    const auto done = [&] { std::ofstream(dataFolder / kDone) << options.version << '\n'; };
-    if (!s.needed()) {
-        if (!std::filesystem::exists(dataFolder / kDone, e)) done();
-        return true;
-    }
+    if (!s.needed()) return true;
     const double start = now();
     double saved = start;
     int shots = 0;
@@ -248,7 +224,6 @@ bool App::setup() {
         }
         Sleep(15);
     }
-    done();
     ui.menuOpen = false;  // Esc may have been pressed while waiting
     return true;
 }

@@ -121,7 +121,7 @@ how a new version is found, downloaded and installed.
   game, and `src/app/chat.cpp` what is told everywhere: readings, errors, rounds, deaths, and stops of the image. A new background
   reading is a `follow` in `chatReaders`, and a new error text a line in `chatErrors`.
 - **What must be read before the game opens:** a job in `Setup` (`src/app/setup.cpp`). What can wait goes in `App::startReaders`, with its
-  name in `App::reading`, and also in `Setup` as an optional job: the first start waits for everything but the skins.
+  name in `App::reading`.
 - **Menus:** `src/app/menu`. `MenuKit` draws every control of every screen, with the measures of the settings of the game: a page is a
   list of calls such as `kit.onOff("Name", value)`, and `beginPanel` gives the same rows to a narrow column. Never use the windows,
   buttons or sliders of Dear ImGui: it only says where the mouse is, takes what is typed and sends the triangles to the video card. `pause_menu.cpp` has the bar of pages (`kEntries`) and the page of the match, `main_menu.cpp` the modes to
@@ -130,6 +130,9 @@ how a new version is found, downloaded and installed.
 - **Answer of a control:** `MenuKit::zone` is under every one of them: it plays the sound of the mouse arriving and of the click, and keeps
   how much it is lit (`warm`) and pressed (`held`), which the drawing uses. A new sound is a line in `HudArt::Sounds` and in `Hud.cs`, in
   the same order. `MenuKit::body` makes a page arrive.
+- **Gun buddies:** `Weapon.Buddies.cs` reads the list, the pictures (`icons/Buddies.icons`) and the model of one; `App::pollBuddies` asks for the ones that
+  are worn and gives them to `Weapon::buddy`. Where it hangs is the point of the weapon with "buddy" or "charm" in its name (`findBuddyPoint`), and
+  `BuddySwing` is how it swings. Only the player sees them: they do not go in the packets of a match, nor with the weapon of a body.
 - **Skin on display:** `showcase.cpp`. A skin already read is drawn by `Weapon::display`, which finds its side by itself and frames it
   (`weapon_display.cpp`); until then, there is its picture. `App::swingShowcase` is the magnet that brings it back to its pose.
 - **Room of the menus:** `Renderer::room` (`psRoom`), drawn over the world and under the skin and the menu. Over a match, a little of it is
@@ -140,8 +143,8 @@ how a new version is found, downloaded and installed.
   `data/shaders`, and `readWhole` reads the big files. A test writes how long it took, `opening_ms`, in `measurement.txt`.
 - **Going to another mode:** `App::go`. `main.cpp` ends that `App` and starts another; `Program` has what both share (window, video, the
   drawings of the interface and the reading of all the skins).
-- **New map:** a line in `gameMaps` (`src/app/map_reads.cpp`) and its picture in `Maps` (`Hud.cs`) are enough for the main menu to offer it. `Setup`
-  reads them all the first time; later, when the player adds them, one at a time, by `MapReads`, which `Program` keeps from one place to another.
+- **New map:** a line in `gameMaps` (`src/app/map_reads.cpp`) and its picture in `Maps` (`Hud.cs`) are enough for the main menu to offer it. Only
+  Ascent is read by `Setup`; the others when the player adds them, one at a time, by `MapReads`, which `Program` keeps from one place to another.
   A `.map` put in the data folder by hand shows up too.
   The arenas of the skirmish are read by the name of their folder (`Map.Home`), and only have matches.
 - **Matches:** `Match` (`src/game/match`) has the rules of the deathmatch and of the skirmish, and is the only one that takes life, kills and says where one

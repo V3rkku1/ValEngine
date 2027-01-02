@@ -81,7 +81,7 @@ std::string Refresher::news() const {
     const std::filesystem::path name(now_);
     const std::string folder = name.parent_path().string(), stem = name.stem().string();
     const char* what = folder == "hands" ? "hands" : folder == "agents" ? "agents" : folder == "voices" ? "voices" : folder == "icons" ? "pictures of the skins"
-        : folder == "surfaces" ? "steps" : folder == "banners" ? "kill banners" : folder == "skins" ? "Skins" : nullptr;
+        : folder == "surfaces" ? "steps" : folder == "banners" ? "kill banners" : folder == "buddies" ? "gun buddies" : folder == "skins" ? "Skins" : nullptr;
     const std::string item = now_.empty() ? tr("starting") : what ? tr(what) : tr(stem);
     return item + ", " + trCount("%d left", int(waiting_.size()));
 }

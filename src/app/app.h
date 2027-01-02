@@ -356,6 +356,7 @@ private:
     void collectionSlot(const std::string& weaponName, ImVec2 at, ImVec2 size);
     void collectionSkins();
     void collectionAgents();
+    void collectionBuddies();
     void collectionReading(ImVec2 at, float wide);
     void collectionCard(ImVec2 at, ImVec2 size, const std::string& name);
     void collectionSquare(ImVec2 at, const std::string& weaponName, const Skin* look, bool isOpen, bool isWorn);
@@ -519,6 +520,17 @@ private:
     GameReader finisherReader;
     std::string readingFinisher, finisherError;
     std::set<std::string> finishersTried;
+    // gun buddies: by weapon, the path of the level of the one it wears
+    std::map<std::string, std::string> buddyInUse;
+    std::vector<BuddyName> buddies;
+    std::map<std::string, std::shared_ptr<const Buddy>> buddiesReady;  // null: it could not be opened
+    std::set<std::string> buddiesTried;
+    GameReader buddyReader;  // of the list, and then of one at a time
+    bool readingBuddies = false, buddiesAsked = false;
+    std::string readingBuddy, buddyNotice;
+    void pollBuddies();
+    void readBuddies();
+    void useBuddy(const std::string& weaponName, const std::string& level);  // empty: none
     std::unique_ptr<RhythmStage> rhythm;  // only in the rhythm room
     std::unique_ptr<Drill> drill;  // only in a drill of a map
     std::string drillTitle, drillNotice, settingsNotice;
@@ -765,13 +777,15 @@ private:
         std::string weapon, color;  // open in the Collection, and the skin being looked at
         bool agents = false;
         std::string agent;
+        bool buddies = false;  // of that weapon
+        std::string buddy;
     } shelf;
     // What the menu shows. When something else is chosen, this one goes away before the other comes.
     struct View {
         int page = 0;
         std::array<int, kPages> subpage{};
         Shelf shelf;
-        std::string whole() const { return std::to_string(page) + '/' + shelf.weapon + (shelf.agents ? "/agents" : ""); }
+        std::string whole() const { return std::to_string(page) + '/' + shelf.weapon + (shelf.agents ? "/agents" : shelf.buddies ? "/buddies" : ""); }
         std::string key() const { return whole() + '/' + std::to_string(subpage[size_t(page)]); }
     } seen;
     double seenAt = -9, leftAt = -1;  // the last frame of the menu; since when it goes away, -1: it does not

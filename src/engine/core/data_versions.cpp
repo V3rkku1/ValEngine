@@ -54,7 +54,7 @@ bool DataVersions::isOld(const fs::path& data, const std::string& name) const {
 
 std::vector<std::string> DataVersions::old(const fs::path& data) const {
     std::vector<std::string> r;
-    for (const char* folder : {"", "hands/", "icons/", "agents/", "surfaces/", "banners/", "voices/", "finishers/"}) {
+    for (const char* folder : {"", "hands/", "icons/", "agents/", "surfaces/", "banners/", "voices/", "finishers/", "buddies/"}) {
         std::error_code e;
         for (fs::directory_iterator i(data / folder, e), end; !e && i != end; i.increment(e)) {
             if (!i->is_regular_file(e)) continue;

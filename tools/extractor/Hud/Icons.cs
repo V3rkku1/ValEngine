@@ -74,7 +74,7 @@ static class Icons {
         Log.Step("What is behind the skins ready", $"{list.Count} colors, {list.Select(x => x.Texture).Distinct().Count()} pictures");
     }
 
-    static void Save(string output, Materials mats, List<(string Name, int Texture)> list, int most) {
+    internal static void Save(string output, Materials mats, List<(string Name, int Texture)> list, int most) {
         // some come much bigger than they are ever shown
         byte[] Shown(int i, out int w, out int h) {
             var t = mats.Textures[i];

@@ -138,6 +138,7 @@ add_library(val_game STATIC
   src/game/weapons/weapon_effects.cpp
   src/game/weapons/weapon_fire.cpp
   src/game/weapons/weapon_held.cpp
+  src/game/weapons/buddy.cpp
   src/game/weapons/weapon_load.cpp
   src/game/weapons/weapon_pose.cpp)
 target_link_libraries(val_game PUBLIC val_engine)

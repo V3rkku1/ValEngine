@@ -36,9 +36,9 @@ You need 64-bit Windows 10 or 11 and VALORANT installed.
    provide either, and some game updates change them.
 3. Open `AimHaven.exe`.
 
-The first time, everything but the skins is read from your VALORANT before the game opens: the maps, the weapons, the agents, the voices and the
-sounds. It can take a while, and the screen shows what is being read and what went wrong, if anything. It happens only once. Each skin is read when you
-choose it.
+The first time, the game reads Ascent, the weapons and the sounds from your VALORANT before it opens, which takes a few minutes: the screen shows what
+is being read and what went wrong, if anything. The agents, the voices and the banners keep being read while you play, with a line in the chat until they
+are ready. The other maps are read when you add them in the main menu, and each skin and gun buddy when you choose it.
 
 ### Updates
 

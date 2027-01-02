@@ -17,7 +17,7 @@ if ($key) {
     $bytes = [byte[]](0..31 | ForEach-Object { [Convert]::ToByte($key.Substring($_ * 2, 2), 16) })
     $forms = @($latin.GetString($bytes), [Convert]::ToBase64String($bytes).TrimEnd('='))
 }
-$fromGame = '\.(usmap|pak|ucas|utoc|sig|uasset|uexp|ubulk|umap|wem|bnk|pck|weapon|hands|agent|skins|icons|map|air|bot|fx|hud|spike|abilities|tex|sounds|voices|version)$'
+$fromGame = '\.(usmap|pak|ucas|utoc|sig|uasset|uexp|ubulk|umap|wem|bnk|pck|weapon|hands|agent|buddy|finisher|skins|icons|map|air|bot|fx|hud|spike|abilities|tex|sounds|voices|version)$'
 $found = @()
 foreach ($f in $files) {
     if ($f -match $fromGame -or (Split-Path $f -Leaf) -eq '.env') { $found += "$f : a file of the game or of this computer"; continue }

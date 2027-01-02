@@ -1,4 +1,5 @@
 // The weapon with a skin in the place of the common one of a body: which way it is turned.
+#include "game/weapons/buddy_swing.h"
 #include "game/weapons/same_axes.h"
 #include <cmath>
 #include <cstdio>
@@ -46,5 +47,34 @@ int main() {
     check("bones that do not quite coincide do not tilt it", close(transformPoint(rifle[2], m), moved[2].second));
     check("a second magazine beside the first is of the weapon", isTogether({18, 0, -4}, {18, 5, -6}));
     check("a spare one kept under the view is not", !isTogether({18, 0, -4}, {-10, 20, -60}));
+
+    // a gun buddy 5 cm long, on a point of a weapon that is turned on its side
+    const Vec3 middle{0, 0, -5};
+    const auto weightOf = [&](const Matrix& at) { return transformPoint(middle, at) - Vec3{at[12], at[13], at[14]}; };
+    for (const Quat& q : {Quat{}, Quat{h, 0, 0, h}, Quat{1, 0, 0, 0}, normal(Quat{.3f, -.5f, .2f, .6f})})
+        for (const bool left : {false, true}) {
+            BuddySwing s;
+            Matrix at = matrix({q, {100, 20, 160}, {1, 1, 1}});
+            if (left) at = mirrored(at);
+            const Matrix r = s.step(at, middle, .01f);
+            check("a gun buddy hangs to the ground from any side", close(weightOf(r), {0, 0, -5}) && close({r[12], r[13], r[14]}, {100, 20, 160}) && isMirrored(r) == isMirrored(at));
+        }
+    BuddySwing swing;
+    Matrix at = matrix({{}, {0, 0, 160}, {1, 1, 1}});
+    swing.step(at, middle, .01f);
+    float back = 0, most = 0;
+    for (int i = 0; i < 60; i++) {
+        at[12] += 6.75f * std::min(1.f, float(i) / 10);  // starts to run, along x
+        back = std::min(back, weightOf(swing.step(at, middle, .01f)).x);
+    }
+    for (int i = 0; i < 600; i++) {
+        const Vec3 w = weightOf(swing.step(at, middle, .01f));
+        most = std::max(most, std::fabs(std::sqrt(dot(w, w)) - 5));
+        if (i == 599) check("and it comes to rest again", close(w, {0, 0, -5}));
+    }
+    check("it stays behind when the weapon leaves", back < -1);
+    check("it never stretches", most < .01f);
+    at[12] += 5000;
+    check("a jump to another place does not throw it", close(weightOf(swing.step(at, middle, .01f)), {0, 0, -5}));
     return failures;
 }

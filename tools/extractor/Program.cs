@@ -8,6 +8,8 @@ if (args.Length < 1) {
           weapons <data folder> <weapon>...              weapons and their skin lists
           skin <output.weapon> <chroma> <level>          one skin
           finisher <output.finisher> <chroma> <level>    the finisher of one skin
+          buddies <data folder>                          names and pictures of the gun buddies
+          buddy <output.buddy> <level>                   one gun buddy
           skins <output.skins> <weapon>                  skin list of a weapon
           skin-text <data folder> <first weapon>         optional local Chinese labels and pinyin
           table <output.txt>                             stats of the weapons
@@ -23,7 +25,6 @@ if (args.Length < 1) {
           deathmatch <output.dm>                         where people start in it, and the health packs
           abilities <agent> <output.abilities>           what is seen and heard of the abilities of an agent
           map <map code> <output.map>                    a map
-          maps <data folder> <map code>...               maps, one after the other: one that fails does not stop the rest
           sky <output.map>                               the sky of Ascent and what is seen far away
           air <map code> <output.map>                    only the light in the air of a map
           kill-banners <data folder> [part of the name]  kill banners
@@ -60,19 +61,6 @@ if (args[0] == "sky") {
 if (args[0] == "map") {
     new Map(p, args[1]).ConvertAsset(args[2]);
     return Keep(args[2]);
-}
-if (args[0] == "maps") {
-    var failed = 0;
-    foreach (var code in args.Skip(2))
-        try {
-            var file = Path.Combine(args[1], code + ".map");
-            new Map(p, code).ConvertAsset(file);
-            Versions.Done(file);
-        } catch (Exception e) {
-            failed++;
-            Log.Step("FAILED to read the map", $"{code}: {e.GetType().Name} {e.Message}");
-        }
-    return failed > 0 ? 1 : 0;
 }
 if (args[0] == "banner-list") {
     // only the list of which skin uses which banner
@@ -122,6 +110,11 @@ if (args[0] == "skin") {
 }
 if (args[0] == "finisher") {
     Weapon.Finisher(p, args[1], args[2], args[3]);
+    return Keep(args[1]);
+}
+if (args[0] == "buddies") return Weapon.Buddies(p, args[1]);
+if (args[0] == "buddy") {
+    Weapon.Buddy(p, args[1], args[2]);
     return Keep(args[1]);
 }
 return StudyCommands.Run(p, args);

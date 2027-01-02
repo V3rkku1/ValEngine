@@ -148,6 +148,12 @@ const HudImage* SkinPictures::find(const std::string& weapon, const std::string&
     }
     t.mips.push_back(std::move(raw));
     if (t.format == 87) addSmaller(t);
+    // there are almost a thousand gun buddies, and each one is only seen small
+    while (weapon == "Buddies" && t.w > 256 && t.mips.size() > 1) {
+        t.mips.erase(t.mips.begin());
+        t.w /= 2;
+        t.h /= 2;
+    }
     e.image.view = createTextures(d_.Get(), {t})[0];
     e.image.w = float(e.w);
     e.image.h = float(e.h);

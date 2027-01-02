@@ -50,11 +50,14 @@ void App::drawMenu() {
         ui.captureAction = -1;
     }
     std::string where = tr("BACK");  // in the Collection, it says what is open
-    if (page == CollectionPage) where = shelf.agents ? tr("AGENT") : shelf.weapon.empty() ? tr("COLLECTION") : shelf.weapon == kKnife ? tr("MELEE") : tr(shelf.weapon);
+    if (page == CollectionPage) where = shelf.buddies ? tr("GUN BUDDY") : shelf.agents ? tr("AGENT") : shelf.weapon.empty() ? tr("COLLECTION") : shelf.weapon == kKnife ? tr("MELEE") : tr(shelf.weapon);
     where = upperCase(where);
     const bool inside = page == CollectionPage && (!shelf.weapon.empty() || shelf.agents);
     if (!playing && kit.back(where.c_str())) {
-        if (inside) {
+        if (inside && shelf.buddies) {
+            shelf.buddies = false;
+            filter[0] = 0;
+        } else if (inside) {
             shelf.weapon.clear();
             shelf.agents = false;
         } else if (level.isMenu) page = MatchPage;

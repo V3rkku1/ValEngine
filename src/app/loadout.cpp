@@ -55,6 +55,7 @@ void App::saveLoadout() {
     f << "hands\t" << agentInUse << '\n';
     for (const auto& [n, c] : skinInUse)
         if (!c.empty()) f << n << '\t' << c << '\n';
+    for (const auto& [n, level] : buddyInUse) f << "buddy\t" << n << '\t' << level << '\n';
     f.close();
     if (f) settleFile(fresh, dataFolder / L"loadout.txt");
 }
@@ -73,6 +74,9 @@ void App::readSavedLoadout() {
                 if (n == "weapon") wantedWeapon = c;
             }
         } else if (n == "hands") agentInUse = c;
+        else if (n == "buddy") {
+            if (const size_t to = c.find('\t'); to != c.npos && findWeapon(c.substr(0, to))) buddyInUse[c.substr(0, to)] = c.substr(to + 1);
+        }
         else if (findWeapon(n) || n == kKnife)
             if (const Skin* k = findSkin(n, c); k && isCurrent(skinFile(dataFolder, *k), "TRAt")) skinInUse[n] = c;
     }
@@ -451,6 +455,60 @@ void App::pollReaders() {
     }
     pollRefresher();
     pollFinishers();
+    pollBuddies();
+}
+
+void App::readBuddies() {
+    buddyNotice.clear();
+    readingBuddies = readingBuddy.empty() && buddyReader.init({"buddies", textOf(dataFolder)});
+    if (!readingBuddies) buddyNotice = buddyReader.available() ? tr("Wait for the current read to finish.") : tr("The game file reader was not found.");
+}
+
+void App::useBuddy(const std::string& weaponName, const std::string& level) {
+    buddyNotice.clear();
+    if (level.empty()) buddyInUse.erase(weaponName);
+    else buddyInUse[weaponName] = level;
+    // one that failed before is tried again
+    buddiesTried.erase(level);
+    if (const auto had = buddiesReady.find(level); had != buddiesReady.end() && !had->second) buddiesReady.erase(had);
+    saveLoadout();
+}
+
+void App::pollBuddies() {
+    if (!hasWeapons) return;
+    for (Weapon* w : {&weapon, &showcase.weapon}) {
+        const auto worn = buddyInUse.find(w->name());
+        const auto ready = worn == buddyInUse.end() ? buddiesReady.end() : buddiesReady.find(worn->second);
+        w->buddy = ready == buddiesReady.end() ? nullptr : ready->second;
+        if (w->buddy && !std::exchange(w->hangsBuddy, true)) {
+            buddyNotice = tr("The place for a gun buddy was not found on this weapon: see buddy_places.txt in the data folder.");
+            std::ofstream(dataFolder / L"buddy_places.txt") << w->name() << '\n' << w->points();
+        }
+    }
+    if (static double checked = 0; !isTime(checked, time, .25)) return;
+    if (const int r = readingBuddies || !readingBuddy.empty() ? buddyReader.check() : 0) {
+        if (r == 2) buddyNotice = tr("The gun buddy could not be read: ") + buddyReader.failure();
+        if (std::exchange(readingBuddies, false)) {
+            buddies = loadBuddies(dataFolder);
+            pictures.init(renderer.dev(), dataFolder / L"icons");
+        }
+        readingBuddy.clear();
+    }
+    for (const auto& [n, level] : buddyInUse) {
+        if (buddiesReady.contains(level)) continue;
+        const std::filesystem::path file = buddyFile(dataFolder, level);
+        if (isCurrent(file, Buddy::kVersion)) {
+            try { buddiesReady[level] = readBuddy(renderer.dev(), file); } catch (const std::exception& e) {
+                buddiesReady[level] = nullptr;
+                buddyNotice = tr("The gun buddy could not be read: ") + std::string(e.what());
+            }
+            return;  // one at a time
+        }
+        if (test.on || readingBuddies || !readingBuddy.empty() || buddiesTried.contains(level)) continue;
+        if (!buddyReader.init({"buddy", textOf(file), level})) return;
+        buddiesTried.insert(level);
+        readingBuddy = level;
+    }
 }
 
 void App::pollRefresher() {
