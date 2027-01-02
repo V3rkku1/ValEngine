@@ -140,7 +140,7 @@ void App::hudUse() {
     const auto [part, which] = alive && parts.count() ? parts.atHand(camera.eye) : MapParts::Hand{};
     if (part < 0) {
         if (!ropeAtHand()) return;
-        return gameHud.drawUse(useKey(), player.rope ? "DETACH" : "ATTACH");
+        return gameHud.drawUse(useKey(), player.rope ? tr("DETACH") : tr("ATTACH"));
     }
     const int seconds = int(std::ceil(parts.wait(part)));
     const PartCpu::Switch& s = level.map.parts[size_t(part)].switches[size_t(which)];

@@ -133,7 +133,12 @@ how a new version is found, downloaded and installed.
 - **New map:** a line in `gameMaps` (`src/app/map_reads.cpp`) and its picture in `Maps` (`Hud.cs`) are enough for the main menu to offer it. Only
   Ascent is read by `Setup`; the others when the player adds them, one at a time, by `MapReads`, which `Program` keeps from one place to another.
   A `.map` put in the data folder by hand shows up too.
-- **Setting:** a field in `Settings`, a line in `fields()` and a row in its page, in `menu/settings_tabs.cpp`.
+- **Setting:** a field in `Settings`, a line in `fields()` and a row in its page, in `menu/settings_tabs.cpp`. If VALORANT has it too, a `readFlag`
+  or `readNumber` in `importValorantConfig` (`valorant_config.cpp`), with the name and the default of the game. Every text goes through `tr()`
+  or `trLater()`, only in English ([Translating](TRANSLATING.md)).
+- **Key:** an `Action`, its line in `kActionInfos` (`keys.cpp`), in the same order, and a `keyRow` in `controlsPage`. If VALORANT has it too, its name of
+  `DefaultInput.ini` in `actionOf` (`valorant_config.cpp`). One that acts on the hands also goes in the list of `App::modKeys`, and in `kNames`
+  (`mod_bridge.cpp`) and `docs/MODS.md` if mods may use it. A new key never takes one that the player already uses (`loadSettings`).
 
 ## Data
 
@@ -147,8 +152,8 @@ needs it to measure how thick a wall is.
 
 Glass stops bullets and people, and not the sight: `findPanes` (`panes.cpp`) finds the translucent sections with a surface of glass, and
 `World::clear` marks the collision of each. `World::isOpen` is the question of whether something can be seen, `World::sees` the same with
-the smokes, and `raycast` what is in the way of a bullet. Opaque glass, painted on a wall or too dark to see through, is a wall, and so are two windows in a row. A bot whose bullets that glass stops
-sees the player and does not fight (`Bot::barred`).
+the smokes, and `raycast` what is in the way of a bullet. Opaque glass, painted on a wall or too dark to see through, is a wall, and so are two
+windows in a row. A bot whose bullets that glass stops sees the player and does not fight (`Bot::barred`).
 
 The narration (`voices/`) is in two parts: `Narration` decides what the announcer and the agent say, by the rules of the voice components
 of the game, and `Narrator` plays it. `App::narrate` tells the rules what happened, in any mode with bots. A mode with rounds only needs

@@ -92,7 +92,7 @@ what they print easier to read ([how to use them](NEW_AGENT.md)).
 ## Interface languages
 
 The game starts in English regardless of the Windows display language. Players choose another one
-in **General → Language**. Normal exit saves its code, such as `pt-BR`, in `settings.ini`. A missing or
+in **General → Language**. Its code, such as `pt-BR`, is saved in `settings.ini` as soon as it is chosen. A missing or
 unsupported value selects English. The earlier preview's explicit `language=2` selection still opens in Chinese.
 
 Use `build\Release\ValEngine.exe --preview` for an interactive, windowed preview. It opens General and saves settings

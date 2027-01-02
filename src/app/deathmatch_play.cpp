@@ -15,7 +15,7 @@ void App::playDeathmatch() {
     }
     auto starts = deathmatchView.starts(textOf(level.name));
     if (starts.empty()) {
-        if (deathmatchError.empty()) deathmatchError = "this map has none";
+        if (deathmatchError.empty()) deathmatchError = trLater("this map has none");
         return tellOfDrills(tr("The deathmatch of this map could not be read from your VALORANT."));
     }
     drillFile.clear();

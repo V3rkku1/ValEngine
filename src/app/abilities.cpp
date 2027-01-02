@@ -36,7 +36,7 @@ void App::pollAbilities() {
         checked = time;
         const int r = abilitiesReader.check();
         if (r) readingAbilities = false;
-        if (r == 2) abilitiesError = "could not be read from the game";
+        if (r == 2) abilitiesError = trLater("could not be read from the game");
     }
     if (!usesAbilities() || abilityView.isReady() || readingAbilities || !abilitiesError.empty() || !hasWeapons) return;
     const auto file = dataFolder / abilities->file();

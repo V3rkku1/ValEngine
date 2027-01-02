@@ -16,7 +16,7 @@ void App::pollSpike() {
         checked = time;
         const int r = spikeReader.check();
         if (r) readingSpike = false;
-        if (r == 2) spikeError = "could not be read from the game";
+        if (r == 2) spikeError = trLater("could not be read from the game");
     }
     if (spikeView.isReady() || readingSpike || !spikeError.empty() || !hasWeapons || !(spikeHere() || editor)) return;
     if (!isCurrent(spikeFile, SpikeView::kVersion)) readingSpike = spikeReader.init({"spike", textOf(spikeFile)});

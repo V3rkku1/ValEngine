@@ -272,7 +272,7 @@ void App::addMap(const std::wstring& map, ImVec2 at, ImVec2 size) {
     if (s == MapReads::State::Reading) {
         kit.button((std::string(updates(map) ? tr("UPDATING") : tr("ADDING")) + "...").c_str(), button, {kButton, 46}, MenuKit::Look::Plain, false);
         art.rect({at.x, at.y + size.y - 4}, {size.x * kit.glide("adding", mapReads.part(), 3), 4}, MenuKit::green());
-        art.text(HudArt::Regular, 11.5f, {at.x, y}, mapReads.doing() + "...", MenuKit::cream(.85f));
+        art.text(HudArt::Regular, 11.5f, {at.x, y}, tr(mapReads.doing()) + "...", MenuKit::cream(.85f));
         art.text(HudArt::Regular, 11, {at.x, y + 30}, updates(map) ? tr("This version changed the maps. It opens as soon as it is read again.") : tr("You can play meanwhile. If you close the game, it starts over."), MenuKit::cream(.6f));
         return;
     }
