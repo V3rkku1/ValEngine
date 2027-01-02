@@ -902,7 +902,7 @@ void Bots::step(const World& m, const Player& player, const MovementSettings& mo
         }
         b.feet.pace = pace;
         b.feet.landing = landing;
-        if (const Foot foot = b.feet.step(b.ant, b.j, mov, dt); foot != Foot::None) steps.push_back({b.j.pos, foot, b.agent});
+        if (const Foot foot = b.feet.step(b.ant, b.j, c, mov, dt); foot != Foot::None) steps.push_back({b.j.pos, foot, b.agent});
         animate(b, dt);
         if (pilot && b.alive && pilot->arrived(which, b)) {
             b.alive = b.exists = false;

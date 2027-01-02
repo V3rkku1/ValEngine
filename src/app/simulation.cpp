@@ -181,7 +181,7 @@ void App::simulate() {
         stepMovement(player, pushed, mov, world, kStep, &others);
         stepAbilities(pushed);
         if (drill) drill->confine(player);
-        playSteps(mov);
+        playSteps(c, mov);
         stepPortals();
         if (botsActive()) bots.step(world, player, settings.mov);
         else bots.stepFallen(world, player, kStep);
@@ -238,8 +238,8 @@ int App::surfaceUnder(const Vec3& feet, int otherwise) const {
     return ground.found ? ground.surface : otherwise;
 }
 
-void App::playSteps(const MovementSettings& mov) {
-    const Foot foot = footsteps.step(previousPlayer, player, mov, kStep);
+void App::playSteps(const Command& c, const MovementSettings& mov) {
+    const Foot foot = footsteps.step(previousPlayer, player, c, mov, kStep);
     if (foot == Foot::None || !alive) return;
     groundSurface = surfaceUnder(player.pos, groundSurface);
     if (hasSound) surfaceSounds.step(sound, foot, groundSurface, hand == 2 ? kKnife : weapon.name());

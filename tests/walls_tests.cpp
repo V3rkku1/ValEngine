@@ -129,7 +129,7 @@ static void feet() {
         for (int i = 0; i < int(seconds / kStep); i++) {
             const Player before = now;
             stepMovement(now, c, a, ground);
-            const Foot foot = f.step(before, now, a, kStep);
+            const Foot foot = f.step(before, now, c, a, kStep);
             h.runs += foot == Foot::Run;
             h.jumps += foot == Foot::Jump;
             h.lands += foot == Foot::Land;
@@ -148,6 +148,28 @@ static void feet() {
     verifies("standing is silent", float(listen({}, 3).runs), 0, 0);
     verifies("a high fall is heard", float(listen({}, 2, 150).lands), 1, 1);
     verifies("a low one is not", float(listen({}, 2, 60).lands), 0, 0);
+    for (const bool walks : {false, true}) {
+        Command up;
+        (walks ? up.walk : up.crouch) = true;
+        Heard from;
+        {
+            Player now;
+            now.pos.z = 1;
+            for (int i = 0; i < 64; i++) stepMovement(now, up, a, ground);
+            Footsteps f;
+            for (int i = 0; i < 256; i++) {
+                const Player before = now;
+                Command j = up;
+                j.jump = i == 10;
+                stepMovement(now, j, a, ground);
+                const Foot foot = f.step(before, now, j, a, kStep);
+                from.jumps += foot == Foot::Jump;
+                from.lands += foot == Foot::Land;
+            }
+        }
+        verifies(walks ? "a jump while walking is silent" : "a jump while crouched is silent", float(from.jumps), 0, 0);
+        verifies("but not its landing", float(from.lands), 1, 1);
+    }
     // a jump
     Player now;
     now.pos.z = 1;
@@ -159,7 +181,7 @@ static void feet() {
         Command j;
         j.jump = i == 10;
         stepMovement(now, j, a, ground);
-        const Foot foot = f.step(before, now, a, kStep);
+        const Foot foot = f.step(before, now, j, a, kStep);
         jumps += foot == Foot::Jump;
         lands += foot == Foot::Land;
         others += foot == Foot::Run;

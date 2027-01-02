@@ -161,7 +161,7 @@ private:
     void simulate();
     void leaveFallZones();
     void dieOfMap(const std::string& by);
-    void playSteps(const MovementSettings& mov);  // after each step of the movement
+    void playSteps(const Command& c, const MovementSettings& mov);  // after each step of the movement
     void placeCamera();
     float zoomedFov() const;
     void updateWeapons();
