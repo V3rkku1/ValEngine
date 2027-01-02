@@ -195,7 +195,7 @@ void App::playerShot(std::vector<Bullet>& bullets, const Damage& damage, bool is
         celebrateKill(weapon, head);
         for (const auto& [hit, wall] : kills) feedKill(hit, weapon.name(), wall);
         for (size_t i = 0; i < kills.size(); i++) narrateKill(kills[i].first, false, int(kills.size() - 1 - i));
-        life = mode->lifeAfterKill(life);
+        life = mode->lifeAfterKill(life, settings);
         rewardKills(dead);
     }
 }
@@ -223,7 +223,7 @@ void App::knifeSwing(const KnifeSwing& g, int which) {
         celebrateKill(knife);
         feedKill(c, kKnife, false);
         narrateKill(c, true);
-        life = mode->lifeAfterKill(life);
+        life = mode->lifeAfterKill(life, settings);
     }
 }
 

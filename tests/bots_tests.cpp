@@ -1,8 +1,11 @@
 #include "engine/assets/data_names.h"
 #include "game/bots/bots.h"
+#include "game/modes/game_mode.h"
+#include "game/settings/settings.h"
 #include <algorithm>
 #include <cmath>
 #include <cstdio>
+#include <filesystem>
 #include <fstream>
 #include <map>
 #include <sstream>
@@ -103,6 +106,22 @@ int main() {
         n++;
     } while (!a.killed && n < 20);
     verifies("leg shots without armor", float(n), 3, 3);
+    // Heal on Kill resolution: 0 follows mode default, 1 always heals to full, 2 never heals.
+    verifies("heal on kill: by mode (defense heals)", applyHealOnKill(60.f, true, 0.f), kFullLife, kFullLife);
+    verifies("heal on kill: by mode (attack keeps HP)", applyHealOnKill(60.f, false, 0.f), 60.f, 60.f);
+    verifies("heal on kill: on (attack heals to full)", applyHealOnKill(60.f, false, 1.f), kFullLife, kFullLife);
+    verifies("heal on kill: off (defense keeps HP)", applyHealOnKill(60.f, true, 2.f), 60.f, 60.f);
+    {
+        const std::filesystem::path ini = L"heal_on_kill_tests.ini";
+        Settings s;
+        verifies("heal on kill: defaults to by mode (0)", s.healOnKill, 0.f, 0.f);
+        s.healOnKill = 1.f;
+        saveSettings(s, ini);
+        Settings loaded;
+        verifies("heal on kill: persists in settings.ini", loadSettings(loaded, ini) && loaded.healOnKill == 1.f, 1, 1);
+        std::error_code ec;
+        std::filesystem::remove(ini, ec);
+    }
     spawns(5);
     {
         BulletPath wall;
