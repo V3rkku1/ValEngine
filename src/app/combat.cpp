@@ -174,7 +174,7 @@ void App::feedKill(const Hit& hit, const std::string& weaponName, bool wall) {
 }
 
 void App::hitEffect(const Hit& hit, const Vec3& at, const Vec3& dir, float falloff) {
-    impacts.body(at, dir, hit.region == Head ? 1 : hit.region == Leg ? 2 : 0, hit.killed, settings.blood > 0, hit.dist, falloff,
+    impacts.body(at, dir, hit.region == Head ? 1 : hit.region == Leg ? 2 : 0, hit.killed, settings.blood > 0 && hit.damage > 0, hit.dist, falloff,
         hit.killed || hit.who < 0 ? -1 : hit.who * kBones + hit.bone);
 }
 
@@ -217,7 +217,7 @@ void App::playerShot(std::vector<Bullet>& bullets, const Damage& common, bool is
         b.who = c.who;
         if (!c.found) continue;
         hitEffect(c, b.from + b.dir * c.dist, b.dir, damage.falloff(c.dist) * b.path.left(c.dist));
-        (c.region == Head ? head : body) = true;
+        if (c.damage > 0) (c.region == Head ? head : body) = true;
         modEvent("on_hit", {}, {{"damage", double(c.damage)}, {"headshot", c.region == Head}, {"distance", double(c.dist / 100)}, {"bot", double(c.who)}, {"killed", c.killed}});
         dead += c.killed;
         if (!c.killed) continue;

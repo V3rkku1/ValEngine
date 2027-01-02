@@ -1147,6 +1147,12 @@ Hit Bots::shoot(const Vec3& from, const Vec3& dir, float until, const Damage& da
     size_t which = 0;
     Hit a = aimAt(from, dir, until, k, &which);
     if (!a.found) return a;
+    if (rules.headshotOnly && a.region != Head) {
+        a.damage = 0;
+        a.agent = list[which].agent;
+        a.who = int(which);
+        return a;
+    }
     a.damage = damage.at(a.dist, a.region);
     if (walls) a.damage *= walls->left(a.dist);
     constexpr float kFar = 1000;  // from here on a pellet slows less

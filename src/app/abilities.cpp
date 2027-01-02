@@ -140,7 +140,7 @@ void App::throwKnives(const AbilityShot& s) {
         abilityView.flies(s.first + k + 1, b.from + dir * reach, !hit.found && wall.found);
         if (hit.found) {
             hitEffect(hit, b.from + dir * hit.dist, dir, 1);
-            (hit.region == Head ? head : body) = true;
+            if (hit.damage > 0) (hit.region == Head ? head : body) = true;
             if (hit.killed) dead.emplace_back(hit, false);
         } else if (wall.found) {
             if (wall.part >= 0) parts.damage(wall.part, damage.at(b.path.until, 0));

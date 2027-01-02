@@ -41,6 +41,7 @@ struct BotRules {
     float pace = 1;  // times the speed of each one
     float health = 1;  // times what each one begins with
     std::vector<BotGun> guns{BotGun::Vandal};  // each one that appears rolls one of these; a pilot may give another
+    bool headshotOnly = false;  // only headshots deal damage to bots
 };
 
 // Points of the map where one can stand, found from the player's spawn.
