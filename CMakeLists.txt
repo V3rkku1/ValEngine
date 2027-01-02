@@ -55,6 +55,7 @@ add_library(val_rules STATIC
   src/game/ui/chat_log.cpp
   src/game/ui/language.cpp
   src/game/ui/crosshair.cpp
+  src/game/ui/shooting_error.cpp
   src/game/weapons/penetration.cpp
   src/game/weapons/recoil.cpp
   src/game/weapons/weapon_stats.cpp)
@@ -180,7 +181,7 @@ target_compile_definitions(launcher PRIVATE UNICODE _UNICODE NOMINMAX WIN32_LEAN
 
 enable_testing()
 set(STATS_FILE "${CMAKE_SOURCE_DIR}/tests/weapon_stats.txt")
-foreach(name language abilities chat movement recoil bots crosshair rhythm light attack_drill defense_drill drill_code spike narration walls ways scene valorant_config)
+foreach(name language abilities chat movement recoil bots crosshair shooting_error rhythm light attack_drill defense_drill drill_code spike narration walls ways scene valorant_config)
   add_executable(${name}_tests tests/${name}_tests.cpp)
   target_link_libraries(${name}_tests PRIVATE val_rules)
   target_compile_definitions(${name}_tests PRIVATE STATS_FILE="${STATS_FILE}")

@@ -81,6 +81,7 @@ namespace {
         t.refresh = isOn("VAL_REFRESH");
         t.shotAt = number("VAL_SHOT", 2.8);
         t.noEffects = isOn("VAL_NOFX");
+        t.shootingError = int(number("VAL_SHOOTING_ERROR"));
         t.download = isOn("VAL_DOWNLOAD");
         t.bloom = float(number("VAL_BLOOM", -1));
         std::istringstream then(env("VAL_THEN"));

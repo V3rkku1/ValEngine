@@ -26,6 +26,7 @@ struct Settings {
     float showHud = 1;  // off: only the crosshair and the kill banner stay
     float showChat = 1;  // off: no message comes up; its key still opens the chat, also without the HUD
     float showInfo = 1, volume = 0.5f;
+    float shootingError = 0;  // firing and movement error of recent shots: 0 off, 1 text, 2 graph, 3 both
     float musicVolume = .6f, musicOffset = 0;  // rhythm mode; offset in ms: positive for sound that reaches the ear late
     float musicVideo = 0, editorVideo = 1;  // the video of the song: behind the orbs while playing, and in the beatmap editor
     float editorSnap = 0;  // beatmap editor: orbs stick to the beat grid; off, orbs go exactly where they are put

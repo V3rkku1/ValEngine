@@ -125,7 +125,9 @@ void Weapon::fire(bool alt, const ShotState& e, const Vec3& eye, float yaw, floa
     };
     std::vector<Bullet> bs;
     const int ofBurst = int(std::lround(recoil_.currentBurst()));
-    const auto ds = recoil_.fire(e, alt, shotDelay_);
+    std::array<float, 3> shotError{};
+    const auto ds = recoil_.fire(e, alt, shotDelay_, &shotError);
+    if (onShotError) onShotError(shotError[0], shotError[1]);
     for (const Deviation& d : ds) bs.push_back({eye, direction(d.vertical, d.lateral)});
     bulletsInWorld(bs, t.range, t.damage, true, world);
     if (tracers)

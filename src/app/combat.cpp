@@ -41,6 +41,7 @@ bool App::botsActive() const {
 
 void App::restartBots() {
     chatMatch();
+    shotErrors.clear();
     life = kFullLife;
     deaths = 0;
     matchTime = 0;
@@ -89,6 +90,7 @@ void App::drillKills() {
 
 void App::backToStart() {
     dropDefuse(false);
+    shotErrors.clear();
     player = previousPlayer = shown = level.start;
     yaw = level.startYaw;
     pitch = 0;
@@ -122,6 +124,7 @@ void App::connectCombat() {
         return banner.show(sound, turn, head, state, now(), Weapon::match.victim);
     };
     weapon.onShoot = [this](std::vector<Bullet>& bullets, const Damage& damage, bool isNew) { playerShot(bullets, damage, isNew); };
+    weapon.onShotError = [this](float firing, float movement) { shotErrors.add(firing, movement); };
     knife.onKill = weapon.onKill;
     weapon.onSpeak = knife.onSpeak = [this](std::shared_ptr<SoundEvent> line, int priority) { narrator.speak(sound, std::move(line), priority, priority >= 3); };
     knife.onSwing = [this](const KnifeSwing& swing, int which) { knifeSwing(swing, which); };

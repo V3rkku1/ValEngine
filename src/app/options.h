@@ -62,6 +62,7 @@ struct TestOptions {
     bool update = false;  // presses the update button at 2 s
     double shotAt = 2.8;
     bool noEffects = false, download = false;
+    int shootingError = 0;  // as the setting of the same name
     float bloom = -1;
     std::vector<std::pair<std::string, float>> sequence;  // VAL_THEN="inspect 1.5 reload 6"
     std::string strip;  // VAL_STRIP="equip 0.1 0.3 0.5"
