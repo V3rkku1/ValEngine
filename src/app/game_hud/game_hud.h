@@ -78,6 +78,13 @@ public:
         float since = 0;  // seconds
     };
 
+    // The kills in a row of a deathmatch and the time there is for the next one.
+    struct Streak {
+        std::string title;
+        float left = 0;  // of the bar, from 0 to 1
+        float since = 0;  // seconds since the last kill
+    };
+
     // The end of a round.
     struct Outcome {
         std::string title, detail;
@@ -118,6 +125,7 @@ public:
     void drawBoard(const std::vector<Board>& rows);  // the titles and the place are those of the first one
     void drawCards(const std::vector<Card>& cards, int goal, double clock);  // the best first
     void drawAnnouncement(const Announcement& a);
+    void drawStreak(const Streak& s);
     void drawChat(const ChatLog& chat, bool open, bool popups, const std::string& hint);  // popups: what comes while closed; hint: in the bar
     void scrollChat(float notches);  // up, to what is older
     void drawVersion(const std::string& version);  // in the corner; it can be empty

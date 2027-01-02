@@ -4,6 +4,7 @@
 #include "game/modes/ranks.h"
 #include "game/ui/language.h"
 #include <algorithm>
+#include <array>
 #include <cmath>
 #include <utility>
 
@@ -131,6 +132,12 @@ void App::hudDeathmatch() {
     const GameHud::Fighter f = fighterOf(matchMoment.who);
     const int left = matchMoment.left;
     gameHud.drawAnnouncement({std::to_string(left) + (left == 1 ? tr(" KILL REMAINING") : tr(" KILLS REMAINING")), f.name, f.face, left, f.me, float(time - matchMoment.announcedAt)});
+    if (const Deathmatch::Fighter& me = d.fighter(0); me.streak > 0 && !d.ended()) {
+        constexpr std::array kTitles{trLater("SINGLE KILL"), trLater("DOUBLE KILL"), trLater("TRIPLE KILL"), trLater("QUADRAKILL"), trLater("PENTAKILL")};
+        const size_t n = size_t(me.streak);
+        const std::string title = n <= kTitles.size() ? std::string(tr(kTitles[n - 1])) : tr("OVERKILL x ") + std::to_string(n - kTitles.size());
+        gameHud.drawStreak({title, me.left / me.window, me.window - me.left});
+    }
     if (const Drill::News news = d.news(); !news.text.empty()) gameHud.drawOutcome({tr(news.text), news.with, news.good, news.since, news.left});
 }
 

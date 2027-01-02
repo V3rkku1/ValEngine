@@ -28,7 +28,9 @@ public:
     static DrillPlace place();
 
     struct Fighter {
-        int kills = 0, deaths = 0, streak = 0;
+        int kills = 0, deaths = 0;
+        int streak = 0;  // kills in a row, each one before the time of the last one ran out
+        float window = 0, left = 0;  // seconds: how long there was for the next one, and how long there still is
         float since = 0;  // the time of the match when it made the last one
     };
     const Fighter& fighter(int who) const { return fighters_[size_t(who)]; }
@@ -39,6 +41,7 @@ public:
     void setGoal(int kills) { goal_ = std::clamp(kills, 1, kMostGoal); }  // before reset
     bool ended() const { return ended_; }
     void skipCountdown() { wait_ = 0, safe_ = kSafe; }  // after another match, whose end was already a wait
+    static float windowAfter(int streak);  // seconds for the next kill
     void setRank(int rank) { rank_ = rank; }  // of the bots: what they buy from then on, and how much they notice
     static int shareOf(BotGun gun, int rank);  // of each thousand that one of that rank buys
 
