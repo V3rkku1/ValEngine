@@ -201,7 +201,8 @@ void App::modsInstalled() {
             for (int a = 0; a < kActionCount && v > 0 && !waits; a++)
                 if (settings.keys.t[size_t(a)][0] == int(v) || settings.keys.t[size_t(a)][1] == int(v)) now += " (also " + std::string(kActionInfos[size_t(a)].name) + ")";
             const int chosen = kit.actions(o.name, now, {"CHANGE", "CLEAR"}, (waits ? 1u : 0u) | (v > 0 ? 0u : 2u));
-            if (chosen == 0) {
+            if (ui.captureRest) {  // the click that chose the key
+            } else if (chosen == 0) {
                 m.keyOf = o.id;
                 ui.captureAction = kActionCount;
                 ui.captureReleased = false;

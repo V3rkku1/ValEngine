@@ -84,7 +84,7 @@ void App::generalPage() {
 void App::keyRow(Action a) {
     auto& slots = settings.keys.t[size_t(a)];
     const int box = kit.keys(tr(kActionInfos[size_t(a)].name), tr(keyName(slots[0])), tr(keyName(slots[1])), ui.captureAction == a ? ui.captureSlot : -1);
-    if (box < 0 || ui.captureAction >= 0) return;
+    if (box < 0 || ui.captureAction >= 0 || ui.captureRest) return;
     if (box >= 2) slots[size_t(box - 2)] = 0;
     else {
         ui.captureAction = a;

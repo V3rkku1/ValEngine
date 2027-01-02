@@ -56,6 +56,8 @@ void App::readKeys() {
     wasValid = valid;
     if (clicked[ActChat] && chatShows()) chatOpen = !chatOpen;
     modKeys();
+    if (pressed[VK_LBUTTON] || pressed[VK_RBUTTON]) ui.captureRest = ui.captureRest ? 3 : 0;
+    else if (ui.captureRest) ui.captureRest--;
     if (ui.captureAction >= 0) captureKey();
     if (!ui.menuOpen && hasWeapons && clicked[ActShop]) ui.shopOpen = !ui.shopOpen && !editor && mayBuy();
 }
@@ -73,6 +75,7 @@ void App::captureKey() {
         else if (const ModFile* f = modFile(mods.open))  // of a mod
             if (const ModOption* o = f->option(mods.keyOf)) setMod(*f, *o, float(which));
         ui.captureAction = -1;
+        ui.captureRest = 3;
     }
 }
 

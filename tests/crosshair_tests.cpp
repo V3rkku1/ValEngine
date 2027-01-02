@@ -2,6 +2,7 @@
 #include "game/settings/settings.h"
 #include <cmath>
 #include <cstdio>
+#include <fstream>
 static int failures = 0;
 
 static void verifies(const char* n, bool ok) {
