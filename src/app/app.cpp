@@ -107,6 +107,7 @@ int App::run(HINSTANCE instance) {
     hands = !test.on || !test.keys.empty() || test.mouse || test.mouseDown;
     startClock();
     startChat();
+    startMods();
     if (test.on && !test.drill.empty()) {
         const auto file = drillsFolder() / (test.drill + ".drill");
         placeCamera();
@@ -273,6 +274,10 @@ void App::findWays() {
 
 // What the scene already has does not stay in memory twice.
 void App::dropDrawnMap() {
+    auto& points = mods.bridge.pointsOf;
+    points.objects.take(level.map);
+    points.objects.read = [this](int piece) { return scene.corners(renderer.ctx(), piece); };
+    points.newMap();
     level.map.textures.clear();
     level.map.meshes.clear();
     level.map.pieces.clear();
@@ -446,6 +451,7 @@ bool App::frame() {
 void App::close() {
     if (ui.ready) chatMatch();
     sound.muteAll();
+    closeMods();
     if (!ui.unattended) ClipCursor(nullptr);
     const bool saved = test.on || saveSettings(settings, settingsFile);
     if (!saved) message(tr("Could not save the settings."), "ValEngine", MB_ICONWARNING);

@@ -43,6 +43,7 @@ void App::standUp() {
 void App::returnToMatch() {
     deathmatch()->comeBack();
     standUp();
+    modEvent("on_spawn");
 }
 
 // Comp_GameMode_KillReload: a moment after the kill, for the gun in the hand.

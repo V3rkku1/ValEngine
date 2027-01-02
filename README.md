@@ -108,6 +108,12 @@ You play as Jett in every mode but the rhythm one: smoke (C, hold to bend it), U
 Blade Storm (X, left button for one knife, right button for all of them), and holding the jump key glides. The keys are in the Controls
 page. Smokes also hide you from the bots.
 
+### Want to change something? Make a mod
+
+You do not need a fork or a pull request to have the game your way. A mod is a folder with a small text file of code, which the game runs as
+soon as you save it: weapons, damage, bullets, bots, movement, solid blocks, models, sounds, windows and whole training modes. Open MODS in the
+menu and press CREATE, or read [the documentation](docs/MODS.md). To share one, send its folder. Pull requests are for what everyone should have.
+
 ### Planned
 
 - **Horde, as a drill.** Enemies that come from every side, without end, used to be a mode of its own. It was removed because it is not
