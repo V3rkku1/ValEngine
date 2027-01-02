@@ -316,6 +316,7 @@ void App::leaveBody() {
 }
 
 float App::darkness() const {
+    if (test.dieAt > 0) return 0;  // to see the body
     return bots.fallen ? std::clamp((bots.fallen->tDeath - kDarkFrom) / kDarkTime, 0.f, 1.f) : 0;
 }
 
