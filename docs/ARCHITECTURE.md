@@ -173,7 +173,8 @@ What a step sounds like is apart from what stops the body and the bullets, in `M
 character, each with its material, which is what the game asks for. Drops, decals and ornaments that stop nobody are not in it.
 
 `Scene` draws only what the camera can see: `Occlusion` paints the big walls on a small depth image, with the camera of the same frame,
-and leaves out every piece that is behind them.
+and leaves out every piece that is behind them. `BotRenderer` asks it about each bot too (`Scene::hides`). The shadow of the sun is
+drawn once for the whole map. When a part of the map moves, only the rectangle of the shadow around that part is drawn again.
 
 Bots wear the agents of `agents/`, one file for each. The movements are in `Bot.bot`: every agent of the game copies one of two hidden
 bodies, bone by bone, so the clips are shared. Next to each `.map` there is an `.air` file, with the light the game stored in the air of

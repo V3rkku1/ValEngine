@@ -4,6 +4,7 @@
 #include "game/bots/agent_pool.h"
 #include "game/bots/bots.h"
 #include "engine/render/model.h"
+#include "engine/render/scene.h"
 
 // Outline of every enemy; the menu turns it off and chooses the color: red, purple, yellow
 struct BotHighlight {
@@ -28,7 +29,8 @@ public:
     bool init(Renderer& v, const std::wstring& file, BotSkeleton& skeleton, std::string& error);
     // Between the eyes of the body of the player, looking ahead; none: it is not there, or has no eyes.
     std::optional<Matrix> playerEyes(const Bots& bots, float k) const;
-    void draw(Renderer& v, const Bots& bots, float k, const Camera& cam, const Light& light, const World& world, const Vec3& sun,
+    // scene: the map, already drawn: who is behind its walls is left out. None: a place without them.
+    void draw(Renderer& v, const Scene* scene, const Bots& bots, float k, const Camera& cam, const Light& light, const World& world, const Vec3& sun,
         bool hasSun, const AirLight& air, ID3D11ShaderResourceView* reflection, float dt, bool others = true);  // others: and not only the body of the player
     BoneMatrices skin(const AgentBody& a, const std::vector<Matrix>& bones) const { return copyPose(a.model, a.from, bones); }
     // A weapon by itself. Lying: on its side, on the origin, pointing to +X.

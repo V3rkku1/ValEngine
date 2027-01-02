@@ -263,7 +263,13 @@ std::optional<Matrix> BotRenderer::playerEyes(const Bots& bots, float k) const {
     return here * rigidInverse(h) * bots.bones(*bots.standing, k)[size_t(shared - bones_.begin())];
 }
 
-void BotRenderer::draw(Renderer& v, const Bots& bots, float k, const Camera& cam, const Light& light, const World& world,
+// Around all of a bot and of what it holds, standing or lying on the ground.
+static TurnedBox boxOf(const Bot& b) {
+    const float wide = b.alive ? 160.f : 270.f, high = b.alive ? 135.f : 270.f;
+    return {b.j.pos + Vec3{0, 0, b.alive ? 95.f : 30.f}, {{wide, 0, 0}, {0, wide, 0}, {0, 0, high}}};
+}
+
+void BotRenderer::draw(Renderer& v, const Scene* scene, const Bots& bots, float k, const Camera& cam, const Light& light, const World& world,
     const Vec3& sun, bool hasSun, const AirLight& air, ID3D11ShaderResourceView* reflection, float dt, bool others) {
     if (!ok_) return;
     ID3D11DeviceContext* x = v.ctx();
@@ -287,6 +293,27 @@ void BotRenderer::draw(Renderer& v, const Bots& bots, float k, const Camera& cam
     // the first one is the body of the player
     const size_t all = others ? bots.list.size() + 1 : 1;
     if (sun_.size() < all) sun_.resize(all);
+    if (worn_.size() < all) worn_.resize(all);
+    // What it has on goes on moving behind the walls, to come out of there as it would be.
+    const auto wear = [&](size_t which, const Bot& b, const AgentBody* agent, const std::vector<Matrix>& g) -> Particles& {
+        auto& worn = worn_[which];
+        if (!worn || worn->agent.get() != agent) {
+            worn = std::make_unique<Worn>();
+            worn->agent = agents.share(b.agent);
+            worn->fx.init(v.dev());
+            worn->fx.bind(worn->agent, agent->fx, agent->pin, names::kAlways, false, {});
+        }
+        // the face goes out with the character
+        if (!b.alive) worn->fx.clear();
+        else if (!worn->fx.has(names::kAlways)) worn->fx.bind(worn->agent, agent->fx, agent->pin, names::kAlways, false, {});
+        worn->fx.step(dt, 0, [&](const std::string& point, Matrix& m) {
+            const auto i = std::find(bones_.begin(), bones_.end(), point);
+            if (i == bones_.end()) return false;
+            m = g[size_t(i - bones_.begin())];
+            return true;
+        }, eye);
+        return worn->fx;
+    };
     for (size_t which = 0; which < all; which++) {
         if (!which && !bots.fallen && (!bots.standing || bots.unseen)) continue;
         const Bot& b = which ? bots.list[which - 1] : bots.fallen ? *bots.fallen : *bots.standing;
@@ -294,6 +321,12 @@ void BotRenderer::draw(Renderer& v, const Bots& bots, float k, const Camera& cam
         const Vec3 d = b.j.pos - cam.eye;
         if (d.x * cg + d.y * sg < -250)
             continue;  // behind the camera
+        const AgentBody* agent = agents.at(b.agent);
+        const bool wears = agent && !agent->fx.places.empty();
+        if (which && scene && scene->hides(boxOf(b))) {
+            if (wears) wear(which, b, agent, bots.bones(b, k));
+            continue;
+        }
         const Vec3 chest = b.j.pos + Vec3{0, 0, 130};
         // looking for the sun through a whole map is slow: again only after some steps
         SunSeen& seen = sun_[which];
@@ -313,7 +346,6 @@ void BotRenderer::draw(Renderer& v, const Bots& bots, float k, const Camera& cam
         pi_.originals.frame(x, qp);
         const Matrix pe{1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, b.j.pos.x, b.j.pos.y, b.j.pos.z, 1};
         const auto g = bots.bones(b, k);
-        const AgentBody* agent = agents.at(b.agent);
         const Model& body = agent ? agent->model : body_;
         const auto& bodyMaterials = agent ? agent->mat : mat_;
         const auto bodyBones = copyPose(body, agent ? agent->from : from_, g);
@@ -328,25 +360,8 @@ void BotRenderer::draw(Renderer& v, const Bots& bots, float k, const Camera& cam
             os.fill(place);
             for (bool t : {false, true}) pi_.draw(x, *defuser.model, os, *defuser.mat, *defuser.tex, *defuser.pin, place, t);
         } else if (which || bots.fallen || !(bots.held || bots.bare)) drawGun(x, gun, b, hand, pin_);
-        if (agent && !agent->fx.places.empty()) {
-            if (worn_.size() < all) worn_.resize(all);
-            auto& worn = worn_[which];
-            if (!worn || worn->agent.get() != agent) {
-                worn = std::make_unique<Worn>();
-                worn->agent = agents.share(b.agent);
-                worn->fx.init(v.dev());
-                worn->fx.bind(worn->agent, agent->fx, agent->pin, names::kAlways, false, {});
-            }
-            // the face goes out with the character
-            if (!b.alive) worn->fx.clear();
-            else if (!worn->fx.has(names::kAlways)) worn->fx.bind(worn->agent, agent->fx, agent->pin, names::kAlways, false, {});
-            worn->fx.step(dt, 0, [&](const std::string& point, Matrix& m) {
-                const auto i = std::find(bones_.begin(), bones_.end(), point);
-                if (i == bones_.end()) return false;
-                m = g[size_t(i - bones_.begin())];
-                return true;
-            }, eye);
-            worn->fx.draw(v, pi_.originals, cam);
+        if (wears) {
+            wear(which, b, agent, g).draw(v, pi_.originals, cam);
             pi_.bind(x);
             pi_.models(x);
         }

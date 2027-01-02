@@ -330,7 +330,9 @@ bool Deathmatch::plan(Actor& a, const Bot& b) {
         found++;
         if (!best || away(to, noiseAt_) < away(*best, noiseAt_)) best = &to;
     }
-    return best && goes(*best, kFar);
+    if (best && goes(*best, kFar)) return true;
+    a.rests = .1f;  // looking for a way costs a lot: it tries again a little later
+    return false;
 }
 
 // What it does about who it hears: goes after them, waits for them, or just goes on with its eyes on where they would come out.

@@ -47,7 +47,7 @@ void App::renderWorld(bool advance) {
     if (outside() || points.spread) standBody(advance ? dt : 0.f);
     else bots.standing.reset();
     if (botsActive() || ((bots.fallen || bots.standing) && botRenderer.isReady()))
-        botRenderer.draw(renderer, bots, drawAlpha, view, light, level.world(), sun, level.hasSun(), level.air, reflection, advance ? dt : 0.f, botsActive());
+        botRenderer.draw(renderer, level.hasMap ? &scene : nullptr, bots, drawAlpha, view, light, level.world(), sun, level.hasSun(), level.air, reflection, advance ? dt : 0.f, botsActive());
     const Vec3 air = level.air.at(view.eye - Vec3{0, 0, AirLight::kBelowEyes});
     std::vector<MeshView::Item> onWeapon;  // drawn over it
     if (auto& meshes = mods.bridge.meshes; !meshes.empty()) {

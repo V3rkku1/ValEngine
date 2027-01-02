@@ -154,10 +154,25 @@ private:
 
     static constexpr float kCell = 200;
     int cell(float v, float base, int n) const;
+    // A triangle as a cell sees it: where it is, rounded outwards to whole centimeters, from the corner of the cell. Most of what is in
+    // a cell is left out by this alone, without reading the triangle, which is far in the memory.
+    struct Item {
+        uint32_t tri;
+        int16_t low, high;
+        uint8_t x0, x1, y0, y1;
+    };
+    struct Around {
+        int low, high, x0, x1, y0, y1;
+        bool meets(const Item& i) const {
+            return i.low <= high && i.high >= low && i.x0 <= x1 && i.x1 >= x0 && i.y0 <= y1 && i.y1 >= y0;
+        }
+    };
+    Around around(int x, int y, const Vec3& min, const Vec3& max) const;  // in the cell x, y
     std::vector<Tri> tri_;
     std::vector<Loose> loose_;
     std::vector<Part> parts_{1};  // the first is what never moves
-    std::vector<uint32_t> start_, items_;
+    std::vector<uint32_t> start_;
+    std::vector<Item> items_;
     float x0_ = 0, y0_ = 0;
     int nx_ = 0, ny_ = 0;
 };

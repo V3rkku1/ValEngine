@@ -1,5 +1,6 @@
 // Bullets through walls, what moves or breaks in a map, and the noise of the feet.
 #include "engine/assets/panes.h"
+#include "engine/render/air_light.h"
 #include "game/maps/map_parts.h"
 #include "game/maps/map_use.h"
 #include "game/maps/portals.h"
@@ -8,6 +9,7 @@
 #include <array>
 #include <cmath>
 #include <cstdio>
+#include <random>
 #include <string>
 
 static int failures = 0;
@@ -597,8 +599,63 @@ static void glass() {
     verifies("   and is no wall", float(map.collision.isOpen({0, 50, 90}, {2900, 50, 90})), 1, 1);
 }
 
+// What is looked for by place, against looking at everything.
+static void byPlace() {
+    std::mt19937 rng(7);
+    const auto any = [&](float a, float b) { return std::uniform_real_distribution<float>(a, b)(rng); };
+    struct Side { Vec3 a, b, c; };
+    std::vector<Side> sides;
+    World m;
+    for (int i = 0; i < 3000; i++) {
+        const Vec3 a{any(-3000, 3000), any(-3000, 3000), any(-900, 900)};
+        const auto beside = [&] { return a + Vec3{any(-400, 400), any(-400, 400), any(-300, 300)}; };
+        sides.push_back({a, beside(), beside()});
+        m.add(sides.back().a, sides.back().b, sides.back().c);
+    }
+    m.prepare();
+    int wrong = 0, found = 0;
+    for (int i = 0; i < 2000; i++) {
+        const Vec3 from{any(-3300, 3300), any(-3300, 3300), any(-1000, 1000)};
+        // one in three goes straight down, as the ones that look for the ground
+        const Vec3 to = i % 3 ? Vec3{any(-3300, 3300), any(-3300, 3300), any(-1000, 1000)} : from - Vec3{0, 0, 600}, d = to - from;
+        float nearest = 1;
+        for (const Side& s : sides) {
+            const Vec3 e1 = s.b - s.a, e2 = s.c - s.a, p = cross(d, e2), v = from - s.a, q = cross(v, e1);
+            const float det = dot(e1, p), x = dot(v, p) / det, y = dot(d, q) / det, t = dot(e2, q) / det;
+            if (std::fabs(det) >= 1e-6f && x >= 0 && y >= 0 && x + y <= 1 && t >= 0 && t < nearest) nearest = t;
+        }
+        const RayHit hit = m.raycast(from, to);
+        found += hit.found;
+        wrong += std::fabs((hit.found ? hit.t : 1) - nearest) > 1e-4f;
+    }
+    verifies("lines that find another triangle", float(wrong), 0, 0);
+    verifies("   and they do find some", float(found), 500, 2000);
+
+    std::vector<AirLight::Sample> samples;
+    for (int i = 0; i < 4000; i++)
+        samples.push_back({{any(-5000, 5000), any(-5000, 5000), any(-500, 1500)}, i % 50 ? any(60, 700) : 3000, {any(0, 2), any(0, 2), any(0, 2)}});
+    AirLight air;
+    air.set(samples, {1, 1, 1});
+    float most = 0;
+    for (int i = 0; i < 500; i++) {
+        const Vec3 p{any(-9000, 9000), any(-9000, 9000), any(-3000, 4000)};
+        Vec3 sum, closest;
+        float total = 0, least = 1e30f;
+        for (const AirLight::Sample& s : samples) {
+            const Vec3 d = s.pos - p;
+            const float dd = dot(d, d), inverse = 1 / (s.radius * s.radius), w = (1 - dd * inverse) * inverse;
+            if (dd < least) least = dd, closest = s.color;
+            if (w > 0) sum = sum + s.color * w, total += w;
+        }
+        const Vec3 off = air.at(p) - (total > 0 ? sum * (1 / total) : closest);
+        most = std::max({most, std::fabs(off.x), std::fabs(off.y), std::fabs(off.z)});
+    }
+    verifies("light of the air, most it is off", most, 0, .001f);
+}
+
 int main() {
     loose();
+    byPlace();
     walls();
     doors();
     glass();
