@@ -99,6 +99,9 @@ how a new version is found, downloaded and installed.
 - **Weapon for a bot:** `BotGun` has every weapon of the catalog, and `BotRules::guns` what each bot may appear with (a Vandal, when
   nobody says); a `BotPilot` may give another. `Weapon.BotGuns.cs` reads from the game how each one is held, reloaded and fired, and
   `Bots::arm` takes the numbers of the weapons of the player.
+- **Weapon of the body of the player:** the bots have the common weapons of `Bot.bot`, and the player falls with its own skin.
+  `Weapon::asSeen` gives the one the hands already had (`HeldGun`), still and with its variant, and `BotRenderer::hold` finds how it
+  goes in the hand of the body, by the bones it has in common with the weapon of the bots (`sameAxes`).
 - **Skins map:** `skinsRange`, in `level.cpp`. One walks on blocks; the sky around them is `Sky.map`, only what is far away in Ascent
   (`Level::isBackdrop`), read from the game when missing. `Glass` draws the floor and the walls over it, in the order of `Level::glass`.
 - **HUD of the game:** `src/app/game_hud` draws life, ammo, weapons, kills and danger, `round_hud.cpp` the end of a round,

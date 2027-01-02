@@ -61,6 +61,7 @@ struct TestOptions {
     std::string updateFrom;  // where the new versions are, instead of GitHub: http://127.0.0.1:<port>
     bool update = false;  // presses the update button at 2 s
     double shotAt = 2.8;
+    double dieAt = 0;  // VAL_DIE: the player falls at this second, and stays there
     bool noEffects = false, download = false;
     int shootingError = 0;  // as the setting of the same name
     float bloom = -1;

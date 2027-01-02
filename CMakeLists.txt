@@ -129,6 +129,7 @@ add_library(val_game STATIC
   src/game/weapons/weapon_draw.cpp
   src/game/weapons/weapon_effects.cpp
   src/game/weapons/weapon_fire.cpp
+  src/game/weapons/weapon_held.cpp
   src/game/weapons/weapon_load.cpp
   src/game/weapons/weapon_pose.cpp)
 target_link_libraries(val_game PUBLIC val_engine)
@@ -214,7 +215,7 @@ target_compile_definitions(launcher PRIVATE UNICODE _UNICODE NOMINMAX WIN32_LEAN
 
 enable_testing()
 set(STATS_FILE "${CMAKE_SOURCE_DIR}/tests/weapon_stats.txt")
-foreach(name language abilities mods chat movement recoil bots crosshair shooting_error rhythm light attack_drill defense_drill deathmatch drill_code spike narration walls ways scene valorant_config)
+foreach(name language abilities mods chat movement recoil bots crosshair shooting_error rhythm light attack_drill defense_drill deathmatch drill_code spike narration walls ways scene valorant_config held_gun)
   add_executable(${name}_tests tests/${name}_tests.cpp)
   target_link_libraries(${name}_tests PRIVATE val_rules)
   target_compile_definitions(${name}_tests PRIVATE STATS_FILE="${STATS_FILE}" MODS_FOLDER="${CMAKE_SOURCE_DIR}/mods")

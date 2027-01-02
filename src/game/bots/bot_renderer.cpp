@@ -1,7 +1,9 @@
 #include "game/bots/bot_renderer.h"
 #include "engine/render/model_points.h"
 #include "game/weapons/clip_pose.h"
+#include "game/weapons/same_axes.h"
 #include <cstring>
+#include <utility>
 
 // Where a bone of the model is, in the place of the model.
 static bool placeOf(const Model& m, int bone, Matrix& at) {
@@ -173,6 +175,52 @@ void BotRenderer::drawGun(ID3D11DeviceContext* x, const Gun& gun, const Bot& b, 
         os.fill(on);
         for (bool t : {false, true}) pi_.draw(x, p.model, os, mat_, tex_, pin, on, t);
     }
+}
+
+void BotRenderer::hold(BotGun which, HeldGun own) {
+    const Model& common = guns_[size_t(which)].model;
+    std::vector<std::pair<Vec3, Vec3>> both;
+    for (const auto& [name, at] : own.marks) {
+        Matrix m{};
+        if (!placeOf(common, common.bone(name.c_str()), m)) continue;
+        both.push_back({at, {m[12], m[13], m[14]}});
+        if (_stricmp(name.c_str(), "Root") == 0) std::swap(both.front(), both.back());
+    }
+    ownPlace_ = sameAxes(both);
+    own_ = std::move(own);
+}
+
+// With the light of the body, which was set before. The transparent parts go by their priority, as in the hands.
+void BotRenderer::drawOwn(Renderer& v, const Matrix& hand) {
+    ID3D11DeviceContext* x = v.ctx();
+    if (own_.glow) own_.glow(x);
+    const Matrix place = ownPlace_ * hand;
+    const auto paint = [&](const int* priority) {
+        for (const HeldGun::Part& p : own_.parts) {
+            BoneMatrices os{};
+            for (size_t i = 0; i < p.bones.size() && i < os.size(); i++) os[i] = p.bones[i] * place;
+            pi_.draw(x, *p.model, os, *p.mat, *p.tex, *p.pin, p.root * place, priority != nullptr, p.wears->empty() ? nullptr : p.wears,
+                priority);
+        }
+    };
+    pi_.originals.mark = Paints::kWeapon;
+    pi_.models(x);
+    paint(nullptr);
+    std::map<int, bool> levels;
+    for (const HeldGun::Part& p : own_.parts) Painter::priorities(*p.model, *p.mat, *p.pin, p.wears->empty() ? nullptr : p.wears, levels);
+    if (!levels.empty()) {
+        // some of them show what is behind, or how far it is
+        pi_.originals.scene(v.copyScene());
+        ID3D11ShaderResourceView *z = nullptr, *mark = nullptr;
+        v.copyDepth(z, mark);
+        pi_.originals.depth(z, mark);
+        for (const auto& level : levels) paint(&level.first);
+        pi_.originals.scene(nullptr);
+        pi_.originals.depth(nullptr, nullptr);
+    }
+    pi_.originals.mark = 0;
+    pi_.bind(x);
+    pi_.models(x);
 }
 
 std::vector<SkinPoint> BotRenderer::gunPoints(ID3D11DeviceContext* x, BotGun which, const Matrix& at) const {
@@ -359,7 +407,8 @@ void BotRenderer::draw(Renderer& v, const Scene* scene, const Bots& bots, float 
             BoneMatrices os{};
             os.fill(place);
             for (bool t : {false, true}) pi_.draw(x, *defuser.model, os, *defuser.mat, *defuser.tex, *defuser.pin, place, t);
-        } else if (which || bots.fallen || !(bots.held || bots.bare)) drawGun(x, gun, b, hand, pin_);
+        } else if (!which && bots.fallen && holdsOwn()) drawOwn(v, hand);
+        else if (which || bots.fallen || !(bots.held || bots.bare)) drawGun(x, gun, b, hand, pin_);
         if (wears) {
             wear(which, b, agent, g).draw(v, pi_.originals, cam);
             pi_.bind(x);

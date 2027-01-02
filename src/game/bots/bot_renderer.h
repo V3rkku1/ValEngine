@@ -3,6 +3,7 @@
 #include "engine/render/skin_points.h"
 #include "game/bots/agent_pool.h"
 #include "game/bots/bots.h"
+#include "game/weapons/held_gun.h"
 #include "engine/render/model.h"
 #include "engine/render/scene.h"
 
@@ -41,6 +42,10 @@ public:
         ID3D11ShaderResourceView* reflection);
     const std::vector<MaterialCpu>& materials() const { return mat_; }
     const std::vector<P<ID3D11ShaderResourceView>>& textures() const { return tex_; }
+    // What the body of the player falls with: its own weapon, in the place of the common one. Without parts, the common one.
+    void hold(BotGun which, HeldGun own);
+    void letGo() { own_ = {}; }
+    bool holdsOwn() const { return !own_.parts.empty(); }
     BotHighlight highlight;
     AgentPool agents;
     std::vector<SoundEvent> sounds;  // body hit, head hit, kill
@@ -68,6 +73,9 @@ private:
     std::array<Gun, kBotGuns> guns_;
     void prepare(Renderer& v, const Vec3& feet, const Camera& cam, const Light& light, const Vec3& sun, float sunSeen, const AirLight& air, ID3D11ShaderResourceView* reflection);
     void drawGun(ID3D11DeviceContext* x, const Gun& gun, const Bot& b, const Matrix& hand, const std::vector<Paint>& pin);
+    HeldGun own_;
+    Matrix ownPlace_{};  // from its place to the one of the common weapon
+    void drawOwn(Renderer& v, const Matrix& hand);
     std::vector<int> from_;  // same as AgentBody::from
     std::vector<std::string> bones_;  // of the shared body
     BoneMatrices copyPose(const Model& m, std::vector<int>& from, const std::vector<Matrix>& core) const;

@@ -106,6 +106,7 @@ void App::backToStart() {
     yaw = level.startYaw;
     pitch = 0;
     bots.rise();
+    botRenderer.letGo();
     refillAbilities();
 }
 
@@ -303,7 +304,17 @@ void App::die(int region, const Vec3& dir) {
     diedAt = now();
     if (usesAbilities()) abilities->drop();
     const AgentBody* body = botRenderer.agents.at(AgentPool::kPlayer);
-    bots.fall(player, yaw, pitch, gunInHand(), region, dir, body ? AgentPool::kPlayer : -1, body ? body->body : 0);
+    const BotGun gun = gunInHand();
+    bots.fall(player, yaw, pitch, gun, region, dir, body ? AgentPool::kPlayer : -1, body ? body->body : 0);
+    if (hasWeapons && botRenderer.isReady()) {
+        const std::string name = gunName(gun);
+        const auto worn = skinInUse.find(name);
+        Skin skin;
+        if (worn != skinInUse.end()) skin.color = worn->second;
+        const auto rolled = born.find(name);
+        botRenderer.hold(gun, weapon.asSeen(name, skin.color.empty() ? "" : skinFile(dataFolder, skin).stem().string(),
+            rolled == born.end() ? 0 : rolled->second.side));
+    }
     if (!body) bots.fallen->exists = false;  // still loading: nobody, and not the body of a bot
     Weapon::match.inRound = 0;  // another life, another round
 }

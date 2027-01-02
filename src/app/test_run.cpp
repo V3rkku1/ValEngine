@@ -175,6 +175,11 @@ void App::testSequence() {
     size_t n = 0;
     char left[16];
     if (!getenv_s(&n, left, "VAL_LIFE") && n) life = float(std::atof(left));
+    if (test.dieAt > 0 && !deaths && elapsed() > test.dieAt) {
+        life = 0;
+        die(Body, {-std::cos(yaw), -std::sin(yaw), 0});
+        placeCamera();
+    }
     if (testStep < test.sequence.size() && elapsed() > test.sequence[testStep].second)
         (hand == 2 ? knife : weapon).test(test.sequence[testStep++].first.c_str());
 }
@@ -358,6 +363,6 @@ void App::testFinish() {
         << level.world().triangles() << " bots " << (botRenderer.isReady() ? "ok" : botsError) << " points " << bots.points()
         << " opening_ms " << measures.openingMs << " points_ms " << measures.pointsMs << " kills " << scoreboard.kills << " hits " << scoreboard.hits << " head "
         << scoreboard.head << " bot_shots " << scoreboard.shots << " against " << measures.shotsAgainst << " damage "
-        << measures.damageTaken << " deaths " << deaths << '\n';
+        << measures.damageTaken << " deaths " << deaths << " body_gun " << (botRenderer.holdsOwn() ? "skin" : "standard") << '\n';
     ui.quit = true;
 }

@@ -371,7 +371,7 @@ bool App::frame() {
     if (Deathmatch* d = playing() ? deathmatch() : nullptr) {
         if (d->over()) restartDrill(), d->skipCountdown();
         else if (d->mayReturn()) returnToMatch();
-    } else if (playing() && (drill ? drill->over() : life <= 0 && time - diedAt > mode->respawnDelay())) respawn();
+    } else if (playing() && (drill ? drill->over() : life <= 0 && test.dieAt <= 0 && time - diedAt > mode->respawnDelay())) respawn();
     alive = life > 0;
     // The menus change what is open during the frame; the decisions of this frame use what was open at its start.
     const bool isPlaying = playing();

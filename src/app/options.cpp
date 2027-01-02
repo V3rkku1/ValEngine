@@ -81,6 +81,7 @@ namespace {
         t.updateFrom = env("VAL_UPDATE_FROM");
         t.refresh = isOn("VAL_REFRESH");
         t.shotAt = number("VAL_SHOT", 2.8);
+        t.dieAt = number("VAL_DIE");
         t.noEffects = isOn("VAL_NOFX");
         t.shootingError = int(number("VAL_SHOOTING_ERROR"));
         t.download = isOn("VAL_DOWNLOAD");
