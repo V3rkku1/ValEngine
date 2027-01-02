@@ -160,7 +160,7 @@ void App::throwKnives(const AbilityShot& s) {
         narrateKill(hit, false, int(dead.size() - 1 - i));
         abilities->killed(true);
     }
-    life = mode->lifeAfterKill(life);
+    life = mode->lifeAfterKill(life, settings);
 }
 
 void App::hudAbilities() {

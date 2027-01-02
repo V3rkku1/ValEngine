@@ -53,7 +53,7 @@ namespace {
             return r;
         }
 
-        float lifeAfterKill(float life) const override { return heals_ ? kFullLife : life; }
+        float lifeAfterKill(float life, const Settings& s) const override { return applyHealOnKill(life, heals_, s.healOnKill); }
         bool endlessMagazine(const Settings& s) const override { return s.drillAmmo == 0 && !rules_.everyone; }
         bool endlessReserve(const Settings& s) const override { return s.drillAmmo < 2 && !rules_.everyone; }
     private:
