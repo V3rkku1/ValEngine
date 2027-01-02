@@ -145,6 +145,11 @@ gives the sound of the steps (`surfaces/`, read by `SurfaceSounds`), the marks o
 (`penetration.cpp`, with the numbers of `Impacts.fx`). The corners of the triangles go clockwise seen from outside: `World::through`
 needs it to measure how thick a wall is.
 
+Glass stops bullets and people, and not the sight: `findPanes` (`panes.cpp`) finds the translucent sections with a surface of glass, and
+`World::clear` marks the collision of each. `World::isOpen` is the question of whether something can be seen, `World::sees` the same with
+the smokes, and `raycast` what is in the way of a bullet. Opaque glass, painted on a wall, is a wall. A bot whose bullets that glass stops
+sees the player and does not fight (`Bot::barred`).
+
 The narration (`voices/`) is in two parts: `Narration` decides what the announcer and the agent say, by the rules of the voice components
 of the game, and `Narrator` plays it. `App::narrate` tells the rules what happened, in any mode with bots. A mode with rounds only needs
 `Drill::remaining`, `clock` and `score`. As in the game, one hears of an enemy only the cry of its death.

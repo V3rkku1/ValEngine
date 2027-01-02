@@ -633,9 +633,7 @@ float Scene::study() {
     return v;
 }
 
-void Scene::draw(Renderer& v, const Camera& cam, const Light& light) {
-    ID3D11DeviceContext* x = v.ctx();
-    visiblePieces = calls = 0;
+void Scene::bind(ID3D11DeviceContext* x) {
     x->IASetInputLayout(il_.Get());
     x->IASetPrimitiveTopology(D3D11_PRIMITIVE_TOPOLOGY_TRIANGLELIST);
     x->PSSetSamplers(0, 1, sa_.GetAddressOf());
@@ -648,6 +646,12 @@ void Scene::draw(Renderer& v, const Camera& cam, const Light& light) {
     x->VSSetConstantBuffers(0, 1, cb_.GetAddressOf());
     x->PSSetConstantBuffers(0, 1, cb_.GetAddressOf());
     x->OMSetBlendState(nullptr, nullptr, ~0u);
+}
+
+void Scene::draw(Renderer& v, const Camera& cam, const Light& light) {
+    ID3D11DeviceContext* x = v.ctx();
+    visiblePieces = calls = 0;
+    bind(x);
     if (!shadowReady_) makeShadow(v);
     if (!v.targets()) return;
     Frame q{};
@@ -714,9 +718,21 @@ void Scene::draw(Renderer& v, const Camera& cam, const Light& light) {
     x->VSSetShader(vs_.Get(), nullptr, 0);
     x->PSSetShader(ps_.Get(), nullptr, 0);
     drawGroups(v, sky_, Pass::Color);
+}
+
+void Scene::drawTranslucent(Renderer& v) {
+    ID3D11DeviceContext* x = v.ctx();
+    v.readDepth(false);  // the image already drawn, which targets() would clear
+    bind(x);
+    if (!programs_.empty()) x->PSSetConstantBuffers(2, 1, view_.GetAddressOf());
+    x->RSSetState(rs_.Get());
+    x->PSSetShaderResources(3, 1, srvS_.GetAddressOf());
+    x->OMSetDepthStencilState(reads_.Get(), 0);
+    x->VSSetShader(vs_.Get(), nullptr, 0);
+    x->PSSetShader(ps_.Get(), nullptr, 0);
     x->OMSetBlendState(blend_.Get(), nullptr, ~0u);
     drawGroups(v, transp_, Pass::Color);
-    if (ver == 11) {
+    if (study() == 11) {
         // study: without effects, to measure their cost
         x->OMSetBlendState(nullptr, nullptr, ~0u);
         return;

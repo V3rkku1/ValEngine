@@ -561,6 +561,48 @@ int main() {
         verifies("the shot moves the chest", r[1].t.z, 4.9f, 5.1f);
         verifies("the shot leaves the legs alone", std::fabs(r[2].t.z) + std::fabs(r[2].r.y), 0, 1e-4f);
     }
+    // A window between the player and the only place to appear in, with a surface that bullets cross and with one that stops them.
+    {
+        constexpr int kGlass = 8;
+        const auto match = [&](bool isSeen, bool lets, Bots& g) {
+            World w;
+            w.add(Box{{-2000, -2000, -50}, {2000, 2000, 0}});
+            const Vec3 q[4]{{500, -300, 0}, {500, 300, 0}, {500, 300, 300}, {500, -300, 300}};
+            w.add(q[0], q[1], q[2], 0, kGlass);
+            w.add(q[0], q[2], q[3], 0, kGlass);
+            if (isSeen) w.clear({{q[0], q[1], q[2], kGlass}, {q[0], q[2], q[3], kGlass}});
+            w.prepare();
+            g.init(e, {{1000, 0, 0}});
+            g.rules = b.rules;
+            g.rules.living = 1;
+            g.rules.mode = StandStill;
+            g.rules.knowsPlayer = g.rules.shootBack = true;
+            g.rules.distMin = 0;
+            g.rules.distMax = 5000;
+            g.crosses = [lets](const World&, const Vec3&, const Vec3&, float range, BotGun) {
+                BulletPath p;
+                p.until = lets ? range : 500;
+                return p;
+            };
+            g.reset(3);
+            size_t shots = 0;
+            for (int i = 0; i < 128 * 6; i++) {
+                g.step(w, player, mov);
+                shots += g.shots.size();
+                g.shots.clear();
+            }
+            return float(shots);
+        };
+        Bots behind, open, barred;
+        match(false, true, behind);
+        verifies("a wall in the way: nobody appears", float(!behind.list.empty() && behind.list[0].exists), 0, 0);
+        const float through = match(true, true, open), stopped = match(true, false, barred);
+        verifies("behind glass it appears", float(open.list[0].exists), 1, 1);
+        verifies("   sees the player", float(open.list[0].seesPlayer && open.list[0].fights()), 1, 1);
+        verifies("   and shoots", through, 1, 1000);
+        verifies("glass that stops bullets: it sees the player", float(barred.list[0].seesPlayer), 1, 1);
+        verifies("   and does not shoot at the glass", stopped + float(barred.list[0].fights()), 0, 0);
+    }
     std::printf("%d failure(s)\n", failures);
     return failures != 0;
 }

@@ -1,4 +1,5 @@
 // Bullets through walls, what moves or breaks in a map, and the noise of the feet.
+#include "engine/assets/panes.h"
 #include "game/maps/map_parts.h"
 #include "game/maps/map_use.h"
 #include "game/maps/portals.h"
@@ -509,10 +510,58 @@ static void loose() {
     verifies("it went", at(w), 799, 801);
 }
 
+// A window of glass, one of the same glass painted on a wall, and a simple pane, whose collision is cut along the other diagonal.
+static void glass() {
+    constexpr int kGlass = 8;
+    MapCpu map;
+    map.materials = {{"clear", 3, -1, -1, -1, {1, 1, 1}, -1, -1, -1, 0, {1, 1, 1}, {}, 10, 0},
+        {"painted", 1, -1, -1, -1, {1, 1, 1}, -1, -1, -1, 0, {1, 1, 1}, {}, 10, 0}};
+    MeshCpu square;  // faces -x
+    for (int k = 0; k < 4; k++) square.v.push_back({{0, k & 1 ? 100.f : 0.f, k & 2 ? 200.f : 0.f}, {-1, 0, 0}, 0, 0, 0, 0});
+    square.i = {0, 2, 1, 1, 2, 3};
+    square.s = {{0, 0, 6}};
+    map.meshes = {square};
+    const auto hang = [&](float y, int material, unsigned char surface, bool otherDiagonal) {
+        PieceCpu p{0, {1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1000, y, 0, 1}, {material}, {surface}, -1, -1, -1, {}};
+        map.pieces.push_back(p);
+        const std::array<uint32_t, 6> f = otherDiagonal ? std::array<uint32_t, 6>{0, 2, 3, 0, 3, 1} : std::array<uint32_t, 6>{0, 2, 1, 1, 2, 3};
+        for (size_t i = 0; i < 6; i += 3) {
+            const auto at = [&](size_t k) { return square.v[f[i + k]].p + Vec3{1000, y, 0}; };
+            map.collision.add(at(0), at(1), at(2), 0, surface);
+        }
+    };
+    hang(0, 0, kGlass, false);
+    hang(200, 1, kGlass, false);
+    hang(400, 0, kGlass, true);
+    hang(600, 0, Hard, false);
+    // the frame of the first window, and a wall behind everything; what closes the top shares two corners with it, and is not in its plane
+    map.collision.add(Box{{990, 100, 0}, {1010, 120, 200}}, 0, Hard);
+    map.collision.add({1000, 0, 200}, {1000, 100, 200}, {1100, 0, 200}, 0, kGlass);
+    map.collision.add(Box{{3000, -500, 0}, {3100, 1500, 500}}, 0, Hard);
+    map.collision.prepare();
+    const auto seen = [&](float y) { return float(map.collision.sees({0, y, 90}, {2900, y, 90})); };
+    verifies("glass stops the sight while nobody says it is glass", seen(50), 0, 0);
+    verifies("the two triangles of each of the two panes", float(map.collision.clear(findPanes(map))), 4, 4);
+    verifies("one sees through the window", seen(50), 1, 1);
+    verifies("   and through the simple pane", seen(470), 1, 1);
+    verifies("   and not through its frame", seen(110), 0, 0);
+    verifies("   nor through the painted one", seen(250), 0, 0);
+    verifies("   nor through what is not glass", seen(650), 0, 0);
+    verifies("   nor through the wall behind", float(map.collision.sees({0, 50, 90}, {3200, 50, 90})), 0, 0);
+    verifies("   nor through what closes the top", float(map.collision.isOpen({1020, 20, 300}, {1020, 20, 100})), 0, 0);
+    verifies("bullets still find it", map.collision.raycast({0, 50, 90}, {2900, 50, 90}).t * 2900, 999, 1001);
+    verifies("   with all that crosses them", float(map.collision.through({0, 50, 90}, {2900, 50, 90}).size()), 1, 1);
+    verifies("people too", map.collision.deeper({970, 50, 0}, 42, 196).background, 11, 13);
+    map.collision.veils = {{{500, 50, 90}, 100}};
+    verifies("a smoke before the window hides", seen(50), 0, 0);
+    verifies("   and is no wall", float(map.collision.isOpen({0, 50, 90}, {2900, 50, 90})), 1, 1);
+}
+
 int main() {
     loose();
     walls();
     doors();
+    glass();
     doorsByThemselves();
     doorsThatTurnAndFall();
     botAtDoor();

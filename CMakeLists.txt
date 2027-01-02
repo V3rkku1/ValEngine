@@ -28,6 +28,7 @@ endif()
 
 # Rules without video or sound: everything here is tested without opening a window.
 add_library(val_rules STATIC
+  src/engine/assets/panes.cpp
   src/engine/core/data_versions.cpp
   src/engine/core/safe_file.cpp
   src/engine/physics/collision.cpp
