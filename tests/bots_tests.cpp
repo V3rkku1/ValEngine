@@ -596,6 +596,7 @@ int main() {
         verifies("the shot leaves the legs alone", std::fabs(r[2].t.z) + std::fabs(r[2].r.y), 0, 1e-4f);
     }
     // The body a finisher plays on stays for as long as it says, and not for what the rules say.
+    const float respawn = b.rules.respawn;
     for (const float stays : {0.f, 4.f}) {
         b.reset(1);
         b.rules.respawn = 1e9f;
@@ -606,6 +607,7 @@ int main() {
         for (; t < 10 && b.list[0].exists; t += kStep) b.step(m, player, mov);
         verifies(stays > 0 ? "the body of a finisher stays" : "a dead one stays", t, (stays > 0 ? stays : b.rules.corpse) - .1f, (stays > 0 ? stays : b.rules.corpse) + .1f);
     }
+    b.rules.respawn = respawn;
     // A window between the player and the only place to appear in, with a surface that bullets cross and with one that stops them.
     {
         constexpr int kGlass = 8;
