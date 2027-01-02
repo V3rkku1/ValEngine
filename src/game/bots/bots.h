@@ -52,7 +52,8 @@ struct Bot {
     bool knew = false;  // saw it for long enough to go on shooting at where it went
     Vec3 guess, guessWay;  // where the player was last seen, or must be now behind the wall; and its speed there
     float guesses = 0, guessIn = 0;  // seconds it goes on shooting through that wall, and until it starts
-    bool fights() const { return aware && (seesPlayer || guesses > 0); }
+    bool barred = false;  // sees the player through a glass that stops its bullets
+    bool fights() const { return aware && ((seesPlayer && !barred) || guesses > 0); }
     float tLost = 0, tCalled = 0;  // tCalled: turns to a noise
     float gaze = 0;  // where it looks
     int magazine = 25;

@@ -1,11 +1,13 @@
 #include "engine/physics/collision.h"
 #include <algorithm>
+#include <array>
 #include <bit>
 #include <cmath>
 #include <cstdint>
 #include <cstdlib>
 #include <future>
 #include <numeric>
+#include <unordered_map>
 #include <utility>
 
 void World::add(const Vec3& a, const Vec3& b, const Vec3& c, int who, int surface, int part) {
@@ -353,5 +355,69 @@ bool World::sees(Vec3 from, Vec3 until) const {
         const float b = dot(o, d) / away, h = b * b - c;
         if (h > 0 && b < 0 && -b - std::sqrt(h) < away) return false;
     }
-    return !raycast(from, until).found;
+    return isOpen(from, until);
+}
+
+bool World::isOpen(Vec3 from, Vec3 until) const {
+    float nearest = 1;
+    bool open = true;
+    along(from, until - from, false, nearest, [&](const Tri& t, float h, const Vec3&) {
+        if (t.clear) return;
+        nearest = h;
+        open = false;
+    });
+    return open;
+}
+
+// What stops bullets at a pane is either the drawn triangles themselves or, in a simple pane, the same rectangle cut along the other
+// diagonal: three corners of the glass, two of them of one triangle and the third in its plane.
+size_t World::clear(const std::vector<Pane>& panes) {
+    constexpr float kSame = .1f;  // the two come from the files by different ways, and differ in the last digits
+    const auto key = [](int x, int y, int z) { return uint64_t(x & 0x1FFFFF) << 42 | uint64_t(y & 0x1FFFFF) << 21 | uint64_t(z & 0x1FFFFF); };
+    const auto whole = [](float v) { return int(std::floor(v)); };
+    const auto same = [](const Vec3& p, const Vec3& q) { const Vec3 d = p - q; return dot(d, d) < kSame * kSame; };
+    std::unordered_map<uint64_t, std::vector<uint32_t>> corners;  // the panes around each place
+    std::array<bool, 256> ofGlass{};  // surfaces
+    for (const Pane& p : panes) ofGlass[static_cast<unsigned char>(p.surface)] = true;
+    for (uint32_t i = 0; i < panes.size(); i++)
+        for (const Vec3& v : {panes[i].a, panes[i].b, panes[i].c})
+            for (int x = whole(v.x - kSame); x <= whole(v.x + kSame); x++)
+                for (int y = whole(v.y - kSame); y <= whole(v.y + kSame); y++)
+                    for (int z = whole(v.z - kSame); z <= whole(v.z + kSame); z++)
+                        if (auto& l = corners[key(x, y, z)]; l.empty() || l.back() != i) l.push_back(i);
+    const auto at = [&](const Vec3& v) -> const std::vector<uint32_t>* {
+        const auto i = corners.find(key(whole(v.x), whole(v.y), whole(v.z)));
+        return i == corners.end() ? nullptr : &i->second;
+    };
+    const auto has = [&](const Pane& p, const Vec3& v) { return same(p.a, v) || same(p.b, v) || same(p.c, v); };
+    size_t found = 0;
+    for (Tri& t : tri_) {
+        if (t.who == 1 || t.clear || !ofGlass[t.surface]) continue;
+        const Vec3 v[3]{t.a, t.b, t.c};
+        // two corners in one pane: one of the first two is always there
+        for (int k = 0; k < 2 && !t.clear; k++) {
+            const auto* around = at(v[k]);
+            if (!around) continue;
+            for (const uint32_t i : *around) {
+                const Pane& p = panes[i];
+                if (p.surface != t.surface) continue;
+                const bool in[3]{has(p, v[0]), has(p, v[1]), has(p, v[2])};
+                const int shared = in[0] + in[1] + in[2];
+                if (shared < 2) continue;
+                if (shared == 2) {
+                    const Vec3& other = v[!in[0] ? 0 : !in[1] ? 1 : 2];
+                    const Vec3 n = cross(p.b - p.a, p.c - p.a);
+                    const float off = dot(other - p.a, n);
+                    if (!(off * off < kSame * kSame * dot(n, n))) continue;
+                    const auto* there = at(other);
+                    if (!there || std::none_of(there->begin(), there->end(), [&](uint32_t o) { return panes[o].surface == t.surface && has(panes[o], other); }))
+                        continue;
+                }
+                t.clear = true;
+                found++;
+                break;
+            }
+        }
+    }
+    return found;
 }

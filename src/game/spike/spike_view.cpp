@@ -310,7 +310,7 @@ std::vector<Bone> SpikeView::pose() const {
     return r;
 }
 
-void SpikeView::draw(Renderer& v, const Frame& f) {
+void SpikeView::drawSolid(Renderer& v, const Frame& f) {
     if (!data_ || !shown_) return;
     ID3D11DeviceContext* x = v.ctx();
     frame(v, f, f.cam, 0);
@@ -321,38 +321,47 @@ void SpikeView::draw(Renderer& v, const Frame& f) {
     sinceEnd_ = state_ == Spike::Planted ? 0 : sinceEnd_ + f.dt;
     const Model& m = data_->planted;
     const float c = std::cos(yaw_), s = std::sin(yaw_);
-    const Matrix ground{c, s, 0, 0, -s, c, 0, 0, 0, 0, 1, 0, pos_.x, pos_.y, pos_.z, 1};
-    const Matrix world = Matrix{kScale, 0, 0, 0, 0, kScale, 0, 0, 0, 0, kScale, 0, 0, 0, 0, 1} * ground;
-    std::vector<Matrix> g = placed(m, pose());
-    BoneMatrices os{};
-    for (size_t i = 0; i < g.size(); i++) os[i] = m.inverse[i] * (g[i] = g[i] * world);
-    const auto draw = [&](bool translucent) {
-        // nothing is left of it after the explosion
-        if (state_ == Spike::Exploded) return;
-        pi_.draw(x, m, os, data_->mat, data_->tex, data_->pin, world, translucent, &data_->looks[state_ == Spike::Defused ? 2 : red_ ? 1 : 0]);
-        if (!translucent) return;
-        for (const auto& [model, at] : {std::pair{&data_->cracks, &data_->cracksAt}, {&data_->ring, &data_->ringAt}}) {
-            if (model->sections.empty()) continue;
-            BoneMatrices one{};
-            one[0] = matrix(*at) * ground;
-            pi_.draw(x, *model, one, data_->mat, data_->tex, data_->pin, one[0], true);
-        }
-    };
-    draw(false);
+    ground_ = {c, s, 0, 0, -s, c, 0, 0, 0, 0, 1, 0, pos_.x, pos_.y, pos_.z, 1};
+    const Matrix world = Matrix{kScale, 0, 0, 0, 0, kScale, 0, 0, 0, 0, kScale, 0, 0, 0, 0, 1} * ground_;
+    bones_ = placed(m, pose());
+    for (size_t i = 0; i < bones_.size(); i++) skin_[i] = m.inverse[i] * (bones_[i] = bones_[i] * world);
+    drawModel(x, false);
+}
+
+void SpikeView::drawModel(ID3D11DeviceContext* x, bool translucent) {
+    // nothing is left of it after the explosion
+    if (state_ == Spike::Exploded) return;
+    const Matrix world = Matrix{kScale, 0, 0, 0, 0, kScale, 0, 0, 0, 0, kScale, 0, 0, 0, 0, 1} * ground_;
+    pi_.draw(x, data_->planted, skin_, data_->mat, data_->tex, data_->pin, world, translucent, &data_->looks[state_ == Spike::Defused ? 2 : red_ ? 1 : 0]);
+    if (!translucent) return;
+    for (const auto& [model, at] : {std::pair{&data_->cracks, &data_->cracksAt}, {&data_->ring, &data_->ringAt}}) {
+        if (model->sections.empty()) continue;
+        BoneMatrices one{};
+        one[0] = matrix(*at) * ground_;
+        pi_.draw(x, *model, one, data_->mat, data_->tex, data_->pin, one[0], true);
+    }
+}
+
+void SpikeView::draw(Renderer& v, const Frame& f) {
+    if (!data_ || !shown_ || bones_.empty()) return;
+    ID3D11DeviceContext* x = v.ctx();
+    frame(v, f, f.cam, 0);
+    pi_.originals.mark = 0;
+    const Model& m = data_->planted;
     fx_.step(f.dt, 0, [&](const std::string& point, Matrix& at) {
         if (point == "Eyes") {
             at = Matrix{1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, kEyes, 0, 0, 1} * eyeOf(f.cam);
             return true;
         }
         const int bone = point == "Ground" ? -1 : m.bone(point.c_str());
-        at = bone >= 0 ? g[size_t(bone)] : ground;
+        at = bone >= 0 ? bones_[size_t(bone)] : ground_;
         return true;
     }, eyeOf(f.cam));
     pi_.originals.scene(v.copyScene());
     ID3D11ShaderResourceView *z = nullptr, *mark = nullptr;
     v.copyDepth(z, mark);
     pi_.originals.depth(z, mark);
-    draw(true);
+    drawModel(x, true);
     fx_.warm(x, pi_.originals);
     fx_.draw(v, pi_.originals, f.cam);
     pi_.originals.depth(nullptr, nullptr);

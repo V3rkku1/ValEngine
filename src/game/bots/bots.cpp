@@ -141,7 +141,7 @@ bool Bots::hideout(Bot& b, const World& m, const Vec3& eye, const Vec3& p) {
     for (float w : {150.f, 250.f})
         for (float s : {1.f, -1.f}) {
             const Vec3 q = p + side * (w * s);
-            if (!m.raycast(eye, q + high).found || !m.raycast(eye, q + middle).found) continue;
+            if (m.isOpen(eye, q + high) || m.isOpen(eye, q + middle)) continue;
             if (m.raycast(p + middle, q + middle, true).found || !m.raycast(q + Vec3{0, 0, 60}, q - Vec3{0, 0, 70}, true).found
                 || m.deeper(q + Vec3{0, 0, 60}, 42, 150).background > 1)
                 continue;
@@ -373,7 +373,7 @@ void Bots::aim(Bot& b, const World& m, const Player& player, float dt) {
     std::uniform_real_distribution<float> u(0, 1);
     b.tFlash += dt;
     const bool blind = !b.seesPlayer && b.guesses > 0;
-    if ((!b.seesPlayer && !blind) || !b.aware || !rules.shootBack || (b.holdsFire && (!rules.lifelike || isSniper(b.gun)))) {
+    if (((!b.seesPlayer || b.barred) && !blind) || !b.aware || !rules.shootBack || (b.holdsFire && (!rules.lifelike || isSniper(b.gun)))) {
         b.tSees = 0;
         b.shooting = false;
         b.error = rules.error;
@@ -570,7 +570,7 @@ void Bots::walk(Bot& b, const World& m, const Vec3& eye, bool looks, float dt, C
     if (looks)
         b.blocked = m.raycast(b.j.pos + Vec3{0, 0, 100}, ahead + Vec3{0, 0, 100}, true).found
             || !m.raycast(ahead + Vec3{0, 0, 60}, ahead - Vec3{0, 0, 70}, true).found
-            || (b.mode != Peeking && m.raycast(eye, b.j.pos + dir * 100 + Vec3{0, 0, 150}).found);
+            || (b.mode != Peeking && !m.isOpen(eye, b.j.pos + dir * 100 + Vec3{0, 0, 150}));
     if (b.blocked) {
         b.blocked = false;
         if (b.mode == MoveAfterShooting) b.side = -b.side;
@@ -631,7 +631,12 @@ void Bots::step(const World& m, const Player& player, const MovementSettings& mo
             }
         }
         const bool looks = (step_ + n++) % 8 == 0;
-        if (looks) b.seesPlayer = m.sees(b.j.pos + Vec3{0, 0, head(b)}, eye);
+        if (looks) {
+            const Vec3 from = b.j.pos + Vec3{0, 0, head(b)}, d = eye - from;
+            const float away = norm(d);
+            b.seesPlayer = m.sees(from, eye);
+            b.barred = b.seesPlayer && away > 1 && !reaches(m, from, d * (1 / away), away, b.gun);
+        }
         b.ant = b.j;
         b.before = b.motion;
         suspect(b, m, player, dt);

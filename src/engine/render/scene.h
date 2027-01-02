@@ -10,6 +10,9 @@ class Scene {
 public:
     bool init(Renderer& v, const MapCpu& m, std::string& error, const AirLight* air = nullptr);  // air: lights the pieces without light of their own
     void draw(Renderer& v, const Camera& cam, const Light& light);
+    // The glass, the water and the light in the air, with the camera and the light of the last draw(): after the solid things of the
+    // match, so that they cover whoever is behind them.
+    void drawTranslucent(Renderer& v);
     ID3D11ShaderResourceView* reflection() const { return srvR_.Get(); }
     static float study();  // VAL_VIEW; 1 to 9 show raw data, without the tone curve
     int visiblePieces = 0, calls = 0;
@@ -68,6 +71,7 @@ private:
     // Depth: only the solid part of the scene, so that what ends up covered costs no light
     enum class Pass { Shadow, Depth, Color };
     void findVisible(const float vp[16], const Camera& cam, float width);
+    void bind(ID3D11DeviceContext* x);  // what both halves of the image share; others draw in between
     void drawGroups(Renderer& v, const std::vector<Group>& gs, Pass pass);
     void makeShadow(Renderer& v);
     bool makePrograms(ID3D11Device* d, const MapCpu& m, std::string& error);
