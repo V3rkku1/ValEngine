@@ -186,12 +186,25 @@ void App::videoPage() {
 void App::audioPage() {
     kit.beginList("audio", MenuKit::kTop);
     kit.section(tr("GAME"));
-    const auto volume = [&](const char* name, float& v) {
+    const auto volume = [&](const char* name, float& v, const char* hint = nullptr) {
         float hundred = v * 100;
-        if (kit.slider(name, hundred, 0, 100, 0)) v = hundred / 100;
+        if (kit.slider(name, hundred, 0, 100, 0, hint)) v = hundred / 100;
     };
     volume(tr("Overall Volume"), settings.volume);
+    volume(tr("Sound Effects Volume"), settings.effectsVolume, tr("Weapons, footsteps, abilities, the spike and the menus."));
+    volume(tr("Voice-over Volume"), settings.speechVolume, tr("The announcer, the agents and the skins that speak."));
     kit.onOff(tr("Announcer and Agent Voices"), settings.narration);
+    int speakers = settings.mono();
+    if (kit.dropdown(tr("Speaker Configuration"), speakers, {tr("Stereo"), tr("Mono")}, tr("Mono: both sides play the same. The music of the rhythm mode stays as it is.")))
+        settings.speakers = float(speakers);
+    const bool can = sound.canHrtf();
+    bool around = can && settings.usesHrtf();
+    kit.enabled(can && !settings.mono());
+    if (kit.onOff(tr("Simulate Surround Sound (HRTF)"), around, !can ? tr("It could not be started.")
+            : settings.mono() ? tr("Needs the stereo configuration.")
+            : tr("As in the game, the footsteps of the others are heard all around the head: ahead or behind, above or below. Only for stereo headphones, with any other 3D sound off.")))
+        settings.hrtf = around ? 1.f : 0.f;
+    kit.enabled(true);
     if (!hasSound) kit.note(soundError);
     kit.section(tr("RHYTHM"));
     volume(tr("Music Volume"), settings.musicVolume);

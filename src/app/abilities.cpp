@@ -112,7 +112,7 @@ void App::playAbilities() {
         if ((e.name == "updraft" || e.name.starts_with("dash.f") || e.name.starts_with("dash.l") || e.name == "dash.right" || e.name == "dash.reverse")
             && bots.pilot && botsActive())
             bots.pilot->heard(player.pos);
-    abilityView.update(*abilities, hasSound ? &sound : nullptr, {camera.eye, [this](const Vec3& from) { return sideOf(from, camera.eye); }, dt},
+    abilityView.update(*abilities, hasSound ? &sound : nullptr, {camera.eye, [this](const Vec3& from) { return directionOf(from, camera.eye); }, dt},
         drawAlpha);
     for (AbilityView::Line& l : std::exchange(abilityView.said, {}))
         if (narrates()) narrator.speak(sound, std::move(l.sound), l.priority, false, l.delay, l.patience);

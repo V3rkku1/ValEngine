@@ -264,10 +264,7 @@ void App::knifeSwing(const KnifeSwing& common, int which) {
     }
 }
 
-float App::sideOf(const Vec3& from, const Vec3& ear) const {
-    const Vec3 d = from - ear;
-    return (-d.x * std::sin(yaw) + d.y * std::cos(yaw)) / std::max(1.f, std::sqrt(dot(d, d)));
-}
+Direction App::directionOf(const Vec3& from, const Vec3& ear) const { return directionTo(from, ear, yaw, pitch); }
 
 // Nothing muffles while the ways of the map are still being found.
 float App::detourTo(const Vec3& at, const Vec3& ear) const {
@@ -280,7 +277,7 @@ void App::hearSteps(const Vec3& ear) {
         for (const BotStep& s : bots.steps)
             if (const AgentBody* a = botRenderer.agents.at(s.agent)) {
                 const Vec3 d = s.at - ear;
-                surfaceSounds.stepOf(sound, a->file, s.foot, surfaceUnder(s.at, groundSurface), std::sqrt(dot(d, d)), sideOf(s.at, ear), detourTo(s.at + Vec3{0, 0, 60}, ear));
+                surfaceSounds.stepOf(sound, a->file, s.foot, surfaceUnder(s.at, groundSurface), std::sqrt(dot(d, d)), directionOf(s.at, ear), detourTo(s.at + Vec3{0, 0, 60}, ear));
             }
     bots.steps.clear();
 }
@@ -314,7 +311,7 @@ void App::suffer(const Vec3& eye) {
         const Vec3 d = b.from - eye;
         const float n = std::max(1.f, std::sqrt(dot(d, d)));
         if (hasSound)
-            sound.playDistant(botRenderer.shot[size_t(b.gun)], botRenderer.curves[int(b.gun)], n, sideOf(b.from, eye),
+            sound.playDistant(botRenderer.shot[size_t(b.gun)], botRenderer.curves[int(b.gun)], n, directionOf(b.from, eye),
                 surfaceSounds.shotMuffle(detourTo(b.from, eye)));
         if (b.part >= 0) {
             parts.damage(b.part, b.damage);
@@ -334,7 +331,7 @@ void App::suffer(const Vec3& eye) {
             for (const Touch& touch : bots.crosses(level.world(), b.from, b.dir, b.dist + 600, b.gun).touches) {
                 impacts.wall(b.from, b.dir, touch, gunName(b.gun), "", nullptr);
                 const Vec3 at = b.from + b.dir * touch.dist, off = at - eye;
-                if (hasSound) surfaceSounds.impact(sound, touch.kind, touch.surface, std::sqrt(dot(off, off)), sideOf(at, eye));
+                if (hasSound) surfaceSounds.impact(sound, touch.kind, touch.surface, std::sqrt(dot(off, off)), directionOf(at, eye));
             }
         if (b.damage <= 0 || life <= 0 || (match && match->isSafe())) continue;
         life -= b.damage;

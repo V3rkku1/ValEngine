@@ -12,6 +12,8 @@ void App::say(MenuKit::Cue cue) {
 }
 
 void App::menuSounds() {
+    program.menuSound.volumes(settings.effectsVolume, settings.speechVolume);
+    program.menuSound.mono(settings.mono());
     if (!program.menuSounds.empty()) program.menuSound.update(test.on ? test.volume : settings.volume);
     if (!level.isMenu && ui.menuOpen != menuWasOpen) say(ui.menuOpen ? HudArt::PanelOpen : HudArt::PanelClose);
     const bool shops = ui.shopOpen && !ui.menuOpen;

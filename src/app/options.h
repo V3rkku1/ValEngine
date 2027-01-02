@@ -22,6 +22,7 @@ struct FakeClick {
 // --test <folder> <fps> <menu 0|1> [map] [x y z yaw]: walks by itself for 3 s, measures the FPS, saves the image and closes.
 // The VAL_* variables below change what the test does; docs/TESTING.md lists them.
 struct TestOptions {
+    static constexpr double kHearFrom = 4, kHearEvery = 1.5;  // seconds, of VAL_HEAR
     bool on = false;
     std::filesystem::path folder;  // where the results go
     float fps = 0;
@@ -61,6 +62,8 @@ struct TestOptions {
     std::string updateFrom;  // where the new versions are, instead of GitHub: http://127.0.0.1:<port>
     bool update = false;  // presses the update button at 2 s
     double shotAt = 2.8;
+    std::vector<std::string> hear;  // where the steps come from, one after the other
+    std::string hrtf, speakers, volumes;
     bool noEffects = false, download = false;
     float bloom = -1;
     std::vector<std::pair<std::string, float>> sequence;  // VAL_THEN="inspect 1.5 reload 6"

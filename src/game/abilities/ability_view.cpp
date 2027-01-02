@@ -231,7 +231,7 @@ void AbilityView::play(const std::string& event, Sound* sound, const Ear& ear, i
     for (int s : e.starts)
         if (e.from == Data::Self) sound->play(data_->sounds[size_t(s)], 0, true, strength);
         else {
-            sound->playFollowed(data_->sounds[size_t(s)], data_->curves[size_t(s)], std::sqrt(dot(d, d)), ear.side(at), 0, id);
+            sound->playFollowed(data_->sounds[size_t(s)], data_->curves[size_t(s)], std::sqrt(dot(d, d)), ear.toward(at), 0, id);
             sounding_.push_back({s, id, at});
         }
 }
@@ -261,7 +261,7 @@ void AbilityView::update(AbilityKit& kit, Sound* sound, const Ear& ear, float al
             for (const Thrown& t : kit.thrown)
                 if (t.id == s.id) s.at = t.pos;
             const Vec3 d = s.at - ear.at;
-            sound->follow(data_->sounds[size_t(s.sound)], data_->curves[size_t(s.sound)], std::sqrt(dot(d, d)), ear.side(s.at), s.id);
+            sound->follow(data_->sounds[size_t(s.sound)], data_->curves[size_t(s.sound)], std::sqrt(dot(d, d)), ear.toward(s.at), s.id);
         }
         shape(kit, *sound);
     }

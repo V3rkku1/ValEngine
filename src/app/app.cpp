@@ -410,8 +410,13 @@ bool App::frame() {
     updateChat();
     followParts();
     ambience.update(sound, hasSound && level.hasMap && !level.isBackdrop && !level.isMenu && !editor, camera.eye,
-        [this](const Vec3& from) { return sideOf(from, camera.eye); }, time, dt);
-    sound.update(test.on ? test.volume : settings.volume);
+        [this](const Vec3& from) { return directionOf(from, camera.eye).right; }, time, dt);
+    sound.volumes(settings.effectsVolume, settings.speechVolume);
+    sound.mono(settings.mono());
+    sound.hrtf(settings.usesHrtf());
+    if (test.on) testHear();
+    sound.listen(editor ? editor->eye : camera.eye, yaw, pitch);
+    sound.update(!test.hear.empty() ? 1 : test.on ? test.volume : settings.volume);
     menuSounds();
     if (test.on) testSound();
 

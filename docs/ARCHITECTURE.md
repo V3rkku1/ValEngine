@@ -51,6 +51,12 @@ how a new version is found, downloaded and installed.
   (marks and panels); going in and out of a drill, without reading the map again, is `App::changeMatch`, in `drills_tab.cpp`.
   `regionsOf` says which regions a map has, and a new map goes there. `drill_code.cpp` writes a drill as the text that friends send each
   other: what is added to `DrillPlan` has to go there too, with a new `kVersion` that still reads the previous ones.
+- **Volume:** each sound goes to one of two mixes of `Sound`, as in the game: who speaks (`SoundEvent::speech`, set by `Narrator`) and everything
+  else. Both are 1 until somebody changes them, and the overall volume comes after both. What `playApart` plays has its own.
+- **Sound with a place:** `App::directionOf` says where it comes from and `Sound::playDistant` pans it. With "Simulate Surround Sound (HRTF)"
+  the voices the game sends to the bus of its HRTF go through ours instead (`ambisonics.cpp`, the one of Resonance Audio, which the game uses too),
+  and keep turning with the camera (`Sound::listen`). The bus is read by the extractor (`Sounds.ToHrtf`) and comes as `SoundVoice::hrtf`: nothing has
+  to be said for a new sound. It is so for the steps, jumps and landings of the bots; not for the shots nor the spike. It adds no delay.
 - **Deathmatch:** `src/game/deathmatch` has the rules (`Deathmatch`, a `Drill` whose bots also fight each other): the goal, the places to come back, the
   ammo of a kill, the packs and what the announcer tells. Kills in a row only last
   the seconds of `windowAfter`; then the bar, the banner and the skins start again from the first one. `senses.{h,cpp}` is what each bot sees and hears, by rank. `deathmatch_view` draws and plays the

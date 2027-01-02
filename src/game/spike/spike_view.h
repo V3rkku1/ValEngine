@@ -20,7 +20,7 @@ public:
 
     struct Ear {
         Vec3 at;
-        std::function<float(const Vec3& from)> side;  // from -1 (left) to 1 (right)
+        std::function<Direction(const Vec3& from)> toward;
         float dt = 0;  // of the frame
     };
     // Once per frame. runs: false while its time stands still (countdown and menus), when it makes no sound. sound: null without any.

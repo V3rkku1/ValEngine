@@ -31,6 +31,10 @@ template <class F> static void fields(Settings& a, F f) {
     f("left_handed", a.leftHanded, 0.f, 1.f);
     f("auto_equip", a.autoEquip, 0.f, 1.f);
     f("volume", a.volume, 0.f, 1.f);
+    f("sound_effects_volume", a.effectsVolume, 0.f, 1.f);
+    f("voice_over_volume", a.speechVolume, 0.f, 1.f);
+    f("hrtf", a.hrtf, 0.f, 1.f);
+    f("speaker_configuration", a.speakers, 0.f, 1.f);
     f("narration", a.narration, 0.f, 1.f);
     f("music_volume", a.musicVolume, 0.f, 1.f);
     f("music_offset_ms", a.musicOffset, -300.f, 300.f);

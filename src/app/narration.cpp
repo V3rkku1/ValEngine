@@ -54,7 +54,7 @@ void App::narrateKill(const Hit& hit, bool knifed, int later) {
     const Vec3 ear = player.pos + Vec3{0, 0, player.eye};
     if (hit.who >= 0 && size_t(hit.who) < bots.list.size()) {
         const Vec3 at = bots.list[size_t(hit.who)].j.pos, d = at - ear;
-        narrator.deathOf(sound, victim, std::sqrt(dot(d, d)), sideOf(at, ear));
+        narrator.deathOf(sound, victim, std::sqrt(dot(d, d)), directionOf(at, ear));
     }
     const int left = drill ? drill->remaining() : -1;
     // with their spike on the ground the round is won by defusing it, dead or alive

@@ -172,7 +172,7 @@ void SpikeView::show(const SpikeSpot& at) {
 void SpikeView::kills(Sound* sound, const Ear& ear, const std::vector<Vec3>& bots) {
     if (!data_ || bots.empty()) return;
     for (const Vec3& at : bots) fx_.release(data_, data_->fx, data_->pin, "kills", {1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, at.x, at.y, at.z, 1});
-    if (sound) sound->playDistant(data_->sounds[KillsBot], data_->curves[KillsBot], distance(ear), ear.side(pos_));
+    if (sound) sound->playDistant(data_->sounds[KillsBot], data_->curves[KillsBot], distance(ear), ear.toward(pos_));
 }
 
 void SpikeView::killsPlayer(Sound* sound) {
@@ -209,20 +209,21 @@ void SpikeView::update(const Spike* s, bool runs, Sound* sound, const Ear& ear) 
     if (runs) defused_ = std::max(s->progress() / Spike::kDefuse, defused_ - ear.dt * kLetsGo);
     red_ = s->holder() != Spike::kNobody;
     every_ = Spike::kEvery[s->pace()];
-    const float dist = distance(ear), side = ear.side(pos_);
+    const float dist = distance(ear);
+    const Direction toward = ear.toward(pos_);
     const auto once = [&](int which) {
-        if (sound) sound->playDistant(data_->sounds[size_t(which)], data_->curves[which], dist, side);
+        if (sound) sound->playDistant(data_->sounds[size_t(which)], data_->curves[which], dist, toward);
     };
     const bool planted = s->state() == Spike::Planted;
     if (!runs || s->state() == Spike::Defused) quiet(sound);
     else if (sound && planted && s->beeps() > 0 && !std::exchange(sounding_, true)) {
         // they are all of a single sound, which starts when it is planted
-        for (int k = Stage1; k <= Charge; k++) sound->playFollowed(data_->sounds[size_t(k)], data_->curves[k], dist, side, s->elapsed());
-        if (longBeep_) sound->playFollowed(data_->sounds[LongBeep], data_->curves[LongBeep], dist, side, Spike::kLongBeep - left_);
+        for (int k = Stage1; k <= Charge; k++) sound->playFollowed(data_->sounds[size_t(k)], data_->curves[k], dist, toward, s->elapsed());
+        if (longBeep_) sound->playFollowed(data_->sounds[LongBeep], data_->curves[LongBeep], dist, toward, Spike::kLongBeep - left_);
     }
     if (sound && sounding_) {
-        for (int k = Stage1; k <= Charge; k++) sound->follow(data_->sounds[size_t(k)], data_->curves[k], dist, side);
-        sound->follow(data_->sounds[LongBeep], data_->curves[LongBeep], dist, side);
+        for (int k = Stage1; k <= Charge; k++) sound->follow(data_->sounds[size_t(k)], data_->curves[k], dist, toward);
+        sound->follow(data_->sounds[LongBeep], data_->curves[LongBeep], dist, toward);
     }
     if (!runs) return;
 
@@ -240,7 +241,7 @@ void SpikeView::update(const Spike* s, bool runs, Sound* sound, const Ear& ear) 
             sinceBeep_ = 0;
         }
         if (left_ <= Spike::kLongBeep && !std::exchange(longBeep_, true) && sound)
-            sound->playFollowed(data_->sounds[LongBeep], data_->curves[LongBeep], dist, side);
+            sound->playFollowed(data_->sounds[LongBeep], data_->curves[LongBeep], dist, toward);
     }
     if (const int holder = s->holder(); holder != std::exchange(holder_, holder) && holder != Spike::kNobody && planted) once(DefuseStart);
     if (s->state() == std::exchange(state_, s->state())) return;
@@ -253,9 +254,9 @@ void SpikeView::update(const Spike* s, bool runs, Sound* sound, const Ear& ear) 
         effect(fx_, "explosion");
         once(Explosion);
         // the ring is heard from the edge of the explosion, which comes to whoever hears it
-        if (sound) sound->playFollowed(data_->sounds[Ring], data_->curves[Ring], dist, side);
+        if (sound) sound->playFollowed(data_->sounds[Ring], data_->curves[Ring], dist, toward);
     }
-    if (sound && state_ == Spike::Exploded) sound->follow(data_->sounds[Ring], data_->curves[Ring], std::max(0.f, dist - s->blast()), side);
+    if (sound && state_ == Spike::Exploded) sound->follow(data_->sounds[Ring], data_->curves[Ring], std::max(0.f, dist - s->blast()), toward);
 }
 
 void SpikeView::frame(Renderer& v, const Frame& f, const Camera& lens, float fov) {

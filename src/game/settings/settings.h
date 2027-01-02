@@ -26,6 +26,10 @@ struct Settings {
     float showHud = 1;  // off: only the crosshair and the kill banner stay
     float showChat = 1;  // off: no message comes up; its key still opens the chat, also without the HUD
     float showInfo = 1, volume = 0.5f;
+    float effectsVolume = 1, speechVolume = 1;  // on top of volume, as in the game: what speaks, and everything else of the match and of the menus
+    float hrtf = 0, speakers = 0;  // hrtf: the steps of the bots around the head, for headphones; speakers: 0 stereo, 1 mono
+    bool mono() const { return speakers >= 1; }
+    bool usesHrtf() const { return hrtf > 0 && !mono(); }  // in mono there are no sides left
     float musicVolume = .6f, musicOffset = 0;  // rhythm mode; offset in ms: positive for sound that reaches the ear late
     float musicVideo = 0, editorVideo = 1;  // the video of the song: behind the orbs while playing, and in the beatmap editor
     float editorSnap = 0;  // beatmap editor: orbs stick to the beat grid; off, orbs go exactly where they are put

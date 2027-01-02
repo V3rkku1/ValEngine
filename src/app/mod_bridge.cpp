@@ -276,7 +276,7 @@ bool ModBridge::soundAt(const ModFile& who, const std::filesystem::path& file, c
     if (!e || !app.hasSound) return e != nullptr;
     const Vec3 d = at - app.camera.eye;
     const float away = std::sqrt(dot(d, d)), heard = volume * std::max(0.f, 1 - away / 6000);
-    if (heard > .01f) app.sound.playDistant(*e, {{heard}}, away, app.sideOf(at, app.camera.eye));
+    if (heard > .01f) app.sound.playDistant(*e, {{heard}}, away, app.directionOf(at, app.camera.eye));
     return true;
 }
 
