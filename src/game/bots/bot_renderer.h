@@ -17,6 +17,19 @@ struct BotHighlight {
 
 BotClip readClip(FileReader& l, size_t bones, int bodies);  // of a file of the extractor
 
+// What a bot wears over its whole body while nothing hurts it: the same material in the place of each of its own.
+struct BotShield {
+    static constexpr float kNone = -1;
+    const std::vector<MaterialCpu>* mat = nullptr;
+    const std::vector<P<ID3D11ShaderResourceView>>* tex = nullptr;
+    std::vector<Paint>* pin = nullptr;
+    int material = 0;
+    float comes = 0;  // seconds it takes to come in
+    const std::vector<std::vector<float>>* numbers = nullptr;  // of the material, along them
+    std::vector<float> since;  // seconds, of each bot of Bots::list; kNone: without it
+    bool on(size_t bot) const { return pin && bot < since.size() && since[bot] >= 0; }
+};
+
 class BotRenderer {
 public:
     static constexpr const char* kVersion = "TRB8";
@@ -46,6 +59,7 @@ public:
     void hold(BotGun which, HeldGun own);
     void letGo() { own_ = {}; }
     bool holdsOwn() const { return !own_.parts.empty(); }
+    const BotShield* shield = nullptr;  // none: nobody wears one
     BotHighlight highlight;
     AgentPool agents;
     std::vector<SoundEvent> sounds;  // body hit, head hit, kill
@@ -76,6 +90,7 @@ private:
     HeldGun own_;
     Matrix ownPlace_{};  // from its place to the one of the common weapon
     void drawOwn(Renderer& v, const Matrix& hand);
+    void drawShield(Renderer& v, const Model& body, const BoneMatrices& bones, const Matrix& root, float since);
     std::vector<int> from_;  // same as AgentBody::from
     std::vector<std::string> bones_;  // of the shared body
     BoneMatrices copyPose(const Model& m, std::vector<int>& from, const std::vector<Matrix>& core) const;

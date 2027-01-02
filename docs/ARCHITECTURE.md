@@ -56,9 +56,10 @@ how a new version is found, downloaded and installed.
 - **Sound with a place:** `App::directionOf` says where it comes from and `Sound::playDistant` pans it. With "Simulate Surround Sound (HRTF)"
   the voices the game sends to the bus of its HRTF go through ours instead (`ambisonics.cpp`, the one of Resonance Audio, which the game uses too),
   and keep turning with the camera (`Sound::listen`). The bus is read by the extractor (`Sounds.ToHrtf`) and comes as `SoundVoice::hrtf`: nothing has
-  to be said for a new sound. It is so for the steps, jumps and landings of the bots; not for the shots nor the spike. It adds no delay.
+  to be said for a new sound. It is so for the steps, jumps and landings of the bots, and for who comes back in the deathmatch; not for the shots nor the spike. It adds no delay.
 - **Deathmatch:** `src/game/deathmatch` has the rules (`Deathmatch`, a `Drill` whose bots also fight each other): the goal, the places to come back, the
-  ammo of a kill, the packs and what the announcer tells. Kills in a row only last
+  ammo of a kill, the packs and what the announcer tells. A bot that comes back stays still for `kPrepares`, protected, and wears `BotShield`
+  (`FXC_Spawn_Invulnerability`), with the sounds of `Deathmatch.dm`, until it moves or shoots. Kills in a row only last
   the seconds of `windowAfter`; then the bar, the banner and the skins start again from the first one. `senses.{h,cpp}` is what each bot sees and hears, by rank. `deathmatch_view` draws and plays the
   packs from `Deathmatch.dm` (`Weapon.Deathmatch.cs`), which also has the places of every map (`Map.Deathmatch.cs`). `src/app/deathmatch_play.cpp` is the
   player and the page of the menu, and `game_hud/free_for_all_hud.cpp` the top of the screen and the announcement.

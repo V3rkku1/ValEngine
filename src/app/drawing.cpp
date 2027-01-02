@@ -46,6 +46,7 @@ void App::renderWorld(bool advance) {
     bots.unseen = !outside() || mods.rules[RuleNoBody] > 0;
     if (outside() || points.spread) standBody(advance ? dt : 0.f);
     else bots.standing.reset();
+    botRenderer.shield = deathmatch() ? deathmatchView.shield() : nullptr;
     if (botsActive() || ((bots.fallen || bots.standing) && botRenderer.isReady()))
         botRenderer.draw(renderer, level.hasMap ? &scene : nullptr, bots, drawAlpha, view, light, level.world(), sun, level.hasSun(), level.air, reflection, advance ? dt : 0.f, botsActive());
     const Vec3 air = level.air.at(view.eye - Vec3{0, 0, AirLight::kBelowEyes});

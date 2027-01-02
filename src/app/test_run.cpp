@@ -179,6 +179,7 @@ void App::testSequence() {
     char left[16];
     if (!getenv_s(&n, left, "VAL_LIFE") && n) life = float(std::atof(left));
     if (test.dieAt > 0 && !deaths && elapsed() > test.dieAt) {
+        if (!test.weapon.empty()) loadout[0] = test.weapon, hand = 0;  // what it holds is what it falls with
         life = 0;
         die(Body, {-std::cos(yaw), -std::sin(yaw), 0});
         placeCamera();

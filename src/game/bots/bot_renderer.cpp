@@ -223,6 +223,38 @@ void BotRenderer::drawOwn(Renderer& v, const Matrix& hand) {
     pi_.models(x);
 }
 
+void BotRenderer::drawShield(Renderer& v, const Model& body, const BoneMatrices& bones, const Matrix& root, float since) {
+    ID3D11DeviceContext* x = v.ctx();
+    Paint& p = (*shield->pin)[size_t(shield->material)];
+    const auto& all = *shield->numbers;
+    const float at = std::clamp(since / shield->comes, 0.f, 1.f) * float(all.size() - 1);
+    const size_t a = size_t(at), b = std::min(a + 1, all.size() - 1);
+    std::vector<float> now = p.normal;
+    for (size_t i = 0; i < now.size() && i < all[a].size(); i++) now[i] = all[a][i] + (all[b][i] - all[a][i]) * (at - float(a));
+    if (!p.living) {
+        const CD3D11_BUFFER_DESC d(UINT(now.size() * 4), D3D11_BIND_CONSTANT_BUFFER, D3D11_USAGE_DYNAMIC, D3D11_CPU_ACCESS_WRITE);
+        if (FAILED(v.dev()->CreateBuffer(&d, nullptr, &p.living))) return;
+    }
+    D3D11_MAPPED_SUBRESOURCE r;
+    if (FAILED(x->Map(p.living.Get(), 0, D3D11_MAP_WRITE_DISCARD, 0, &r))) return;
+    std::memcpy(r.pData, now.data(), now.size() * 4);
+    x->Unmap(p.living.Get(), 0);
+    p.alive = true;
+    int last = 0;
+    for (const SectionCpu& s : body.sections) last = std::max(last, s.material);
+    const std::vector<int> wears(size_t(last) + 1, shield->material);
+    // it shows what is behind, and how far it is
+    pi_.originals.scene(v.copyScene());
+    ID3D11ShaderResourceView *z = nullptr, *mark = nullptr;
+    v.copyDepth(z, mark);
+    pi_.originals.depth(z, mark);
+    for (bool t : {false, true}) pi_.draw(x, body, bones, *shield->mat, *shield->tex, *shield->pin, root, t, &wears);
+    pi_.originals.scene(nullptr);
+    pi_.originals.depth(nullptr, nullptr);
+    pi_.bind(x);
+    pi_.models(x);
+}
+
 std::vector<SkinPoint> BotRenderer::gunPoints(ID3D11DeviceContext* x, BotGun which, const Matrix& at) const {
     std::vector<SkinPoint> r;
     if (!ok_) return r;
@@ -397,7 +429,9 @@ void BotRenderer::draw(Renderer& v, const Scene* scene, const Bots& bots, float 
         const Model& body = agent ? agent->model : body_;
         const auto& bodyMaterials = agent ? agent->mat : mat_;
         const auto bodyBones = copyPose(body, agent ? agent->from : from_, g);
-        for (bool t : {false, true})
+        const bool shielded = which && b.alive && shield && shield->on(which - 1);
+        if (shielded) drawShield(v, body, bodyBones, pe, shield->since[which - 1]);
+        else for (bool t : {false, true})
             pi_.draw(x, body, bodyBones, bodyMaterials, agent ? agent->tex : tex_, agent ? agent->pin : pin_, pe, t);
         const Gun& gun = guns_[size_t(b.gun)];
         const Matrix hand = gun.model.inverse[size_t(gun.root)] * g[size_t(hand_)];

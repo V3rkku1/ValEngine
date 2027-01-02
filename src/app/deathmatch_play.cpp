@@ -105,7 +105,7 @@ void App::stepDeathmatch() {
             narrator.say(sound, {VoiceLine{true, {kSaid[c.kind]}, 3}});
         }
     d->calls.clear();
-    deathmatchView.update(*d, took, hasSound ? &sound : nullptr, spikeEar());
+    deathmatchView.update(*d, bots.list, took, hasSound ? &sound : nullptr, spikeEar());
 }
 
 void App::narrateDeathmatch() {

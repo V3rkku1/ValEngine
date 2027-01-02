@@ -98,6 +98,8 @@ void GameHud::drawBoard(const std::vector<Board>& rows) {
         art.rect({left, y}, {4, 1}, kWhite);
         art.rect({left + kWidth - 4, y}, {4, 1}, kWhite);
     };
+    // the colors of the game alone cannot be read over a bright map: ours, a dark back under all of them
+    art.rect({left, top}, {kWidth, kHead + all + kFoot}, {.013f, .0168f, .0212f, .82f});
     art.rect({left, top}, {kWidth, kHead}, kBoard);
     art.rect({left, first}, {kWidth, all}, kRow);
     art.rect({left, foot}, {kWidth, kFoot}, kBoard);
