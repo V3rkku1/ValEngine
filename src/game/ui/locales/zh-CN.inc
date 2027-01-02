@@ -36,6 +36,8 @@
 {"Random", "随机"},
 {"Weapon", "武器"},
 {"Armor", "护甲"},
+{"Headshot Only", "仅限爆头"},
+{"Only headshots deal damage to bots.", "仅爆头对机器人造成伤害。"},
 {"Show Hitboxes", "显示命中判定框"},
 {"KILLS", "击杀"},
 {"Loop Kills From 1 to 5", "循环播放一至五杀特效"},

@@ -103,6 +103,21 @@ int main() {
         n++;
     } while (!a.killed && n < 20);
     verifies("leg shots without armor", float(n), 3, 3);
+    // Headshot Only: body and leg shots deal zero damage and never kill, while headshots still kill normally.
+    b.rules.armor = true;
+    b.rules.headshotOnly = true;
+    spawns(5);
+    const float fullLife = b.list[0].life;
+    for (int i = 0; i < 6; i++) {
+        const Hit bodyHit = b.shoot(eye, aim(115), 20000);
+        verifies("headshot only: body shot hits for 0 dmg", bodyHit.found && bodyHit.damage == 0 && !bodyHit.killed, 1, 1);
+    }
+    const Hit legHit = b.shoot(eye, aim(45), 20000);
+    verifies("headshot only: leg shot hits for 0 dmg", legHit.found && legHit.damage == 0 && !legHit.killed, 1, 1);
+    verifies("headshot only: bot keeps full life after body/leg shots", b.list[0].life, fullLife, fullLife);
+    const Hit headHit = b.shoot(eye, aim(165), 20000);
+    verifies("headshot only: headshot still kills with armor", headHit.found && headHit.killed && headHit.region == Head, 1, 1);
+    b.rules.headshotOnly = false;
     spawns(5);
     {
         BulletPath wall;

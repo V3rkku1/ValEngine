@@ -175,6 +175,7 @@ void App::drillRows() {
     abilityRow();
     kit.onOff(tr("Bots Shoot Back"), settings.botsShoot);
     kit.onOff(tr("Armor"), settings.botsArmor);
+    kit.onOff(tr("Headshot Only"), settings.headshotOnly, tr("Only headshots deal damage to bots."));
     kit.onOff(tr("Show Hitboxes"), settings.botsHitboxes);
 }
 

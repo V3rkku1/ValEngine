@@ -174,6 +174,7 @@ void App::rangeRows() {
         restartBots();
     }
     kit.onOff(tr("Armor"), settings.botsArmor);
+    kit.onOff(tr("Headshot Only"), settings.headshotOnly, tr("Only headshots deal damage to bots."));
     kit.onOff(tr("Show Hitboxes"), settings.botsHitboxes);
     abilityRow();
 }
