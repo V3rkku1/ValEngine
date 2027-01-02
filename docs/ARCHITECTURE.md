@@ -147,7 +147,7 @@ needs it to measure how thick a wall is.
 
 Glass stops bullets and people, and not the sight: `findPanes` (`panes.cpp`) finds the translucent sections with a surface of glass, and
 `World::clear` marks the collision of each. `World::isOpen` is the question of whether something can be seen, `World::sees` the same with
-the smokes, and `raycast` what is in the way of a bullet. Opaque glass, painted on a wall or too dark to see through, is a wall. A bot whose bullets that glass stops
+the smokes, and `raycast` what is in the way of a bullet. Opaque glass, painted on a wall or too dark to see through, is a wall, and so are two windows in a row. A bot whose bullets that glass stops
 sees the player and does not fight (`Bot::barred`).
 
 The narration (`voices/`) is in two parts: `Narration` decides what the announcer and the agent say, by the rules of the voice components

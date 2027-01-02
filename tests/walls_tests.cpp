@@ -517,6 +517,8 @@ static void glass() {
     map.materials = {{"clear", 3, -1, -1, -1, {1, 1, 1}, -1, -1, -1, 0, {1, 1, 1}, {}, 10, 0},
         {"painted", 1, -1, -1, -1, {1, 1, 1}, -1, -1, -1, 0, {1, 1, 1}, {}, 10, 0},
         {"dark", 3, -1, -1, -1, {1, 1, 1}, -1, -1, -1, 1 << 21, {1, 1, 1}, {}, .03f, 0}};
+    map.materials[0].options = map.materials[2].options;
+    map.materials[0].x[0] = map.materials[2].x[0] = .8f;
     MeshCpu square;  // faces -x
     for (int k = 0; k < 4; k++) square.v.push_back({{0, k & 1 ? 100.f : 0.f, k & 2 ? 200.f : 0.f}, {-1, 0, 0}, 0, 0, 0, 0});
     square.i = {0, 2, 1, 1, 2, 3};
@@ -555,6 +557,19 @@ static void glass() {
     verifies("bullets still find it", map.collision.raycast({0, 50, 90}, {2900, 50, 90}).t * 2900, 999, 1001);
     verifies("   with all that crosses them", float(map.collision.through({0, 50, 90}, {2900, 50, 90}).size()), 1, 1);
     verifies("people too", map.collision.deeper({970, 50, 0}, 42, 196).background, 11, 13);
+    MapCpu van;  // a window on each side
+    van.materials = map.materials;
+    van.meshes = map.meshes;
+    for (const float x : {1000.f, 1200.f}) {
+        van.pieces.push_back({0, {1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, x, 0, 0, 1}, {0}, {kGlass}, -1, -1, -1, {}});
+        for (size_t i = 0; i < 6; i += 3)
+            van.collision.add(square.v[square.i[i]].p + Vec3{x, 0, 0}, square.v[square.i[i + 1]].p + Vec3{x, 0, 0}, square.v[square.i[i + 2]].p + Vec3{x, 0, 0}, 0, kGlass);
+    }
+    van.collision.prepare();
+    van.collision.clear(findPanes(van));
+    verifies("one window of a van", float(van.collision.isOpen({2000, 50, 90}, {1100, 50, 90})), 1, 1);
+    verifies("   and not the two", float(van.collision.isOpen({2000, 50, 90}, {0, 50, 90})), 0, 0);
+    verifies("   but from behind they are not drawn", float(van.collision.isOpen({0, 50, 90}, {2000, 50, 90})), 1, 1);
     map.collision.veils = {{{500, 50, 90}, 100}};
     verifies("a smoke before the window hides", seen(50), 0, 0);
     verifies("   and is no wall", float(map.collision.isOpen({0, 50, 90}, {2900, 50, 90})), 1, 1);

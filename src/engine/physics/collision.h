@@ -115,7 +115,7 @@ public:
     struct Veil { Vec3 center; float radius = 0; };
     std::vector<Veil> veils;
     bool sees(Vec3 from, Vec3 until) const;
-    bool isOpen(Vec3 from, Vec3 until) const;  // the same without the smoke: no wall between, and glass is not one
+    bool isOpen(Vec3 from, Vec3 until) const;  // the same without the smoke: no wall between, and the glass of one window is not one; two leave too little light
     // Lets the sight through the triangles that are this glass; raycast and through still find them. Returns how many they are.
     size_t clear(const std::vector<Pane>& panes);
     size_t triangles() const { return tri_.size(); }

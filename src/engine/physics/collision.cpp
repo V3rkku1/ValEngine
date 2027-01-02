@@ -398,14 +398,20 @@ bool World::sees(Vec3 from, Vec3 until) const {
 }
 
 bool World::isOpen(Vec3 from, Vec3 until) const {
-    float nearest = 1;
+    constexpr float kOneWindow = 30;  // cm: what is nearer than this to another is the same window
+    const Vec3 d = until - from;
+    float nearest = 1, first = 1, last = 0;
     bool open = true;
-    along(from, until - from, false, nearest, [&](const Tri& t, float h, const Vec3&) {
-        if (t.clear) return;
+    along(from, d, false, nearest, [&](const Tri& t, float h, const Vec3& n) {
+        if (t.clear) {
+            // only the face turned to who looks is drawn; n points into the glass
+            if (dot(n, d) > 0) first = std::min(first, h), last = std::max(last, h);
+            return;
+        }
         nearest = h;
         open = false;
     });
-    return open;
+    return open && (last - first) * std::sqrt(dot(d, d)) < kOneWindow;
 }
 
 // What stops bullets at a pane is either the drawn triangles themselves or, in a simple pane, the same rectangle cut along the other
