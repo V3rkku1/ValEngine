@@ -248,6 +248,33 @@ int main() {
         verifies("   and fewer of the best ones", all(1, best), 30, 50);
     }
 
+    std::printf("\n== kills in a row ==\n");
+    {
+        constexpr float kWindows[]{4, 6, 8, 12, 8, 6, 4, 4, 4, 4};
+        for (int n = 0; n < 10; n++) verifies("seconds for the next kill", Deathmatch::windowAfter(n + 1), kWindows[n], kWindows[n]);
+        Deathmatch d(starts(), world, ways, 40);
+        const auto fresh = [&] { d.reset(3); d.skipCountdown(); };
+        // the bots come back by hand: only who dies and when matters here
+        const auto kill = [&](size_t who) { d.appear(who, std::vector<Bot>(13), {}); d.slain(who, Bot::kPlayer); };
+        const auto wait = [&](float s) { for (int i = 0; i < int(s * 100 + .5f); i++) d.tick(.01f); };
+        fresh();
+        kill(0);
+        wait(3.9f);
+        verifies("almost four seconds after the first, it still counts", float(d.number()), 1, 1);
+        kill(1);
+        wait(5.9f);
+        verifies("the second one gives six", float(d.number()), 2, 2);
+        kill(2);
+        wait(8.1f);
+        verifies("the third one, eight, and then it is lost", float(d.number()), 0, 0);
+        verifies("   but not the kills of the match", float(d.fighter(0).kills), 3, 3);
+        kill(3);
+        verifies("   and the next one is the first again", float(d.number()), 1, 1);
+        kill(4);
+        d.playerDied();
+        verifies("dying also loses it", float(d.number()), 0, 0);
+    }
+
     std::printf("\n== the time ==\n");
     {
         Match g(world, ways, 100, 5);

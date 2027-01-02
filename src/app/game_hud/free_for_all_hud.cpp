@@ -1,4 +1,4 @@
-// The top of a deathmatch (FFA_DM and FFA_PlayerCard) and its announcements: places, sizes and colors of the panels of the game.
+// The top of a deathmatch (FFA_DM and FFA_PlayerCard), its announcements and the kills in a row (FFAKillstreak_Burndown): places, sizes and colors of the panels of the game.
 #include "app/game_hud/game_hud.h"
 #include <algorithm>
 
@@ -69,4 +69,21 @@ void GameHud::drawAnnouncement(const Announcement& a) {
     const ImVec2 corner = at(kWide - 46, kTall - 33);
     art.diamond(corner, 29.7f * s, kBlack.faded(.6f * alpha), true);
     art.centered(HudArt::Title, 20 * s, corner, std::to_string(a.number), kWhite.faded(alpha), kNone);
+}
+
+void GameHud::drawStreak(const Streak& s) {
+    constexpr float kWide = 501.36f, kTop = 992, kLine = 28, kUnder = 5, kTall = 25, kEdge = 7, kPoints = 18;
+    constexpr HudColor kFill{.118421f, .541176f, .390766f}, kBack{.1128f, .1128f, .1128f, .25f};
+    const ImVec2 at{art.width() / 2 - kWide / 2, kTop + kLine + kUnder}, title{art.width() / 2, kTop + kLine / 2};
+    art.centered(HudArt::Bold, kPoints, title, s.title, kWhite);
+    // the same title grows and goes with each kill
+    constexpr float kGoes = .398f;
+    if (const float t = s.since / kGoes; t >= 0 && t < 1) art.centered(HudArt::Bold, kPoints * (1 + 2 * t), title, s.title, kYou.faded(1 - t), kNone);
+    art.blur(at, {kWide, kTall}, 8);
+    art.rect(at, {kWide, kTall}, kBack);
+    for (const float y : {0.f, kTall - 1}) art.rect({at.x, at.y + y}, {kWide, 1}, kWhite);
+    for (const float x : {0.f, kWide - 1}) art.rect({at.x + x, at.y}, {1, kTall}, kWhite);
+    const ImVec2 bar{at.x + kEdge, at.y + kEdge}, size{kWide - 2 * kEdge, kTall - 2 * kEdge};
+    art.rect(bar, size, kWhite.faded(.2f));
+    art.rect(bar, {size.x * std::clamp(s.left, 0.f, 1.f), size.y}, kFill);
 }

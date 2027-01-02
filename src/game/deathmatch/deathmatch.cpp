@@ -132,14 +132,23 @@ bool Deathmatch::tied(int who) const {
     return std::count_if(fighters_.begin(), fighters_.end(), [&](const Fighter& f) { return f.kills == fighter(who).kills; }) > 1;
 }
 
+// Comp_TimedKillStreak: four seconds, and what MakeTimeToAdd gives for the kills before the last one.
+float Deathmatch::windowAfter(int streak) {
+    constexpr float kBase = 4;
+    constexpr std::array<float, 6> kMore{0, 2, 4, 8, 4, 2};
+    return kBase + (streak >= 1 && size_t(streak) <= kMore.size() ? kMore[size_t(streak - 1)] : 0);
+}
+
 void Deathmatch::score(int who, int victim) {
     Fighter& lost = fighters_[size_t(victim)];
     lost.deaths++;
     lost.streak = 0;
+    lost.left = 0;
     if (who < 0 || who == victim || ended_) return;
     Fighter& f = fighters_[size_t(who)];
     f.kills++;
     f.streak++;
+    f.window = f.left = windowAfter(f.streak);
     f.since = time_;
     if (who > 0) actors_[size_t(who - 1)].refills = true;
     constexpr std::pair<int, Call::Kind> kTold[]{{10, Call::Ten}, {5, Call::Five}, {1, Call::One}};
@@ -247,6 +256,8 @@ void Deathmatch::tick(float dt) {
     safe_ = std::max(0.f, safe_ - dt);
     sinceDown_ += dt;
     sinceNoise_ += dt;
+    for (Fighter& f : fighters_)
+        if (f.streak > 0 && (f.left -= dt) <= 0) f.streak = 0, f.left = 0;
     for (Noise& n : noises_) n.left -= dt;
     for (Pack& p : packs_) p.left -= dt;
     std::erase_if(packs_, [](const Pack& p) { return p.left <= 0; });
