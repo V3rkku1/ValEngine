@@ -94,7 +94,7 @@ void FinisherView::begin(const Vec3& at, float yaw, Sound* sound, const SpikeVie
     fx_.clear();
     fx_.bind(data_, data_->fx, data_->pin, kAction, false, {});
     const Vec3 d = at - ear.at;
-    if (sound && !data_->sound.voices.empty()) sound->playDistant(data_->sound, data_->curves, std::sqrt(dot(d, d)), ear.side(at));
+    if (sound && !data_->sound.voices.empty()) sound->playDistant(data_->sound, data_->curves, std::sqrt(dot(d, d)), ear.toward(at));
 }
 
 void FinisherView::end(Sound* sound) {

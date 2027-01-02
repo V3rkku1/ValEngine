@@ -13,16 +13,16 @@ namespace {
 // The level with the one in the session, which goes on meanwhile.
 void App::enterMatch() {
     const Session& s = *program.session;
-    readMaps();
+    findMaps();
     // the name came from another computer: only one that is here is opened
-    const auto map = std::find_if(mapNames.begin(), mapNames.end(), [&](const auto& m) { return textOf(m.first) == s.setup().map; });
-    if (map == mapNames.end()) {
-        program.matchNotice = "The host plays a map that is not ready in this computer yet.";
+    const auto map = std::find_if(mapCards.begin(), mapCards.end(), [&](const MapCard& m) { return m.isHere && !updates(m.map) && textOf(m.map) == s.setup().map; });
+    if (map == mapCards.end()) {
+        program.matchNotice = "The host plays " + mapTitle(pathOf(s.setup().map).wstring()) + ", which is not ready in this computer yet: add it in MAPS.";
         program.session.reset();
         return;
     }
     say(HudArt::MapEntered);
-    program.next = Program::Next{map->first, {}, true};
+    program.next = Program::Next{map->map, {}, false, true};
     ui.quit = true;
 }
 
@@ -52,8 +52,7 @@ void App::beginMatch(Session::Role role) {
     std::vector<std::string> faces;
     for (const Agent& a : agents) faces.push_back(a.file);
     std::shuffle(faces.begin(), faces.end(), std::mt19937{std::random_device{}()});
-    const int count = s.kind == MatchKind::Skirmish ? 1 : c.bots;
-    for (int k = 0; k < count; k++) s.bots.push_back(faces.empty() ? "" : faces[size_t(k) % faces.size()]);
+    s.bots.push_back(faces.empty() ? "" : faces[0]);
     program.matchNotice.clear();
     program.session = std::make_unique<Session>(std::move(s));
     if (!program.session->failure().empty()) return;  // told in the next frame
@@ -63,11 +62,11 @@ void App::beginMatch(Session::Role role) {
 void App::versusPage() {
     Program::MatchChoice& c = program.choice;
     const auto file = readMatchChoice();
-    readMaps();
+    findMaps();
     std::vector<std::wstring> maps;
     std::vector<std::string> titles;
-    for (const auto& [map, title] : mapNames)
-        if (isArena(map) == (c.kind == int(MatchKind::Skirmish))) maps.push_back(map), titles.push_back(title);
+    for (const auto& [map, title, isHere] : mapCards)
+        if (isHere && !updates(map) && isArena(map) == (c.kind == int(MatchKind::Skirmish))) maps.push_back(map), titles.push_back(title);
     int which = std::max(0, int(std::find(maps.begin(), maps.end(), c.map) - maps.begin()));
     if (which >= int(maps.size())) which = 0;
     c.map = maps.empty() ? L"" : maps[size_t(which)];
@@ -78,17 +77,19 @@ void App::versusPage() {
     kit.enabled(!joining);
     kit.section("MATCH");
     kit.dropdown("Mode", c.kind, {"Deathmatch", "Skirmish 1v1"}, "Deathmatch: everybody against everybody, the first to 40 kills. Skirmish: one against one, the first to 10 rounds.");
-    if (titles.empty()) kit.note("The maps of this mode are still being read from your VALORANT.");
+    if (titles.empty()) kit.note("No map of this mode is here yet: add one in MAPS.");
     else if (kit.dropdown("Map", which, titles)) c.map = maps[size_t(which)];
     const unsigned noMap = maps.empty();
     bool keep = kit.text("Your Name", c.name, sizeof c.name, "Player");
 
     kit.section("AGAINST BOTS");
-    if (c.kind == int(MatchKind::Deathmatch)) kit.slider("Bots", c.bots, 1, kSeats - 1);
     std::vector<std::string> ranks;
     for (const RankSkill& r : kRanks) ranks.push_back(r.name);
     if (int rank = int(settings.botsRank); kit.dropdown("Difficulty of the Bots", rank, ranks)) settings.botsRank = float(rank);
-    if (kit.actions("Play in this computer", "", {"PLAY"}, noMap | unsigned(joining)) == 0) beginMatch(Session::Role::Practice);
+    if (kit.actions("Play in this computer", "", {"PLAY"}, noMap | unsigned(joining)) == 0) {
+        if (c.kind == int(MatchKind::Deathmatch)) go(c.map, {}, true);
+        else beginMatch(Session::Role::Practice);
+    }
 
     kit.section("HOST");
     kit.slider("Port", c.port, 1024, 65535, "Of UDP. Another one if it is in use, or if somebody else hosts behind the same router.");

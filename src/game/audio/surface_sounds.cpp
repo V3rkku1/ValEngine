@@ -78,7 +78,7 @@ bool SurfaceSounds::init(const std::filesystem::path& folder) {
         if (std::getline(s, q.moment, '\t') && std::getline(s, q.event)) lines_.push_back(q);
     }
     for (const Line& q : lines_)
-        if (q.kind == "weapon" || q.kind == "impact" || q.kind == "rope" || (q.kind == "agent" && q.who == agent_)) load(q.event);
+        if (q.kind == "weapon" || q.kind == "impact" || (q.kind == "agent" && q.who == agent_)) load(q.event);
     return true;
 }
 
@@ -127,13 +127,17 @@ std::unique_ptr<SurfaceSounds::Event> SurfaceSounds::read(const std::filesystem:
     }
     for (int w : which)
         if (w < -1 || w >= int(e->sounds.size())) return std::make_unique<Event>();
+    // the impacts of bullets: 25 at once in the game, fewer on metal and on snow
+    if (file.stem().string().find("Bullet_Impact") != std::string::npos)
+        for (size_t s = 0; s < which.size(); s++)
+            if (which[s] >= 0) e->sounds[size_t(which[s])].most = s == 5 ? 6 : s == 10 ? 8 : 25;
     e->which = std::move(which);
     return e;
 } catch (const std::exception&) {
     return std::make_unique<Event>();
 }
 
-void SurfaceSounds::play(Sound& sound, const Line& line, int surface, float dist, float side,
+void SurfaceSounds::play(Sound& sound, const Line& line, int surface, float dist, const Direction& toward,
     const Muffle& muffle) {
     const auto e = events_.find(line.event);
     if (e == events_.end() || surface < 0 || size_t(surface) >= e->second->which.size()) return;
@@ -142,7 +146,7 @@ void SurfaceSounds::play(Sound& sound, const Line& line, int surface, float dist
     if (w < 0) return;
     SoundEvent& s = e->second->sounds[size_t(w)];
     if (dist < 0) sound.play(s);
-    else sound.playDistant(s, e->second->curves[size_t(w)], dist, side, muffle);
+    else sound.playDistant(s, e->second->curves[size_t(w)], dist, toward, muffle);
 }
 
 Muffle SurfaceSounds::muffle(const std::string& event, float dist, float detour) const {
@@ -160,71 +164,26 @@ void SurfaceSounds::step(Sound& sound, Foot foot, int surface, const std::string
             play(sound, q, surface);
 }
 
-void SurfaceSounds::stepOf(Sound& sound, const std::string& agent, Foot foot, int surface, float dist, float side,
+void SurfaceSounds::stepOf(Sound& sound, const std::string& agent, Foot foot, int surface, float dist, const Direction& toward,
     float detour) {
     if (foot == Foot::None) return;
     for (Line q : lines_)
         if (q.kind == "agent" && q.who == agent && q.moment == momentOf(foot)) {
             const Muffle m = muffle(q.event, dist, detour);
             q.event += kEnemy;
-            play(sound, q, surface, dist, side, m);
+            play(sound, q, surface, dist, toward, m);
         }
-}
-
-SoundEvent* SurfaceSounds::ropeEvent(const std::string& moment) {
-    for (const Line& q : lines_) {
-        if (q.kind != "rope" || q.moment != moment) continue;
-        const auto e = events_.find(q.event);
-        if (e != events_.end() && !e->second->sounds.empty()) return &e->second->sounds[0];
-    }
-    return nullptr;
-}
-
-// Without a sound of the rope, it is the one of the agent stepping on metal.
-void SurfaceSounds::rope(Sound& sound, bool holds, bool moves, float dt) {
-    constexpr int kMetal = 5;  // EAresSurfaceType
-    constexpr float kLong = 1;  // seconds: a shorter sound is one pull, and comes back at the pace of the steps
-    const auto say = [&](const char* moment) {
-        if (keepsList) played += std::string("rope ") + moment + '\n';
-        if (SoundEvent* e = ropeEvent(moment)) sound.play(*e, 0, true);
-        else step(sound, Foot::Run, kMetal, {});
-    };
-    if (holds != std::exchange(held_, holds)) {
-        say(holds ? "grab" : "leave");
-        ropeWait_ = pace;
-    }
-    SoundEvent* const along = ropeEvent("move");
-    float lasts = 0;
-    bool repeats = false;
-    if (along)
-        for (const SoundVoice& v : along->voices) {
-            repeats |= v.recovery > 0;
-            for (const Variation& s : v.variations) lasts = std::max(lasts, v.lag + float(s.pcm.size()) / float(std::max(1, s.channels * s.rate)));
-        }
-    const bool goesOn = repeats || lasts > kLong;
-    if (!holds || !moves) {
-        if (std::exchange(slides_, false) && goesOn) {
-            sound.stop(*along);  // it does not go on without the movement
-            ropeWait_ = 0;
-        }
-        ropeWait_ = std::max(0.f, ropeWait_ - dt);
-        return;
-    }
-    if ((ropeWait_ -= dt) > 0) return;
-    slides_ = true;
-    say("move");
-    ropeWait_ = goesOn ? std::max(lasts, pace) : pace;
 }
 
 // The game plays two sounds: the one of the knife and the one every knife shares, which is the one of a bullet on the first wall.
 void SurfaceSounds::knife(Sound& sound, const std::string& event, int surface, float dist) {
     play(sound, {"knife", {}, "hit", event}, surface, dist);
-    impact(sound, Touch::First, surface, dist, 0);
+    impact(sound, Touch::First, surface, dist, {});
 }
 
-void SurfaceSounds::impact(Sound& sound, Touch::Kind kind, int surface, float dist, float side) {
+void SurfaceSounds::impact(Sound& sound, Touch::Kind kind, int surface, float dist, const Direction& toward) {
     if (dist > kHeard) return;
     const std::string category = std::to_string(categoryOf(kind));
     for (const Line& q : lines_)
-        if (q.kind == "impact" && q.who == category) play(sound, q, surface, dist, side);
+        if (q.kind == "impact" && q.who == category) play(sound, q, surface, dist, toward);
 }

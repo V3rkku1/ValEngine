@@ -11,19 +11,6 @@ namespace {
     constexpr float kBarrier = kFree + 50, kBarrierHigh = 420, kFalls = .5f;  // ours: the one that is seen, and the seconds it takes to go
     constexpr float kFinisher = 2.5f;  // as long as a dead one stays on the ground
 
-    // The deathmatch of every map has places of its own, that are not in its .map: one line each, with the map, the position and the yaw.
-    std::vector<SpawnSpot> spotsOf(const std::filesystem::path& file, const std::string& map) {
-        std::vector<SpawnSpot> r;
-        std::ifstream f(file);
-        for (std::string line; std::getline(f, line);) {
-            std::istringstream l(line);
-            std::string name;
-            SpawnSpot s;
-            if (l >> name >> s.pos.x >> s.pos.y >> s.pos.z >> s.yaw && name == map) r.push_back(s);
-        }
-        return r;
-    }
-
     class VersusMode : public GameMode {
     public:
         explicit VersusMode(const MatchRules& rules) : rounds_(rules.rounds) {}
@@ -42,7 +29,7 @@ namespace {
             applyRank(r, int(s.botsRank));
             return r;
         }
-        float lifeAfterKill(float life) const override { return life; }
+        float lifeAfterKill(float life, const Settings&) const override { return life; }
         bool endlessReserve(const Settings&) const override { return !rounds_; }
         double respawnDelay() const override { return 1e18; }
     private:
@@ -60,7 +47,9 @@ void App::startVersus() {
     bots.pilot = matchPilot.get();
     bots.rules = mode->botRules(settings, true);
     std::vector<SpawnSpot> spots;
-    if (s.setup().kind == MatchKind::Deathmatch) spots = spotsOf(spawnsFile, textOf(level.name));
+    // the deathmatch has places of its own, that are not in the map
+    if (s.setup().kind == MatchKind::Deathmatch && deathmatchView.init(renderer, dataFolder / L"Deathmatch.dm", deathmatchError))
+        for (const FreeStart& f : deathmatchView.starts(textOf(level.name))) spots.push_back({f.feet, f.yaws.empty() ? 0 : f.yaws[0]});
     if (spots.empty())
         for (const auto& p : level.map.spawnPoints) spots.push_back({p.pos, p.yaw});
     if (spots.empty()) spots.push_back({level.start.pos, level.startYaw});

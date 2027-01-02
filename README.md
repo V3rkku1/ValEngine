@@ -4,6 +4,8 @@
 
 # AimHaven
 
+[简体中文](README.zh-CN.md)
+
 Practice aim, movement and matches with friends on the VALORANT maps you already have, in a small Windows program of its own.
 
 [Play](#play) · [In the game](#in-the-game) · [Build](#build) · [License](LICENSE)
@@ -12,8 +14,9 @@ Practice aim, movement and matches with friends on the VALORANT maps you already
 
 </div>
 
-- **Every map**, to walk, with its doors, glass and ropes
+- **Every map**, to walk, with its doors, glass, ropes, portals and ambience
 - **Deathmatch** and **skirmish 1v1**, against bots or friends, from the first page of the menu
+- **Mods** in Lua, and the interface in five languages
 - **Drills** of attack and defense, with an editor to make your own
 - **Every skin** of the weapons, and a rhythm mode
 
@@ -61,28 +64,59 @@ gh attestation verify <file.zip> --repo V3rkku1/ValEngine
 
 ## In the game
 
+AimHaven starts in English. To use Brazilian Portuguese, Spanish, French or Simplified Chinese, choose
+**General → Language**. The change is immediate and is kept. What is not translated yet shows in English:
+[anyone can complete a language or add one](docs/TRANSLATING.md).
+See [Testing](docs/TESTING.md#interface-languages) for font support and language checks.
+
+To try the interface without game files, run `play\AimHaven.exe --preview`. Press Esc to move between the settings
+and the built-in room. This mode uses a separate settings file and has no weapons, skins, bots or imported maps.
+
+In **Collection**, open a weapon or Melee and type part of a skin or variant name. With Simplified Chinese text
+installed in VALORANT, either UI language accepts Chinese characters, English, pinyin and initials. Combine terms
+with spaces to find a specific colour. Search only changes the preview. Equip or double-click to change the loadout.
+
+Extra labels are read locally in the background. The original name stays available when a translation is missing.
+Pinyin is optional and uses the transliterator supplied by Windows ICU in the reader.
+
 B opens the buy menu, which changes the weapon and lets you keep walking, and Esc the menu with everything else: the match, the Collection, where the
 skins are chosen, and the settings. The chat, on the left, says what is being read, how each round went and what went
 wrong; Enter opens it, with everything said so far, and the mouse wheel scrolls it. With "Show Chat" or
 "Show HUD" off no message comes up, but Enter still opens it. `data/chat.log` keeps all of it.
 
+If you play VALORANT on this PC, **General → Import from VALORANT** copies your sensitivity, crosshairs, keys and the other settings both games
+have. It only reads the files of the game, and asks before replacing yours.
+
+The mouse wheel changes the weapon, as the game comes: up for the next one, down for the previous one, and it stops at the knife and at the primary
+weapon. **Controls → Equipment** has both keys and the option to go around. If your wheel already did something when you updated, it stays that way.
+
+**Video → Stats → Shooting Error** shows how far from the crosshair each shot could go, as in the game: in numbers, in a graph with the part of the
+weapon in yellow and the part of your movement in blue, or both.
+
 ### Matches
 
-**Match**, in the main menu, has a **deathmatch** (up to 14, the first to 40 kills in 9 minutes) and a **skirmish 1v1** (the first to 10 rounds, in the arenas of the
-game), with the times, the life and the places of VALORANT and without abilities. Alone, it is played against bots.
+**Online**, in the main menu, has a **deathmatch** (up to 14, the first to 40 kills in 9 minutes) and a **skirmish 1v1** (the first to 10 rounds, in the arenas of the
+game), with the times, the life and the places of VALORANT and without abilities or mods. The skirmish can also be played alone against a bot, and the
+deathmatch against bots is the one of each map, described below.
 Before it begins, a barrier shows how far you can walk. In the 1v1, the kill that ends a round plays what your skin keeps for the last one (ORA, for
 example) and the finisher of the skin: what it does to the body, its effects, its animated models and its sound. What a finisher does to the
 screen, to the arena or to the look of the body is left out, and so are the models that do not move by an animation. Each one is read from the
 game the first time the skin is worn. Without one, and when the other player wins, light rises where the body fell.
 
-The first page has them too, next to **WALK THE MAP**: **DEATHMATCH** (**SKIRMISH 1V1** in an arena), **HOST** and **JOIN**, for the map chosen.
+The first page has them too, next to **WALK THE MAP**: **HOST** and **JOIN**, and **SKIRMISH 1V1** in an arena, for the map chosen.
 
 To play with friends, one of them presses **HOST**. While that match lasts, UDP port 27815 of the router is opened by UPnP, and the Match page of the Esc menu
 shows the address to send them; they write it under **JOIN**. If the router does not allow it, open that port by hand. Everybody needs the same version
-and the map already read. Whoever hosts shares the address of their connection, and the host trusts what each player says it hit: play with people you know.
+and the map already read. Doors and glass stay still in these matches. Whoever hosts shares the address of their connection, and the host trusts what each player says it hit: play with people you know.
 
 In the rhythm mode you shoot orbs that follow a music video. The menu creates a song from any MP4 and opens its editor; the songs
 are saved in `beatmaps/`, and the ones put there by hand show up in the list ([file format](docs/BEATMAPS.md)).
+
+The first reading brings every map and the three arenas of the skirmish. One that is missing, or that you deleted, is still in the main menu: choose it and press "Add map" to read it from your VALORANT.
+
+A map also has a deathmatch: you against 13 bots, each one for itself, until somebody gets to the number of kills you choose (40, as in the game).
+The rank you choose says how well the bots fight and which weapons they bring. Ammo runs out: a kill gives some back, and
+whoever dies leaves a pack on the floor that fills your life and ammo.
 
 A map has drills: rounds in one part of it, which the main menu lists by side, attack or defense, and by bomb site. F5 starts one again.
 
@@ -94,6 +128,12 @@ until you leave.
 Any of them can have the spike already planted: point at a bomb site and press G in the editor, and say in the menu how long until it
 explodes. In an attack drill it is yours, and they come to defuse it; in a defense drill it is theirs, and only defusing it (hold 4) wins.
 
+In the Match page of the Esc menu, **Headshot Only** makes the bots take damage only in the head, and **Heal on Kill** says whether a kill fills your
+life and armor: by mode, a defense drill heals and an attack drill does not. Neither changes the deathmatch, which has its own rules.
+
+Glass that you can see through does not hide you: the bots see you behind it. They only shoot if their bullets go through it. Glass too
+dark to see through is a wall for both sides.
+
 Some pieces of a map move or break, as in the game: on Ascent, the doors of A and B start open and F at their switch ("Use Object" in the
 Controls page) closes and opens them, bullets turn them red and then destroy them, and the plates in mid and the glass of A break. Each round puts everything back.
 
@@ -104,6 +144,12 @@ down to the ground. The bots do not use them.
 You play as Jett in every mode but the rhythm one: smoke (C, hold to bend it), Updraft (Q), Tailwind (E, then E again to dash) and
 Blade Storm (X, left button for one knife, right button for all of them), and holding the jump key glides. The keys are in the Controls
 page. Smokes also hide you from the bots.
+
+### Want to change something? Make a mod
+
+You do not need a fork or a pull request to have the game your way. A mod is a folder with a small text file of code, which the game runs as
+soon as you save it: weapons, damage, bullets, bots, movement, solid blocks, models, sounds, windows and whole training modes. Open MODS in the
+menu and press CREATE, or read [the documentation](docs/MODS.md). To share one, send its folder. Pull requests are for what everyone should have.
 
 ### Planned
 
@@ -143,6 +189,9 @@ runs it on every change.
 
 Problems and ideas go in [Issues](https://github.com/V3rkku1/ValEngine/issues), and changes in a pull request. Never send a key, a mappings file or anything
 extracted from the game, not even in an issue.
+
+To translate the interface you do not need to know how to program, nor to build anything: [Translating](docs/TRANSLATING.md) shows how to do it in the
+browser. Each language has a list of what is missing, and a language that is not there can be added.
 
 ## License
 

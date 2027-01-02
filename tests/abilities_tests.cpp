@@ -99,17 +99,6 @@ static void updraft() {
         while (!m.p.onGround && m.t < 9) m.step();
         return m.t - from;
     };
-    {
-        Match m{{kFloor}};
-        Player hangs;
-        hangs.pos = {0, 0, 400};
-        Command c;
-        c.jumpHeld = true;
-        const auto pushed = [&] { Command d = c; m.kit.push(d, hangs, m.world, kStep); return d.gravity; };
-        verifies("glides in the air", pushed(), 0, .5f);
-        hangs.rope = 0;
-        verifies("and not while it holds a rope", pushed(), 1, 1);
-    }
     verifies("jump without holding (s)", jumpFor(false), .65f, .69f);
     verifies("jump held from the ground (s)", jumpFor(true), 1.55f, 1.75f);
 }

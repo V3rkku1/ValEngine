@@ -34,10 +34,10 @@ static class Refresh {
             case "Sky.map": new Map(p, "Ascent").ConvertSky(file); return 0;
             case "Bot.bot": new Weapon(p).Bot(file); return 0;
             case "Spike.spike": new Weapon(p).Spike(file); return 0;
+            case "Deathmatch.dm": new Weapon(p).Deathmatch(file); return 0;
             case "Impacts.fx": new Weapon(p).Impacts(file); return 0;
             case "Jett.abilities": new Weapon(p).Abilities("Wushu", file); return 0;
             case "WeaponStats.txt": return Stats.Table(p, file);
-            case "Spawns.txt": Map.Deathmatch(p, file); return 0;
             case "surfaces/list.txt": return Weapon.Surfaces(p, data);
             case "banners/list.txt":
                 KillBanners.Again = true;
@@ -63,6 +63,7 @@ static class Refresh {
             new Weapon(p, stem).ConvertAsset(file);
             new Weapon(p, stem).Catalog(Path.ChangeExtension(file, ".skins"));
         } else if (name.EndsWith(".map")) new Map(p, stem).ConvertAsset(file);
+        else if (name.EndsWith(".amb")) new Map(p, stem).SaveAmbience(file);
         else throw new InvalidDataException("nothing reads this file");
         return 0;
     }

@@ -9,8 +9,8 @@ if (args.Length < 1) {
           skin <output.weapon> <chroma> <level>          one skin
           finisher <output.finisher> <chroma> <level>    the finisher of one skin
           skins <output.skins> <weapon>                  skin list of a weapon
+          skin-text <data folder> <first weapon>         optional local Chinese labels and pinyin
           table <output.txt>                             stats of the weapons
-          spawns <output.txt>                            where one appears in the deathmatch of each map
           hands <data folder> [part of the name]         first person arms of the agents
           agents <data folder> [part of the name]        whole body of the agents, for the bots
           surfaces <data folder>                         steps of the agents and bullets, by surface
@@ -20,6 +20,7 @@ if (args.Length < 1) {
           icons <data folder> [part of the name]         pictures of the skins, for the Collection
           bot <output.bot>                               the bot
           spike <output.spike>                           the spike and its defuser
+          deathmatch <output.dm>                         where people start in it, and the health packs
           abilities <agent> <output.abilities>           what is seen and heard of the abilities of an agent
           map <map code> <output.map>                    a map
           maps <data folder> <map code>...               maps, one after the other: one that fails does not stop the rest
@@ -95,14 +96,14 @@ if (args[0] == "bot") {
     return Keep(args[1]);
 }
 if (args[0] == "table") return Keep(args[1], Stats.Table(p, args[1]));  // stats of the 20 weapons, for the weapons panel: table <file>
-if (args[0] == "spawns") {
-    Map.Deathmatch(p, args[1]);
-    return Keep(args[1]);
-}
 if (args[0] == "hud") return Keep(args[1], Hud.Read(p, args[1]));
 if (args[0] == "icons") return Icons.Everything(p, args[1], args.ElementAtOrDefault(2));
 if (args[0] == "spike") {
     new Weapon(p).Spike(args[1]);
+    return Keep(args[1]);
+}
+if (args[0] == "deathmatch") {
+    new Weapon(p).Deathmatch(args[1]);
     return Keep(args[1]);
 }
 if (args[0] == "abilities") {
@@ -113,6 +114,7 @@ if (args[0] == "impacts") {
     new Weapon(p).Impacts(args[1]);
     return Keep(args[1]);
 }
+if (args[0] == "skin-text") return Weapon.SkinText(p, args[1], args[2]);
 if (args[0] == "skins") new Weapon(p, args.ElementAtOrDefault(2) ?? "Vandal").Catalog(args[1]);
 if (args[0] == "skin") {
     Weapon.ConvertSkin(p, args[1], args[2], args[3]);
