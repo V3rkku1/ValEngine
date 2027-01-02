@@ -7,7 +7,7 @@
 Spike* App::spikeHere() { return drill && !editor ? drill->spike() : nullptr; }
 
 SpikeView::Ear App::spikeEar() const {
-    return {camera.eye, [this](const Vec3& from) { return sideOf(from, camera.eye); }, dt};
+    return {camera.eye, [this](const Vec3& from) { return directionOf(from, camera.eye); }, dt};
 }
 
 // Read from the game once, in the background, and from the disk only when a drill has one.

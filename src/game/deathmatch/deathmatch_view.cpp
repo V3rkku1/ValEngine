@@ -86,14 +86,14 @@ void DeathmatchView::update(const Deathmatch& game, bool took, Sound* sound, con
         if (!seen_.emplace(p.id, p.at).second) continue;
         fx_.release(data_, data_->fx, data_->pin, "pack", {1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, p.at.x, p.at.y, p.at.z, 1}, p.id, true);
         if (!sound) continue;
-        sound->playDistant(data_->sounds[Creation], data_->curves[Creation], away(p.at), ear.side(p.at));
-        sound->playFollowed(data_->sounds[Loop], data_->curves[Loop], away(p.at), ear.side(p.at), 0, p.id);
+        sound->playDistant(data_->sounds[Creation], data_->curves[Creation], away(p.at), ear.toward(p.at));
+        sound->playFollowed(data_->sounds[Loop], data_->curves[Loop], away(p.at), ear.toward(p.at), 0, p.id);
     }
     std::erase_if(seen_, [&](const auto& s) {
         const auto& [id, at] = s;
         const bool stays = std::any_of(game.packs().begin(), game.packs().end(), [&](const Deathmatch::Pack& p) { return p.id == id; });
         if (stays) {
-            if (sound) sound->follow(data_->sounds[Loop], data_->curves[Loop], away(at), ear.side(at), id);
+            if (sound) sound->follow(data_->sounds[Loop], data_->curves[Loop], away(at), ear.toward(at), id);
             return false;
         }
         fx_.turnOff(id);

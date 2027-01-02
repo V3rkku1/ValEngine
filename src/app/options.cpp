@@ -2,6 +2,7 @@
 #include "engine/assets/data_names.h"
 #include "game/settings/keys.h"
 #include <windows.h>
+#include <algorithm>
 #include <cstdlib>
 #include <fstream>
 #include <sstream>
@@ -100,6 +101,15 @@ namespace {
         t.drill = env("VAL_DRILL");
         sscanf_s(env("VAL_DEATHMATCH").c_str(), "%d %d", &t.deathmatch, &t.deathmatchRank);
         t.clipboard = env("VAL_CLIPBOARD");
+        t.hrtf = env("VAL_HRTF");
+        t.speakers = env("VAL_SPEAKERS");
+        t.volumes = env("VAL_VOLUMES");
+        std::istringstream hear(env("VAL_HEAR"));
+        for (std::string from; hear >> from;) t.hear.push_back(from);
+        if (!t.hear.empty()) {
+            t.time = std::max(t.time, TestOptions::kHearFrom + TestOptions::kHearEvery * double(t.hear.size()));
+            if (t.action.empty()) t.action = "listen";  // without one, it walks
+        }
         t.newSong = isOn("VAL_NEW_SONG");
     }
 }

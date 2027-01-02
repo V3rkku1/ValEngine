@@ -141,7 +141,7 @@ private:
     float darkness() const;  // of the end of the player, from 0 to 1
     void hearSteps(const Vec3& ear);
     float detourTo(const Vec3& at, const Vec3& ear) const;
-    float sideOf(const Vec3& from, const Vec3& ear) const;  // from -1 (left) to 1 (right) of who looks ahead
+    Direction directionOf(const Vec3& from, const Vec3& ear) const;
     int surfaceUnder(const Vec3& feet, int otherwise) const;
     void playerShot(std::vector<Bullet>& bullets, const Damage& damage, bool isNew);
     void tellShot(const std::vector<Bullet>& bullets);  // the mods
@@ -439,6 +439,7 @@ private:
     WeaponButtons testButtons(bool fire);
     void testSequence();
     void testSound();
+    void testHear();
     void testMatch();
     void testStrip();
     void testTour();
