@@ -111,16 +111,22 @@ bool loadSettings(Settings& a, const std::filesystem::path& file) {
     return true;
 }
 
-bool saveSettings(const Settings& a, const std::filesystem::path& file) {
-    auto fresh = file;
-    fresh += ".tmp";
-    std::ofstream out(fresh, std::ios::trunc);
+std::string settingsText(const Settings& a) {
+    std::ostringstream out;
     out << "language=" << localeInfo(a.language).code << '\n';
     Settings copy = a;
     fields(copy, [&](const char* n, float& v, float, float) { out << n << '=' << v << '\n'; });
     for (size_t i = 0; i < kActionCount; i++)
         out << kKeyPrefix << kActionInfos[i].lookupKey << '=' << a.keys.t[i][0] << ' ' << a.keys.t[i][1] << '\n';
     for (const Crosshair& c : a.crosshairs) out << "crosshair=" << c.name << '\t' << writeCode(c) << '\n';
+    return out.str();
+}
+
+bool saveSettings(const Settings& a, const std::filesystem::path& file) {
+    auto fresh = file;
+    fresh += ".tmp";
+    std::ofstream out(fresh, std::ios::trunc);
+    out << settingsText(a);
     out.close();
     return out && settleFile(fresh, file);
 }
