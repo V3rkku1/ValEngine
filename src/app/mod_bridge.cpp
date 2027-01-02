@@ -222,7 +222,7 @@ bool ModBridge::onScreen(const Vec3& p, float& x, float& y) {
 namespace {
     const std::map<std::string, Action> kNames{{"forward", ActForward}, {"back", ActBack}, {"left", ActLeft}, {"right", ActRight}, {"jump", ActJump}, {"crouch", ActCrouch},
         {"walk", ActWalk}, {"fire", ActFire}, {"aim", ActAim}, {"reload", ActReload}, {"use", ActUse}, {"inspect", ActInspect}, {"primary", ActPrimary},
-        {"secondary", ActSecondary}, {"melee", ActMelee}, {"last_weapon", ActLastWeapon}, {"ability1", ActAbilityC}, {"ability2", ActAbilityQ},
+        {"secondary", ActSecondary}, {"melee", ActMelee}, {"last_weapon", ActLastWeapon}, {"next_weapon", ActNextWeapon}, {"previous_weapon", ActPreviousWeapon}, {"ability1", ActAbilityC}, {"ability2", ActAbilityQ},
         {"signature", ActAbilityE}, {"ultimate", ActUltimate}};
 }
 

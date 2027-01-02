@@ -76,6 +76,7 @@ namespace {
         const DWORD length = GetEnvironmentVariableW(L"VAL_SKIN_SEARCH", query, 192);
         if (length && length < 192) t.skinSearch = query;
         t.toggle = !env("VAL_TOGGLE").empty();
+        t.wheelTakes = isOn("VAL_WHEEL");
         t.update = isOn("VAL_UPDATE");
         t.updateFrom = env("VAL_UPDATE_FROM");
         t.refresh = isOn("VAL_REFRESH");

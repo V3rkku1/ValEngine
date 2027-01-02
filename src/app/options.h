@@ -56,7 +56,7 @@ struct TestOptions {
     int tab = -1, subtab = 0;
     std::string collection;  // weapon to open in the Collection, or "Agent"
     std::wstring skinSearch;  // VAL_SKIN_SEARCH can include text outside the system code page
-    bool toggle = false;
+    bool toggle = false, wheelTakes = false;
     bool refresh = false;  // reads again what is of an older version
     std::string updateFrom;  // where the new versions are, instead of GitHub: http://127.0.0.1:<port>
     bool update = false;  // presses the update button at 2 s

@@ -30,6 +30,7 @@ template <class F> static void fields(Settings& a, F f) {
     f("endless_abilities", a.endlessAbilities, 0.f, 1.f);
     f("left_handed", a.leftHanded, 0.f, 1.f);
     f("auto_equip", a.autoEquip, 0.f, 1.f);
+    f("cycle_wraps", a.cycleWraps, 0.f, 1.f);
     f("volume", a.volume, 0.f, 1.f);
     f("narration", a.narration, 0.f, 1.f);
     f("music_volume", a.musicVolume, 0.f, 1.f);
@@ -104,6 +105,11 @@ bool loadSettings(Settings& a, const std::filesystem::path& file) {
         if (!(ss >> v) || !std::isfinite(v)) continue;
         fields(a, [&](const char* n, float& target, float lo, float hi) { if (name == n) target = std::clamp(v, lo, hi); });
     }
+    // who already had something on one side of the wheel does not get a weapon on the other
+    if (!read[ActNextWeapon] && !read[ActPreviousWeapon])
+        for (size_t o = 0; o < kActionCount; o++)
+            for (int k : a.keys.t[o])
+                if (read[o] && isWheel(k)) a.keys.t[ActNextWeapon] = a.keys.t[ActPreviousWeapon] = {};
     // an action newer than the file does not take a key that already does something
     for (size_t i = 0; i < kActionCount; i++)
         for (size_t o = 0; o < kActionCount && !read[i]; o++)

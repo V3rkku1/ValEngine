@@ -121,7 +121,8 @@ void App::controlsPage() {
             kit.pair(tr("Sniper Rifle Aim"), settings.toggleScope, tr("Hold"), tr("Toggle"));
             for (const Action a : {ActReload, ActInspect}) keyRow(a);
             kit.section(tr("EQUIP"));
-            for (const Action a : {ActPrimary, ActSecondary, ActMelee, ActLastWeapon}) keyRow(a);
+            for (const Action a : {ActPrimary, ActSecondary, ActMelee, ActLastWeapon, ActNextWeapon, ActPreviousWeapon}) keyRow(a);
+            kit.onOff(tr("Cycle to Next/Prev Weapon Wraps Inventory"), settings.cycleWraps, tr("After the knife comes the primary weapon again."));
             kit.pair(tr("Auto-Equip Prioritizes"), settings.autoEquip, tr("Most Recent"), tr("Strongest"), tr("Which weapon comes back after an ability or the spike."));
             break;
         default:

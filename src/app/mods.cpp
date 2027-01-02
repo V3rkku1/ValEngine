@@ -245,7 +245,7 @@ void App::modKeys() {
     }
     // While one has the mouse, the view and the weapon stay still; and a button held since then only counts again when it is let go.
     if (m.grabs || had) mouseX = mouseY = 0;
-    for (const Action a : {ActFire, ActAim, ActJump, ActPrimary, ActSecondary, ActMelee, ActLastWeapon, ActReload, ActAbilityC, ActAbilityQ, ActAbilityE, ActUltimate}) {
+    for (const Action a : {ActFire, ActAim, ActJump, ActPrimary, ActSecondary, ActMelee, ActLastWeapon, ActNextWeapon, ActPreviousWeapon, ActReload, ActAbilityC, ActAbilityQ, ActAbilityE, ActUltimate}) {
         m.kept[a] = valid[a] && (m.grabs || had || m.kept[a] || (m.rules[RuleNoFire] > 0 && a != ActJump));
         if (m.kept[a]) valid[a] = held[a] = clicked[a] = false;
     }
