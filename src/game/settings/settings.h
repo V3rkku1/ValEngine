@@ -51,4 +51,5 @@ struct Settings {
 };
 
 bool loadSettings(Settings& a, const std::filesystem::path& file);
+std::string settingsText(const Settings& a);  // what goes in the file
 bool saveSettings(const Settings& a, const std::filesystem::path& file);

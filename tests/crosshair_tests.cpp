@@ -84,6 +84,10 @@ int main() {
     verifies("saves and reads the settings", saveSettings(x, file) && loadSettings(y, file) && nearby(y.sens, .314f)
         && nearby(y.adsSens, 1.2f) && y.toggleCrouch == 1 && y.keys.t == q.t && y.crosshairs.size() == 2
         && y.crosshair().name == "Pro 1" && writeCode(y.crosshair()) == before);
+    const std::string text = settingsText(y);
+    verifies("what goes in the file is the same after reading it", text == settingsText(x));
+    y.botsRank = y.botsRank > 0 ? 0.f : 1.f;
+    verifies("the difficulty of the bots is part of it", settingsText(y) != text);
     std::remove(file);
     std::printf("%d failure(s)\n", failures);
     return failures != 0;

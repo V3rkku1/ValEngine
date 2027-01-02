@@ -80,6 +80,7 @@ private:
     void beginInterface();  // of a frame: the mouse and the size are the ones of the screen, not of the window
     void advanceClock();
     void close();
+    void keepSettings();
     void message(const std::string& text, const char* title, UINT icon) const;
     bool playing() const { return !ui.menuOpen && (ui.focused || test.on); }
     const Camera& viewCamera() const { return test.hasCamera ? test.camera : camera; }
@@ -358,6 +359,9 @@ private:
     Renderer& renderer;
     Settings settings;
     std::filesystem::path settingsFile;
+    std::string settingsKept;  // what the file has
+    double settingsAt = 0;  // when to look again
+    bool settingsOpen = false;
     HWND window = nullptr;
     float dpi = 1;
     Level level;
