@@ -515,7 +515,8 @@ static void glass() {
     constexpr int kGlass = 8;
     MapCpu map;
     map.materials = {{"clear", 3, -1, -1, -1, {1, 1, 1}, -1, -1, -1, 0, {1, 1, 1}, {}, 10, 0},
-        {"painted", 1, -1, -1, -1, {1, 1, 1}, -1, -1, -1, 0, {1, 1, 1}, {}, 10, 0}};
+        {"painted", 1, -1, -1, -1, {1, 1, 1}, -1, -1, -1, 0, {1, 1, 1}, {}, 10, 0},
+        {"dark", 3, -1, -1, -1, {1, 1, 1}, -1, -1, -1, 1 << 21, {1, 1, 1}, {}, .03f, 0}};
     MeshCpu square;  // faces -x
     for (int k = 0; k < 4; k++) square.v.push_back({{0, k & 1 ? 100.f : 0.f, k & 2 ? 200.f : 0.f}, {-1, 0, 0}, 0, 0, 0, 0});
     square.i = {0, 2, 1, 1, 2, 3};
@@ -534,6 +535,7 @@ static void glass() {
     hang(200, 1, kGlass, false);
     hang(400, 0, kGlass, true);
     hang(600, 0, Hard, false);
+    hang(800, 2, kGlass, false);
     // the frame of the first window, and a wall behind everything; what closes the top shares two corners with it, and is not in its plane
     map.collision.add(Box{{990, 100, 0}, {1010, 120, 200}}, 0, Hard);
     map.collision.add({1000, 0, 200}, {1000, 100, 200}, {1100, 0, 200}, 0, kGlass);
@@ -547,6 +549,7 @@ static void glass() {
     verifies("   and not through its frame", seen(110), 0, 0);
     verifies("   nor through the painted one", seen(250), 0, 0);
     verifies("   nor through what is not glass", seen(650), 0, 0);
+    verifies("   nor through the dark one", seen(850), 0, 0);
     verifies("   nor through the wall behind", float(map.collision.sees({0, 50, 90}, {3200, 50, 90})), 0, 0);
     verifies("   nor through what closes the top", float(map.collision.isOpen({1020, 20, 300}, {1020, 20, 100})), 0, 0);
     verifies("bullets still find it", map.collision.raycast({0, 50, 90}, {2900, 50, 90}).t * 2900, 999, 1001);

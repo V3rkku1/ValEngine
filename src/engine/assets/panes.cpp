@@ -4,6 +4,10 @@
 namespace {
     // EAresSurfaceType: the materials of glass have one of these two, and bullets cross the first one more easily
     bool isGlass(int surface) { return surface == 8 || surface == 31; }
+
+    // The opacity is the alpha to this power (option 21, in tools/extractor, Materials). The dark and the frosted glass have it below 1, and
+    // leave a tenth of the light or less: nobody is seen behind them.
+    bool isDark(const MaterialCpu& m) { return m.options & 1 << 21 && m.power < 1; }
 }
 
 std::vector<Pane> findPanes(const MapCpu& map) {
@@ -17,7 +21,8 @@ std::vector<Pane> findPanes(const MapCpu& map) {
         for (const SectionCpu& s : mesh.s) {
             if (s.material < 0 || size_t(s.material) >= std::min(p.materials.size(), p.surfaces.size())) continue;
             const int surface = p.surfaces[size_t(s.material)];
-            if (!isGlass(surface) || map.materials[size_t(p.materials[size_t(s.material)])].mode != 3) continue;
+            const MaterialCpu& material = map.materials[size_t(p.materials[size_t(s.material)])];
+            if (!isGlass(surface) || material.mode != 3 || isDark(material)) continue;
             for (size_t k = size_t(s.start); k + 2 < size_t(s.start + s.total); k += 3)
                 r.push_back({placed(mesh.v[mesh.i[k]].p), placed(mesh.v[mesh.i[k + 1]].p), placed(mesh.v[mesh.i[k + 2]].p), surface});
         }
